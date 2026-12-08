@@ -387,6 +387,11 @@ ul.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--
 .ingr label { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; min-height: 44px; }
 .ingr input { width: 22px; height: 22px; accent-color: var(--leaf); flex: none; }
 .ingr input:checked + span { color: var(--done); text-decoration: line-through; }
+.motiv { margin: 14px 0 4px; background: var(--leaf-soft); border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
+.motiv .mq { font-size: 1.6rem; line-height: 1; color: var(--leaf); font-family: Georgia, serif; flex: none; }
+.motiv p { margin: 0; font-size: 1rem; line-height: 1.45; color: var(--ink); font-weight: 600; }
+.motiv button { background: none; border: 0; color: var(--leaf); font: inherit; font-size: .82rem; padding: 6px 0 0; min-height: 32px; cursor: pointer; text-decoration: underline; }
+.recdone { width: 100%; margin-top: 16px; min-height: 52px; font-size: 1.05rem; }
 .rsteps { margin: 0; padding: 0; list-style: none; counter-reset: st; display: grid; gap: 10px; }
 .rsteps li { counter-increment: st; display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: start; }
 .rsteps li::before { content: counter(st); width: 32px; height: 32px; border-radius: 50%; background: var(--leaf); color: var(--bg); display: grid; place-items: center; font-family: var(--display); font-weight: 800; }
@@ -1909,18 +1914,50 @@ nav.tabs button.foto[aria-current="page"] .fab { background: var(--apricot); }
     $("today-rec").innerHTML = list.map(function (r) { return recCard(r, true); }).join("") || '<p class="muted">Hoje as refeições são de montar, sem receita.</p>';
   }
   var recFrom = "receitas";
+  var MOTIV = [
+    "Cada refeição que você prepara é um carinho com você e com seu bebê. 💚",
+    "Você não precisa ser perfeita, só constante. Um prato de cada vez.",
+    "Cozinhar para si mesma também é cuidar de quem você ama.",
+    "Seu corpo gerou uma vida e agora alimenta outra. Ele merece o melhor.",
+    "Pequenas escolhas hoje viram grandes resultados amanhã.",
+    "Comer bem não é dieta, é amor-próprio no prato.",
+    "Você está fazendo mais do que imagina. Orgulhe-se de cada passo!",
+    "Mãe forte se alimenta bem. Bora cozinhar! 💪",
+    "Emagrecer sem passar fome é possível, e você está provando isso.",
+    "O cansaço passa, o hábito fica. Continue!",
+    "Hoje você escolheu se cuidar. Isso já é uma vitória.",
+    "Leite bom vem de mãe bem nutrida. Você está no caminho certo!",
+    "Devagar também se chega. O importante é não parar.",
+    "Seu futuro eu vai agradecer por esta receita.",
+    "Você merece comida gostosa e saudável, todos os dias.",
+    "Cada receita feita é um tijolinho na sua nova rotina.",
+    "Respira, sorri e cozinha: você consegue!",
+    "Não é sobre o espelho, é sobre ter energia para viver seus dias com seu bebê."
+  ];
+  var DONE_MSG = [
+    "Arrasou! Mais uma receita saudável feita. 🎉",
+    "Parabéns! Você cuidou de você hoje. 💚",
+    "Que orgulho! Cada prato conta na sua meta.",
+    "Feito! Seu corpo e seu bebê agradecem. 👏"
+  ];
+  var motivI = Math.floor(Math.random() * MOTIV.length);
+  function nextMotiv() { motivI = (motivI + 1 + Math.floor(Math.random() * (MOTIV.length - 1))) % MOTIV.length; return MOTIV[motivI]; }
   function openRec(id) {
     var r = recById(id); if (!r) return;
     var days = r.dias.map(function (d) { return WEEK[d].name; }).join(", ");
     $("rec").innerHTML =
       '<div class="rhero ' + (REC_TONE[r.refeicao] || "leaf") + '">' + recIcon(r) +
         '<p class="eyebrow">' + esc(r.refeicao) + ' · ' + esc(days) + '</p><h2>' + esc(r.nome) + '</h2><p>' + esc(r.resumo) + '</p></div>' +
+      '<div class="motiv" role="note"><span class="mq" aria-hidden="true">\u201C</span><div><p id="motiv-txt">' + esc(nextMotiv()) + '</p><button type="button" id="motiv-next">Outra frase</button></div></div>' +
       '<div class="rfacts num"><div><b>' + r.tempo + '</b><small>minutos</small></div><div><b>' + r.porcoes + '</b><small>' + (r.porcoes > 1 ? "porções" : "porção") + '</small></div><div><b>' + r.kcal + '</b><small>kcal/porção</small></div></div>' +
       (r.tags && r.tags.length ? '<div class="rtags">' + r.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join("") + '</div>' : '') +
       '<div class="rsec"><h3>Ingredientes</h3><p class="muted" style="font-size:.85rem">Toque para marcar o que já separou.</p><ul class="ingr">' +
         r.ingredientes.map(function (x, i) { return '<li><label for="ri-' + i + '"><input type="checkbox" id="ri-' + i + '"><span>' + esc(x) + '</span></label></li>'; }).join("") + '</ul></div>' +
       '<div class="rsec"><h3>Modo de preparo</h3><ol class="rsteps">' + r.passos.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ol></div>' +
-      (r.dica ? '<div class="note"><p><strong>Dica:</strong> ' + esc(r.dica) + '</p></div>' : '');
+      (r.dica ? '<div class="note"><p><strong>Dica:</strong> ' + esc(r.dica) + '</p></div>' : '') +
+      '<button type="button" class="btn recdone" id="rec-done">Fiz essa receita! 💪</button>';
+    $("motiv-next").onclick = function () { $("motiv-txt").textContent = nextMotiv(); };
+    $("rec-done").onclick = function () { toast(DONE_MSG[Math.floor(Math.random() * DONE_MSG.length)], nextMotiv()); };
     show("receita");
   }
   document.addEventListener("click", function (e) {
