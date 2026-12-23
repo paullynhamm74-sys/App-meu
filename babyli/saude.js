@@ -1,19 +1,39 @@
-/* BabyLi: conteúdo de Saúde, Cuidados e Álbum (do nascimento aos 4 anos).
+/* BabyLi: conteúdo de Saúde, Cuidados e Álbum.
    Informações gerais baseadas na Caderneta da Criança (Ministério da Saúde) e na Sociedade Brasileira de Pediatria.
    Não substituem o pediatra. */
 
-// Calendário Nacional de Vacinação da criança (PNI). O calendário muda: sempre confira a Caderneta e o posto de saúde.
+// Cada dose: [chave (ou lista de chaves), nome, detalhe, "posto" se só existe na rede pública].
+// As chaves são compartilhadas entre os dois calendários: a hexavalente do particular vale pela pentavalente e pela VIP do posto.
+// Posto (SUS): Instrução Normativa do Calendário Nacional de Vacinação 2026, Ministério da Saúde.
 var VACINAS = [
-  { m: 0, idade: "Ao nascer", doses: [["bcg", "BCG", "dose única"], ["hepb0", "Hepatite B", "nas primeiras 24 horas"]] },
-  { m: 2, idade: "2 meses", doses: [["penta1", "Pentavalente", "1ª dose"], ["vip1", "Poliomielite inativada (VIP)", "1ª dose"], ["pneumo1", "Pneumocócica 10-valente", "1ª dose"], ["rota1", "Rotavírus", "1ª dose"]] },
+  { m: 0, idade: "Ao nascer", doses: [["bcg", "BCG", "dose única"], ["hepb0", "Hepatite B", "nas primeiras 12 horas de vida"]] },
+  { m: 2, idade: "2 meses", doses: [["penta1", "Pentavalente", "1ª dose"], ["vip1", "Poliomielite inativada (VIP)", "1ª dose"], ["pneumo1", "Pneumocócica 20-valente", "1ª dose"], ["rota1", "Rotavírus", "1ª dose"]] },
   { m: 3, idade: "3 meses", doses: [["menc1", "Meningocócica C", "1ª dose"]] },
   { m: 4, idade: "4 meses", doses: [["penta2", "Pentavalente", "2ª dose"], ["vip2", "Poliomielite inativada (VIP)", "2ª dose"], ["pneumo2", "Pneumocócica 10-valente", "2ª dose"], ["rota2", "Rotavírus", "2ª dose"]] },
   { m: 5, idade: "5 meses", doses: [["menc2", "Meningocócica C", "2ª dose"]] },
-  { m: 6, idade: "6 meses", doses: [["penta3", "Pentavalente", "3ª dose"], ["vip3", "Poliomielite inativada (VIP)", "3ª dose"], ["covid1", "Covid-19", "1ª dose (esquema conforme a vacina do posto)"], ["gripe1", "Influenza (gripe)", "a partir de 6 meses, todo ano na campanha"]] },
-  { m: 9, idade: "9 meses", doses: [["fa1", "Febre amarela", "1ª dose"]] },
-  { m: 12, idade: "12 meses", doses: [["scr1", "Tríplice viral (sarampo, caxumba e rubéola)", "1ª dose"], ["pneumor", "Pneumocócica 10-valente", "reforço"], ["menr", "Meningocócica", "reforço"]] },
-  { m: 15, idade: "15 meses", doses: [["dtp1", "DTP (tríplice bacteriana)", "1º reforço"], ["vipr", "Poliomielite (VIP)", "reforço"], ["hepa", "Hepatite A", "dose única"], ["tetra", "Tetra viral (sarampo, caxumba, rubéola e varicela)", "dose única"]] },
-  { m: 48, idade: "4 anos", doses: [["dtp2", "DTP (tríplice bacteriana)", "2º reforço"], ["far", "Febre amarela", "reforço"], ["vari2", "Varicela", "2ª dose"]] }
+  { m: 6, idade: "6 meses", doses: [["penta3", "Pentavalente", "3ª dose"], ["vip3", "Poliomielite inativada (VIP)", "3ª dose"], ["covid1", "Covid-19", "1ª dose"], ["gripe1", "Influenza (gripe)", "1ª dose. Depois, uma por ano até os 5 anos"]] },
+  { m: 7, idade: "7 meses", doses: [["covid2", "Covid-19", "2ª dose"], ["gripe2", "Influenza (gripe)", "2ª dose, 30 dias depois da primeira (só no primeiro ano em que toma)"]] },
+  { m: 9, idade: "9 meses", doses: [["covid3", "Covid-19", "3ª dose"], ["fa1", "Febre amarela", "1ª dose"]] },
+  { m: 12, idade: "12 meses", doses: [["scr1", "Tríplice viral (sarampo, caxumba e rubéola)", "1ª dose"], ["pneumor", "Pneumocócica 20-valente", "reforço"], ["menr", "Meningocócica ACWY", "reforço"]] },
+  { m: 15, idade: "15 meses", doses: [["dtp1", "DTP (tríplice bacteriana)", "1º reforço"], ["vipr", "Poliomielite inativada (VIP)", "1º reforço"], ["hepa", "Hepatite A", "dose única"], ["scr2", "Tríplice viral (sarampo, caxumba e rubéola)", "2ª dose"], ["vari1", "Varicela (catapora)", "1ª dose"]] },
+  { m: 48, idade: "4 anos", doses: [["dtp2", "DTP (tríplice bacteriana)", "2º reforço"], ["vip4", "Poliomielite inativada (VIP)", "2º reforço"], ["far", "Febre amarela", "reforço"], ["vari2", "Varicela (catapora)", "2ª dose"]] },
+  { m: 108, idade: "9 anos", doses: [["hpv", "HPV", "dose única"]] }
+];
+// Particular: Calendário de Vacinação SBIm Criança 2026/2027 (revisão de 11/09/2026).
+var VACINAS_PART = [
+  { m: 0, idade: "Ao nascer", doses: [["bcg", "BCG", "dose única", "posto"], ["hepb0", "Hepatite B", "nas primeiras 12 horas de vida"], ["p_vsr", "Anticorpo contra o VSR (nirsevimabe ou clesrovimabe)", "protege contra bronquiolite, antes de 1 ano. Pergunte ao pediatra: depende da vacina da mãe na gravidez"]] },
+  { m: 2, idade: "2 meses", doses: [[["penta1", "vip1"], "Hexavalente acelular", "1ª dose. Vale por pentavalente e pólio"], ["pneumo1", "Pneumocócica 20 ou 15-valente", "1ª dose"], ["rota1", "Rotavírus pentavalente", "1ª dose"]] },
+  { m: 3, idade: "3 meses", doses: [["menc1", "Meningocócica ACWY", "1ª dose"], ["p_menb1", "Meningocócica B", "1ª dose"]] },
+  { m: 4, idade: "4 meses", doses: [[["penta2", "vip2"], "Hexavalente ou pentavalente acelular", "2ª dose"], ["pneumo2", "Pneumocócica 20 ou 15-valente", "2ª dose"], ["rota2", "Rotavírus pentavalente", "2ª dose"]] },
+  { m: 5, idade: "5 meses", doses: [["menc2", "Meningocócica ACWY", "2ª dose"], ["p_menb2", "Meningocócica B", "2ª dose"]] },
+  { m: 6, idade: "6 meses", doses: [[["penta3", "vip3"], "Hexavalente acelular", "3ª dose"], ["p_pneumo3", "Pneumocócica 20 ou 15-valente", "3ª dose"], ["p_rota3", "Rotavírus pentavalente", "3ª dose"], ["gripe1", "Influenza (gripe)", "1ª dose. Depois, uma por ano"], ["covid1", "Covid-19", "1ª dose", "posto"]] },
+  { m: 7, idade: "7 meses", doses: [["gripe2", "Influenza (gripe)", "2ª dose, 1 mês depois da primeira (só na primeira vez que toma)"], ["covid2", "Covid-19", "2ª dose", "posto"]] },
+  { m: 9, idade: "9 meses", doses: [["fa1", "Febre amarela", "1ª dose"], ["covid3", "Covid-19", "3ª dose", "posto"]] },
+  { m: 12, idade: "12 a 15 meses", doses: [["scr1", "Tríplice viral (sarampo, caxumba e rubéola)", "1ª dose, aos 12 meses"], ["vari1", "Varicela (catapora)", "1ª dose, aos 12 meses"], ["hepa", "Hepatite A", "1ª dose, aos 12 meses"], ["pneumor", "Pneumocócica 20 ou 15-valente", "reforço"], ["menr", "Meningocócica ACWY", "reforço"], ["p_menbr", "Meningocócica B", "reforço"]] },
+  { m: 15, idade: "15 a 24 meses", doses: [[["dtp1", "vipr"], "Pentavalente acelular (com pólio e Hib)", "reforço, entre 15 e 18 meses"], ["scr2", "Tríplice viral ou tetraviral", "2ª dose"], ["vari2", "Varicela ou tetraviral", "2ª dose"], ["p_hepa2", "Hepatite A", "2ª dose, aos 18 meses"]] },
+  { m: 48, idade: "4 a 6 anos", doses: [[["dtp2", "vip4"], "Tríplice bacteriana acelular com pólio", "reforço"], ["far", "Febre amarela", "2ª dose, aos 4 anos"], ["p_deng1", "Dengue (Qdenga)", "1ª dose, a partir de 4 anos"], ["p_deng2", "Dengue (Qdenga)", "2ª dose, 3 meses depois da primeira"]] },
+  { m: 60, idade: "5 a 6 anos", doses: [["p_menr2", "Meningocócica ACWY", "2º reforço"]] },
+  { m: 108, idade: "9 anos", doses: [["p_hpv1", "HPV 9-valente", "1ª dose"], ["p_hpv2", "HPV 9-valente", "2ª dose, 6 meses depois"], ["p_dtpa", "Tríplice bacteriana acelular do adulto (dTpa)", "reforço"]] }
 ];
 
 // Consultas de rotina (puericultura) recomendadas pelo Ministério da Saúde
@@ -28,7 +48,11 @@ var CONSULTAS = [
   { k: "c18", m: 18, nome: "18 meses", txt: "Fala, marcha, comportamento e alimentação da família." },
   { k: "c24", m: 24, nome: "2 anos", txt: "Crescimento, fala, sono, telas e dentes." },
   { k: "c36", m: 36, nome: "3 anos", txt: "Consulta anual: visão, dentes, desenvolvimento." },
-  { k: "c48", m: 48, nome: "4 anos", txt: "Consulta anual e vacinas dos 4 anos." }
+  { k: "c48", m: 48, nome: "4 anos", txt: "Consulta anual e vacinas dos 4 anos." },
+  { k: "c60", m: 60, nome: "5 anos", txt: "Consulta anual: crescimento, visão, dentes e escola." },
+  { k: "c72", m: 72, nome: "6 anos", txt: "Consulta anual: crescimento, alimentação e sono." },
+  { k: "c84", m: 84, nome: "7 anos", txt: "Consulta anual: crescimento, visão, dentes e escola." },
+  { k: "c96", m: 96, nome: "8 anos", txt: "Consulta anual: crescimento, alimentação e sono." }
 ];
 
 // Marcos do desenvolvimento (Caderneta da Criança). Cada criança tem seu ritmo.

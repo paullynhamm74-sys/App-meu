@@ -1,5 +1,5 @@
 // BabyLi Papinha: funciona offline depois da primeira abertura
-var CACHE = "babyli-v17";
+var CACHE = "babyli-v18";
 var FILES = ["./", "./index.html", "./manifest.webmanifest", "./receitas.js", "./ilustra.js", "./saude.js", "./imagens.js", "./abertura.js",
   "./img/abertura-engatinha.webp", "./img/abertura-sentada.webp", "./img/abertura-riso.webp", "./som/risada.mp3", "./som/magia.mp3",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];

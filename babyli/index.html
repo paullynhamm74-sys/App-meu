@@ -673,6 +673,33 @@ a.sos { text-decoration: none; }
 .vrow b { font-weight: 800; }
 .vrow small { display: block; color: var(--muted); font-size: .84rem; line-height: 1.4; }
 .vrow input[type="date"] { display: block; margin-top: 8px; min-height: 44px; border: 1.5px solid var(--line); background: var(--surface); border-radius: var(--r-sm); padding: 6px 10px; font-size: .92rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.vrow .tag, .vrow .pill { margin-top: 7px; width: fit-content; white-space: normal; }
+.vdet { display: flex; flex-wrap: wrap; gap: 8px; }
+.vdet select { margin-top: 8px; min-height: 44px; border: 1.5px solid var(--line); background: var(--surface); border-radius: var(--r-sm); padding: 6px 10px; font-size: .92rem; font-weight: 700; }
+.cons { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); padding: 14px; display: grid; gap: 10px; }
+.cons header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 10px; }
+.cons header b { font-size: 1.12rem; font-weight: 700; }
+.cons ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+.cons li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; overflow-wrap: anywhere; }
+.cons li svg { width: 20px; height: 20px; margin-top: 2px; color: var(--beet); }
+.cons a { color: var(--beet-ink); font-weight: 700; }
+.cons.ret { border-style: dashed; border-color: var(--line-strong); }
+.cons.passada { box-shadow: none; background: var(--surface-2); }
+.seg.quatro { display: grid; grid-template-columns: repeat(4, 1fr); }
+.seg.quatro button:nth-child(4n+1) { border-left: 0; }
+.seg.quatro button:nth-child(n+5) { border-top: 1px solid var(--line); }
+.mtile small.kg { color: var(--beet-ink); font-weight: 800; }
+.mtile small.kg.falta { font-weight: 600; text-decoration: underline; }
+.antes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.antes figure { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); overflow: hidden; box-shadow: var(--shadow-sm); }
+.antes img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+.antes figcaption { padding: 10px; display: grid; gap: 4px; }
+.antes label { font-size: .84rem; font-weight: 700; color: var(--muted); }
+.antes select { min-height: 44px; width: 100%; border: 1.5px solid var(--line-strong); background: var(--surface-2); border-radius: var(--r-sm); padding: 6px 8px; font-weight: 700; }
+.antes b { font-size: 1.2rem; }
+.linha.evl { grid-template-columns: 56px 1fr auto; }
+.linha.evl .li { width: 56px; height: 56px; overflow: hidden; }
+.linha.evl .li img { width: 100%; height: 100%; object-fit: cover; }
 .vrow input[type="date"]:focus-visible { border-color: var(--beet); outline-offset: 1px; }
 
 /* crescimento */
@@ -1587,8 +1614,9 @@ var MAPA = [
     ["notas", "Notas e salvas", "Anotações, favoritas e já provou", "i-note", "anotar reação gostou não gostou"]] },
   { tab: "saude", nome: "Saúde", ic: "i-cross", itens: [
     ["saude:guia", "Guia", "Febre, engasgo, alergia e mais", "i-alert", "saúde doença emergência SAMU 192"],
-    ["saude:vacinas", "Vacinas", "As que já tomou e as próximas", "i-syringe", "calendário caderneta posto dose"],
-    ["saude:consultas", "Consultas", "Datas do pediatra e testes", "i-steth", "médico rotina recém-nascido pezinho"],
+    ["saude:vacinas", "Vacinas", "No posto ou na clínica particular", "i-syringe", "calendário caderneta posto dose particular clínica SUS"],
+    ["saude:pediatra", "Pediatra", "Dia, hora, médico e retorno", "i-steth", "médico doutor consulta marcar agenda retorno particular convênio"],
+    ["saude:consultas", "Consultas de rotina", "Em que idade ir e os testes", "i-cal", "rotina recém-nascido pezinho puericultura"],
     ["saude:crescimento", "Crescimento", "Peso, altura e a curva", "i-chart", "medidas gráfico balança"],
     ["saude:desenvolvimento", "Desenvolvimento", "O que já faz em cada idade", "i-steps", "marcos sentar andar falar engatinhar"]] },
   { tab: "cuidados", nome: "Cuidados", ic: "i-hands", itens: [
@@ -1597,7 +1625,8 @@ var MAPA = [
     ["cuidados:seguranca", "Segurança", "Em casa, no carro e no sol", "i-shield", "queda cadeirinha tomada piscina"],
     ["cuidados:brincar", "Brincar e telas", "Estímulos e tempo de tela", "i-blocks", "celular tv brinquedo"]] },
   { tab: "album", nome: "Álbum", ic: "i-camera", itens: [
-    ["album:meses", "Mês a mês", "Uma foto por mês, até 4 anos", "i-camera", "fotos mesversário"],
+    ["album:meses", "Mês a mês", "Foto e peso de cada mês, até 8 anos", "i-camera", "fotos mesversário peso"],
+    ["album:evolucao", "Evolução", "Antes e depois, com o peso", "i-chart", "peso altura comparar crescimento fotos"],
     ["album:primeiras", "Primeiras vezes", "Dente, passo, palavra e outras", "i-star", "momentos fotos"],
     ["album:nascimento", "Nascimento", "Foto, hora, peso e a história", "i-baby", "maternidade parto nasceu"],
     ["album:copia", "Cópia de segurança", "Guardar e restaurar tudo", "i-save", "backup trocar de celular baixar"]] }
@@ -1694,6 +1723,7 @@ function albApagar(k) {
   delete ALB[k];
   return idb().then(function (db) { return new Promise(function (ok) { var tx = db.transaction("album", "readwrite"); tx.objectStore("album").delete(k); tx.oncomplete = ok; tx.onerror = ok; }); });
 }
+var ALB_MAX = 96; // o álbum vai até os 8 anos
 function mesTitulo(n) { return n === 0 ? "Recém-nascida" : n < 12 ? n + (n === 1 ? " mês" : " meses") : (n % 12 ? Math.floor(n / 12) + "a " + (n % 12) + "m" : (n / 12) + (n === 12 ? " ano" : " anos")); }
 
 function ic(id) { return '<svg aria-hidden="true"><use href="#' + id + '"/></svg>'; }
@@ -1780,26 +1810,57 @@ function cardContador() {
   return h + '</section>';
 }
 
+/* vacinas: posto (SUS) ou particular. "vacinas" guarda a data de cada chave e "vacOnde" guarda onde tomou. */
+function modoVac() { return load("vacModo", "sus") === "part" ? "part" : "sus"; }
+function listaVac() { return modoVac() === "part" ? VACINAS_PART : VACINAS; }
+function chaves(d) { return [].concat(d[0]); }
+function idDose(d) { return chaves(d).join("+"); }
+function lerVacinas() {
+  var v = load("vacinas", {});
+  // antes a tetra viral era uma dose só: agora são a 2ª tríplice viral e a 1ª varicela
+  if (v.tetra) { v.scr2 = v.scr2 || v.tetra; v.vari1 = v.vari1 || v.tetra; delete v.tetra; save("vacinas", v); }
+  return v;
+}
+function vacFeita(v, d) { return chaves(d).every(function (k) { return v[k]; }); }
 function proximasVacinas(m) {
-  var vac = load("vacinas", {}), atrasadas = [], prox = null;
-  VACINAS.forEach(function (g) {
-    g.doses.forEach(function (d) { if (g.m <= m && !vac[d[0]]) atrasadas.push(d[1] + " (" + g.idade + ")"); });
+  var vac = lerVacinas(), atrasadas = [], prox = null;
+  listaVac().forEach(function (g) {
+    g.doses.forEach(function (d) { if (g.m <= m && !vacFeita(vac, d)) atrasadas.push(d[1] + " (" + g.idade + ")"); });
     if (!prox && g.m > m) prox = g;
   });
   return { atrasadas: atrasadas, prox: prox };
 }
+
+/* ---------- pediatra: consultas marcadas e retornos ---------- */
+var TIPO_CONS = { sus: "Posto (SUS)", part: "Particular", conv: "Convênio" };
+function lerAgenda() { return load("agenda", []); }
+function quandoTxt(iso, hora) {
+  var dias = Math.round((new Date(iso + "T12:00:00") - new Date(hojeISO() + "T12:00:00")) / 864e5), sem = ["domingo", "segunda", "terça", "quarta", "quinta", "sexta", "sábado"][new Date(iso + "T12:00:00").getDay()];
+  return (dias === 0 ? "Hoje" : dias === 1 ? "Amanhã" : sem.charAt(0).toUpperCase() + sem.slice(1) + ", " + dataBR(iso)) + (hora ? " às " + esc(hora) : "");
+}
+/* o que vem pela frente: consultas não feitas e retornos que ainda não viraram consulta */
+function eventosAgenda() {
+  var ag = lerAgenda(), ev = [];
+  ag.forEach(function (c) {
+    if (!c.feito) ev.push({ data: c.data, hora: c.hora, c: c });
+    if (c.retorno && !ag.some(function (x) { return x.retDe === c.id; })) ev.push({ data: c.retorno, hora: "", c: c, ret: true });
+  });
+  return ev.sort(function (a, b) { return (a.data + (a.hora || "99")).localeCompare(b.data + (b.hora || "99")); });
+}
+function proximaConsulta() { return eventosAgenda().filter(function (e) { return e.data >= hojeISO(); })[0]; }
 function cardSaudeAgora() {
-  var m = idadeMeses(), pv = proximasVacinas(m), cons = load("consultas", {});
+  var m = idadeMeses(), pv = proximasVacinas(m), cons = load("consultas", {}), pc = proximaConsulta();
   var proxC = CONSULTAS.filter(function (c) { return !cons[c.k] && c.m >= Math.max(0, m - 1); })[0];
   var n = nascDate();
   var h = "";
   if (pv.atrasadas.length) h += linha('data-saba="vacinas"', "i-syringe", "Vacinas para conferir", pv.atrasadas.slice(0, 2).join(", ") + (pv.atrasadas.length > 2 ? " e mais " + (pv.atrasadas.length - 2) : "") + ". Marque as que ela já tomou.");
   else if (pv.prox) h += linha('data-saba="vacinas"', "i-syringe", "Próximas vacinas: " + pv.prox.idade, pv.prox.doses.map(function (d) { return d[1]; }).join(", ") + (n ? ' · em ' + fmtData(addMeses(n, pv.prox.m)) : ''));
-  if (proxC) h += linha('data-saba="consultas"', "i-steth", "Consulta de " + proxC.nome, n ? 'Por volta de ' + fmtData(addMeses(n, proxC.m)) : proxC.txt);
+  if (pc) h = linha('data-saba="pediatra"', "i-steth", (pc.ret ? "Retorno no pediatra: " : "Pediatra: ") + quandoTxt(pc.data, pc.hora), pc.c.medico ? esc(pc.c.medico) : "Toque para ver") + h;
+  else if (proxC) h += linha('data-saba="consultas"', "i-steth", "Consulta de " + proxC.nome, n ? 'Por volta de ' + fmtData(addMeses(n, proxC.m)) : proxC.txt);
   return h ? '<section class="block"><header><h2>Saúde agora</h2><button class="link" type="button" data-tab="saude">Abrir Saúde</button></header><div class="linhas">' + h + '</div></section>' : "";
 }
 function cardMesversario() {
-  var c = contador(); if (!c || c.m > 48) return "";
+  var c = contador(); if (!c || c.m > ALB_MAX) return "";
   var k = "mes-" + c.m, tem = ALB[k] && ALB[k].foto;
   if (c.diasNoMes > 6 || tem) return "";
   return '<section class="mesv"><div><span class="eyebrow">Álbum</span><br><b>' + (c.diasNoMes === 0 ? 'Hoje é mesversário! ' : '') + nomeBebe().charAt(0).toUpperCase() + nomeBebe().slice(1) + ' fez ' + mesTitulo(c.m).replace("Recém-nascida", "o primeiro dia") + '</b><p class="muted" style="margin:4px 0 0">Coloque a foto deste mês no álbum.</p></div><button class="btn" type="button" data-mes="' + c.m + '">Pôr foto</button></section>';
@@ -2093,7 +2154,7 @@ function indice() {
   });
   ATALHOS.forEach(function (x) { add("tela", x[1], x[2], x[4], { a: 'data-ir="' + x[0] + '"', i: x[3] }); });
   ["saude", "cuidados"].forEach(function (g) { GUIAS[g].forEach(function (x) { add(g, x.t, x.sub, x.p.join(" ") + " " + (x.alerta || ""), { a: 'data-guia="' + g + ":" + x.id + '"', i: GUIA_IC[x.id] || x.ic, c: x.tom === "no" ? "no" : "" }); }); });
-  VACINAS.forEach(function (v) { v.doses.forEach(function (d) { add("vacina", d[1], v.idade + ", " + d[2], "vacina", { a: 'data-ir="saude:vacinas:vac=' + d[0] + '"', i: "i-syringe" }); }); });
+  [[VACINAS, "posto", "sus"], [VACINAS_PART, "particular", "part"]].forEach(function (l) { l[0].forEach(function (v) { v.doses.forEach(function (d) { if (l[1] === "particular" && d[3]) return; add("vacina", d[1], v.idade + ", " + d[2] + " · " + l[1], "vacina " + l[1], { a: 'data-ir="saude:vacinas:vac=' + idDose(d) + ':' + l[2] + '"', i: "i-syringe" }); }); }); });
   CONSULTAS.forEach(function (c) { add("consulta", "Consulta: " + c.nome, c.txt, "pediatra", { a: 'data-ir="saude:consultas:cons=' + c.k + '"', i: "i-steth" }); });
   MARCOS_DEV.forEach(function (g) { g.itens.forEach(function (x, i) { add("marco", x, "Por volta de " + aPartir(g.m), "", { a: 'data-ir="saude:desenvolvimento:marco=' + g.m + "-" + i + '"', i: "i-steps" }); }); });
   PRIMEIRAS.forEach(function (x, i) { add("album", x, "Guardar foto e data", "", { a: 'data-ir="album:primeiras:pv=pv-' + i + '"', i: "i-star" }); });
@@ -2163,6 +2224,7 @@ function irPara(d) {
   if (p[0] === "fases" && p[1]) ui.comoVer = p[1];
   if (p[0] === "notas") ui.notaVer = p[1] || "notas";
   if (p[0] === "semana") { ui.modoSemana = p[1] === "tabela" ? "tabela" : "dia"; if (p[1] === "compras") sel = "details.shop"; }
+  if (p[1] === "vacinas" && p[3]) save("vacModo", p[3]);
   if (p[1] === "regras") sel = "#regras";
   if (p[1] === "alimento") { var a = ALIMENTOS[+p[2]]; ui.verMeses = null; ui.grupo = a[1]; ui.abertoA = a[0]; sel = '.food > button[aria-expanded="true"]'; }
   else if (p[2]) { var kv = p[2].split("="); sel = '[data-' + kv[0] + '="' + kv[1] + '"]'; }
@@ -2186,7 +2248,7 @@ function fixar(t, attr) {
 var modal = document.getElementById("modal");
 function openPerfil() {
   var opts = "";
-  for (var i = 0; i <= 72; i++) opts += '<option value="' + i + '"' + (i === perfil.meses ? " selected" : "") + '>' + idadeTxt(i) + '</option>';
+  for (var i = 0; i <= 108; i++) opts += '<option value="' + i + '"' + (i === perfil.meses ? " selected" : "") + '>' + idadeTxt(i) + '</option>';
   modal.innerHTML = '<form class="card" id="perfilForm"><h2>Sobre a bebê</h2>' +
     '<div class="field"><label for="pNome">Nome</label><input id="pNome" type="text" maxlength="30" placeholder="Ex.: Liz" value="' + esc(perfil.nome) + '"></div>' +
     '<div class="field"><label for="pNasc">Data de nascimento</label><input id="pNasc" type="date" value="' + esc(perfil.nasc) + '"><small>Com a data, a idade e a fase mudam sozinhas a cada mês.</small></div>' +
@@ -2324,35 +2386,42 @@ function openGuia(grupo, id) {
 
 function viewSaude() {
   var m = idadeMeses(), aba = ui.saudeAba || "guia", n = nascDate();
-  var frases = { guia: "O que fazer e quando procurar ajuda.", vacinas: "Marque as que ela já tomou.", consultas: "As consultas de rotina, com as datas.", crescimento: "Anote o peso e a altura dela.", desenvolvimento: "O que ela já faz em cada idade." };
+  var frases = { guia: "O que fazer e quando procurar ajuda.", vacinas: "Marque as que ela já tomou.", pediatra: "As consultas marcadas e os retornos.", consultas: "Em que idade levar ao médico.", crescimento: "Anote o peso e a altura dela.", desenvolvimento: "O que ela já faz em cada idade." };
   var h = cabeca("i-cross", "Saúde", frases[aba], subnav(subsDe("saude"), aba, "data-saba"));
   if (aba === "guia") {
     h += '<section class="urg"><h2>É urgente?</h2>' + SOS + '<div class="linhas">' + GUIAS.saude.filter(function (g) { return URGENTES.indexOf(g.id) >= 0; }).map(function (g) { return linha('data-guia="saude:' + g.id + '"', GUIA_IC[g.id] || g.ic, g.t, g.sub, "no"); }).join("") + '</div></section>';
     h += gruposGuia("saude");
   } else if (aba === "vacinas") {
-    var vac = load("vacinas", {}), pv = proximasVacinas(m);
-    h += '<p class="note" style="margin:0"><b>' + (pv.atrasadas.length ? pv.atrasadas.length + ' vacina' + (pv.atrasadas.length > 1 ? 's' : '') + ' para conferir.' : 'Tudo marcado até agora.') + '</b> Marque as vacinas que ela já tomou, conferindo a Caderneta da Criança. O calendário pode mudar: siga sempre o posto de saúde.</p>' + IR_AGORA;
-    VACINAS.forEach(function (g) {
-      var feitas = g.doses.filter(function (d) { return vac[d[0]]; }).length, agora = g.m === Math.max.apply(null, VACINAS.filter(function (x) { return x.m <= m; }).map(function (x) { return x.m; }));
-      h += '<section class="vgroup' + (agora ? ' now' : '') + '"><header><b>' + g.idade + '</b><span class="tag ' + (feitas === g.doses.length ? 'ok' : g.m <= m ? 'no' : 'age') + '">' + (feitas === g.doses.length ? 'Completo' : g.m <= m ? feitas + ' de ' + g.doses.length : (n ? fmtData(addMeses(n, g.m)) : 'Em breve')) + '</span></header>' +
+    var vac = lerVacinas(), onde = load("vacOnde", {}), pv = proximasVacinas(m), part = modoVac() === "part";
+    h += seg("Onde ela toma as vacinas", [["sus", "Posto (SUS)", "de graça"], ["part", "Particular", "clínica paga"]], modoVac(), "data-vacmodo");
+    h += '<p class="note" style="margin:0"><b>' + (pv.atrasadas.length ? pv.atrasadas.length + ' vacina' + (pv.atrasadas.length > 1 ? 's' : '') + ' para conferir.' : 'Tudo marcado até agora.') + '</b> ' +
+      (part ? 'Calendário das clínicas particulares, com vacinas que o posto não oferece, como a meningocócica B. O que você marcar aqui também conta no posto. Combine o esquema com o pediatra.' : 'Calendário gratuito do Ministério da Saúde. Marque as que ela já tomou, conferindo a Caderneta da Criança.') + '</p>' + IR_AGORA;
+    var lv = listaVac(), mAgora = Math.max.apply(null, lv.filter(function (x) { return x.m <= m; }).map(function (x) { return x.m; }));
+    lv.forEach(function (g) {
+      var feitas = g.doses.filter(function (d) { return vacFeita(vac, d); }).length;
+      h += '<section class="vgroup' + (g.m === mAgora ? ' now' : '') + '"><header><b>' + g.idade + '</b><span class="tag ' + (feitas === g.doses.length ? 'ok' : g.m <= m ? 'no' : 'age') + '">' + (feitas === g.doses.length ? 'Completo' : g.m <= m ? feitas + ' de ' + g.doses.length : (n ? fmtData(addMeses(n, g.m)) : 'Em breve')) + '</span></header>' +
         g.doses.map(function (d) {
-          var dt = vac[d[0]];
-          return '<label class="vrow"><input type="checkbox" data-vac="' + d[0] + '"' + (dt ? ' checked' : '') + '><span><b>' + d[1] + '</b><small>' + d[2] + '</small>' + (dt ? '<input type="date" data-vacdata="' + d[0] + '" value="' + dt + '" aria-label="Data em que tomou ' + d[1] + '">' : '') + '</span></label>';
+          var id = idDose(d), k0 = chaves(d)[0], ok = vacFeita(vac, d), lo = onde[k0] || "sus";
+          return '<label class="vrow"><input type="checkbox" data-vac="' + id + '"' + (ok ? ' checked' : '') + '><span><b>' + d[1] + '</b><small>' + d[2] + '</small>' + (d[3] ? '<span class="tag age">Só no posto, de graça</span>' : '') +
+            (ok ? '<span class="vdet"><input type="date" data-vacdata="' + id + '" value="' + vac[k0] + '" aria-label="Data em que tomou ' + d[1] + '"><select data-vaconde="' + id + '" aria-label="Onde tomou ' + d[1] + '"><option value="sus"' + (lo === "sus" ? ' selected' : '') + '>Posto</option><option value="part"' + (lo === "part" ? ' selected' : '') + '>Particular</option></select></span>' : '') + '</span></label>';
         }).join("") + '</section>';
     });
+    h += '<p class="fonte">' + (part ? 'Fonte: Calendário de Vacinação SBIm Criança 2026/2027, da Sociedade Brasileira de Imunizações.' : 'Fonte: Calendário Nacional de Vacinação 2026, do Ministério da Saúde.') + ' O calendário pode mudar: confirme sempre com o pediatra ou com quem vai aplicar.</p>';
+  } else if (aba === "pediatra") {
+    h += viewPediatra();
   } else if (aba === "consultas") {
-    var cs = load("consultas", {});
-    h += '<p class="note" style="margin:0">Consultas de rotina recomendadas pelo Ministério da Saúde, mesmo com ela bem. Leve a Caderneta da Criança.</p>';
+    var cs = load("consultas", {}), marcadas = {}; lerAgenda().forEach(function (x) { if (x.cons && !x.feito) marcadas[x.cons] = x; });
+    h += '<p class="note" style="margin:0">Mesmo com ela bem, estas são as idades de levar ao médico, no posto, no particular ou no convênio. Depois de 2 anos, uma vez por ano. Leve a Caderneta da Criança.</p>';
     h += '<section class="vgroup">' + CONSULTAS.map(function (c) {
       var dt = cs[c.k];
-      return '<label class="vrow"><input type="checkbox" data-cons="' + c.k + '"' + (dt ? ' checked' : '') + '><span><b>' + c.nome + (n ? ' <small style="display:inline">· ' + fmtData(addMeses(n, c.m)) + '</small>' : '') + '</b><small>' + c.txt + '</small>' + (dt ? '<input type="date" data-consdata="' + c.k + '" value="' + dt + '" aria-label="Data da consulta">' : '') + '</span></label>';
+      return '<label class="vrow"><input type="checkbox" data-cons="' + c.k + '"' + (dt ? ' checked' : '') + '><span><b>' + c.nome + (n ? ' <small style="display:inline">· ' + fmtData(addMeses(n, c.m)) + '</small>' : '') + '</b><small>' + c.txt + '</small>' + (dt ? '<input type="date" data-consdata="' + c.k + '" value="' + dt + '" aria-label="Data da consulta">' : marcadas[c.k] ? '<span class="tag age">Marcada: ' + quandoTxt(marcadas[c.k].data, marcadas[c.k].hora) + '</span>' : c.m >= m - 1 ? '<button class="pill" type="button" data-agnova="' + c.k + '">' + ic("i-cal") + 'Marcar no pediatra</button>' : '') + '</span></label>';
     }).join("") + '</section>';
     h += '<section class="block"><h2>Testes do recém-nascido</h2><button class="rcard" type="button" data-guia="saude:testes" style="grid-template-columns:46px 1fr"><span class="emo t-lanche">' + ic("i-foot") + '</span><span><b>Pezinho, orelhinha, olhinho, coraçãozinho e linguinha</b><small>Quando fazer cada um</small></span></button></section>';
   } else if (aba === "crescimento") {
     var med = load("medidas", []).slice().sort(function (a, b) { return a.data.localeCompare(b.data); });
     h += '<div class="grow"><form id="medForm"><div class="field"><label for="mData">Data</label><input id="mData" type="date" value="' + hojeISO() + '" required></div>' +
-      '<div class="field"><label for="mPeso">Peso (kg)</label><input id="mPeso" type="number" inputmode="decimal" step="0.01" min="1" max="40" placeholder="Ex.: 8,4"></div>' +
-      '<div class="field"><label for="mAlt">Altura (cm)</label><input id="mAlt" type="number" inputmode="decimal" step="0.1" min="30" max="130" placeholder="Ex.: 72"></div>' +
+      '<div class="field"><label for="mPeso">Peso (kg)</label><input id="mPeso" type="number" inputmode="decimal" step="0.01" min="1" max="90" placeholder="Ex.: 8,4"></div>' +
+      '<div class="field"><label for="mAlt">Altura (cm)</label><input id="mAlt" type="number" inputmode="decimal" step="0.1" min="30" max="170" placeholder="Ex.: 72"></div>' +
       '<p class="err" id="mErr" hidden style="grid-column:1/-1">Preencha o peso ou a altura.</p><button class="btn" type="submit">Anotar medida</button></form></div>';
     if (med.length) {
       h += grafico(med, "peso", "Peso (kg)") + grafico(med, "altura", "Altura (cm)");
@@ -2398,10 +2467,92 @@ function grafico(med, campo, titulo) {
   return '<section class="block"><h2 style="font-size:1.05rem">' + titulo + '</h2><div class="chartbox">' + o + '</div></section>';
 }
 
+function cartaoConsulta(c, passada) {
+  var linhas = [];
+  if (c.medico) linhas.push([ic("i-steth"), esc(c.medico)]);
+  if (c.local) linhas.push([ic("i-home"), esc(c.local)]);
+  if (c.tel) linhas.push([ic("i-screen"), '<a href="tel:' + esc(c.tel.replace(/[^\d+]/g, "")) + '">' + esc(c.tel) + '</a>']);
+  if (c.motivo) linhas.push([ic("i-note"), esc(c.motivo)]);
+  if (c.obs) linhas.push([ic("i-edit"), '<span style="white-space:pre-wrap">' + esc(c.obs) + '</span>']);
+  if (c.retorno) linhas.push([ic("i-swap"), 'Retorno: ' + quandoTxt(c.retorno)]);
+  return '<article class="cons' + (passada ? ' passada' : '') + '"><header><b>' + quandoTxt(c.data, c.hora) + '</b><span class="tag age">' + TIPO_CONS[c.tipo || "sus"] + '</span></header>' +
+    (linhas.length ? '<ul>' + linhas.map(function (l) { return '<li>' + l[0] + '<span>' + l[1] + '</span></li>'; }).join("") + '</ul>' : '') +
+    '<div class="mact">' + (c.feito ? '' : '<button class="pill" type="button" data-agfeito="' + c.id + '">' + ic("i-check") + 'Já fomos</button>') +
+    '<button class="pill" type="button" data-agedit="' + c.id + '">' + ic("i-edit") + 'Editar</button>' + (c.feito ? '' : '<button class="pill" type="button" data-agcal="' + c.id + '">' + ic("i-cal") + 'Pôr no calendário</button>') + '</div></article>';
+}
+function viewPediatra() {
+  var ev = eventosAgenda(), hj = hojeISO(), h = '<button class="btn addbtn" type="button" data-agnova>' + ic("i-plus") + 'Marcar consulta</button>';
+  var venc = ev.filter(function (e) { return e.data < hj && !e.ret; }), prox = ev.filter(function (e) { return e.data >= hj || e.ret; });
+  var cartao = function (e) {
+    if (!e.ret) return cartaoConsulta(e.c);
+    return '<article class="cons ret"><header><b>' + quandoTxt(e.data) + '</b><span class="tag warn">Retorno</span></header><ul><li>' + ic("i-steth") + '<span>' + (e.c.medico ? esc(e.c.medico) : "Pediatra") + ', retorno da consulta de ' + dataBR(e.c.data) + '</span></li></ul><div class="mact"><button class="pill" type="button" data-agret="' + e.c.id + '">' + ic("i-clock") + 'Colocar a hora</button></div></article>';
+  };
+  if (venc.length) h += '<section class="block"><h2>Já passou o dia</h2><p class="muted" style="margin:0">Toque em "Já fomos" ou em "Editar" para mudar a data.</p>' + venc.map(cartao).join("") + '</section>';
+  h += '<section class="block"><h2>Próximas</h2>' + (prox.length ? prox.map(cartao).join("") : '<p class="empty">Nenhuma consulta marcada. Anote aqui o dia, a hora, o nome do médico e o retorno.</p>') + '</section>';
+  var feitas = lerAgenda().filter(function (c) { return c.feito; }).sort(function (a, b) { return b.data.localeCompare(a.data); });
+  if (feitas.length) h += '<section class="block"><h2>Já foram</h2>' + feitas.map(function (c) { return cartaoConsulta(c, true); }).join("") + '</section>';
+  return h + '<p class="fonte">Fica guardado só neste celular. O app não avisa quando está fechado: para receber um lembrete, toque em "Pôr no calendário".</p>';
+}
+function editarConsulta(id, base) {
+  var ag = lerAgenda(), c = id ? ag.filter(function (x) { return x.id === id; })[0] : null, ult = ag[ag.length - 1] || {}, novo = !c;
+  c = c || Object.assign({ data: "", hora: "", medico: ult.medico || "", tipo: ult.tipo || (modoVac() === "part" ? "part" : "sus"), local: ult.local || "", tel: ult.tel || "", motivo: "", obs: "", retorno: "" }, base || {});
+  var nomes = {}; ag.forEach(function (x) { if (x.medico) nomes[x.medico] = 1; });
+  modal.innerHTML = '<form class="card" id="agForm"><h2>' + (novo ? (c.retDe ? 'Marcar o retorno' : 'Marcar consulta') : 'Editar consulta') + '</h2>' +
+    '<div class="row2"><div class="field"><label for="agData">Dia</label><input id="agData" type="date" value="' + esc(c.data) + '" required></div><div class="field"><label for="agHora">Hora</label><input id="agHora" type="time" value="' + esc(c.hora) + '"></div></div>' +
+    '<div class="field"><label for="agMed">Nome do médico</label><input id="agMed" type="text" maxlength="60" list="agMeds" placeholder="Ex.: Dra. Ana Souza" value="' + esc(c.medico) + '"><datalist id="agMeds">' + Object.keys(nomes).map(function (x) { return '<option value="' + esc(x) + '">'; }).join("") + '</datalist></div>' +
+    '<div class="field"><span style="font-weight:700">Atendimento</span><div class="radios">' + Object.keys(TIPO_CONS).map(function (k) { return '<label class="chip"><input type="radio" name="agTipo" value="' + k + '"' + (c.tipo === k ? ' checked' : '') + '>' + TIPO_CONS[k] + '</label>'; }).join("") + '</div></div>' +
+    '<div class="field"><label for="agRet">Data do retorno</label><input id="agRet" type="date" value="' + esc(c.retorno || "") + '"><small>Se o médico pediu para voltar. Pode deixar em branco e colocar depois.</small></div>' +
+    '<div class="field"><label for="agLocal">Onde</label><input id="agLocal" type="text" maxlength="80" placeholder="Clínica, posto ou endereço" value="' + esc(c.local) + '"></div>' +
+    '<div class="field"><label for="agTel">Telefone</label><input id="agTel" type="tel" maxlength="24" value="' + esc(c.tel) + '"></div>' +
+    '<div class="field"><label for="agMot">Motivo</label><input id="agMot" type="text" maxlength="80" placeholder="Ex.: consulta de 1 ano" value="' + esc(c.motivo) + '"></div>' +
+    '<div class="field"><label for="agObs">Perguntas e o que o médico disse</label><textarea id="agObs" rows="3" maxlength="1000">' + esc(c.obs) + '</textarea></div>' +
+    '<p class="err" id="agErr" hidden></p>' + (novo ? '' : '<button class="btn ghost" type="button" data-agdel="' + c.id + '">' + (ui.agApagar === c.id ? 'Apagar mesmo? Toque de novo' : 'Apagar consulta') + '</button>') +
+    '<div class="row2"><button class="btn ghost" type="button" data-cancel>Cancelar</button><button class="btn" type="submit">Salvar</button></div></form>';
+  modal.hidden = false;
+  document.getElementById("agForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var v = function (x) { return document.getElementById(x).value.trim(); }, er = document.getElementById("agErr");
+    if (!v("agData")) { er.hidden = false; er.textContent = "Escolha o dia da consulta."; return; }
+    if (v("agRet") && v("agRet") <= v("agData")) { er.hidden = false; er.textContent = "O retorno precisa ser depois do dia da consulta."; return; }
+    var n = Object.assign({}, c, { id: c.id || "ag" + Date.now(), data: v("agData"), hora: v("agHora"), medico: v("agMed"), tipo: (document.querySelector('input[name="agTipo"]:checked') || {}).value || "sus", local: v("agLocal"), tel: v("agTel"), motivo: v("agMot"), obs: v("agObs"), retorno: v("agRet") });
+    save("agenda", lerAgenda().filter(function (x) { return x.id !== n.id; }).concat(n));
+    modal.hidden = true; ui.agApagar = null; ui.saudeAba = "pediatra"; if (tab !== "saude") go("saude"); else keepRender();
+  });
+}
+/* arquivo de calendário (.ics) com aviso 1 dia e 2 horas antes */
+function calendarioConsulta(id) {
+  var c = lerAgenda().filter(function (x) { return x.id === id; })[0]; if (!c) return;
+  var t = function (x) { return String(x || "").replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\r?\n/g, "\\n"); }, dia = c.data.replace(/-/g, ""), l = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BabyLi//PT-BR", "BEGIN:VEVENT", "UID:" + c.id + "@babyli", "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g, "")];
+  if (c.hora) l.push("DTSTART:" + dia + "T" + c.hora.replace(":", "") + "00", "DURATION:PT1H"); else l.push("DTSTART;VALUE=DATE:" + dia);
+  l.push("SUMMARY:" + t("Pediatra" + (perfil.nome ? " de " + perfil.nome : "") + (c.medico ? ": " + c.medico : ""))); if (c.local) l.push("LOCATION:" + t(c.local)); if (c.motivo) l.push("DESCRIPTION:" + t(c.motivo));
+  ["-P1D", "-PT2H"].forEach(function (a) { l.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Pediatra", "TRIGGER:" + a, "END:VALARM"); }); l.push("END:VEVENT", "END:VCALENDAR");
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([l.join("\r\n")], { type: "text/calendar" })); a.download = "pediatra-" + c.data + ".ics"; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+}
+
 function viewCuidados() {
   var aba = ui.cuidAba || "tudo";
   var h = cabeca("i-hands", "Cuidados", "O dia a dia, do nascimento aos 4 anos.", subnav([["tudo", "Tudo"]].concat(subsDe("cuidados")), aba, "data-caba"));
   return h + gruposGuia("cuidados", aba === "tudo" ? null : aba) + note();
+}
+
+function pesoTxt(p) { return String(p).replace(".", ",") + " kg"; }
+function mesesAlbum() { var l = []; for (var i = 0; i <= ALB_MAX; i++) { var a = ALB["mes-" + i]; if (a && (a.foto || a.peso || a.altura)) l.push({ m: i, a: a }); } return l; }
+function viewEvolucao() {
+  var l = mesesAlbum(), fotos = l.filter(function (x) { return x.a.foto; }), pesos = l.filter(function (x) { return x.a.peso; }), h = "";
+  if (!l.length) return '<p class="empty">Coloque a foto e o peso em "Mês a mês". Aqui aparece a evolução dela, lado a lado.</p><button class="btn" type="button" data-mes="' + Math.min(ALB_MAX, idadeMeses()) + '">Pôr a foto e o peso deste mês</button>';
+  if (fotos.length > 1) {
+    var tem = function (v) { return fotos.some(function (x) { return x.m === v; }); }, de = tem(ui.evDe) ? ui.evDe : fotos[0].m, ate = tem(ui.evAte) ? ui.evAte : fotos[fotos.length - 1].m;
+    var lado = function (v, id, rot) { var a = ALB["mes-" + v]; return '<figure><img src="' + a.foto + '" alt="Foto de ' + mesTitulo(v) + '"><figcaption><label for="' + id + '">' + rot + '</label><select id="' + id + '">' + fotos.map(function (x) { return '<option value="' + x.m + '"' + (x.m === v ? ' selected' : '') + '>' + mesTitulo(x.m) + '</option>'; }).join("") + '</select><b>' + (a.peso ? pesoTxt(a.peso) : 'sem peso') + '</b>' + (a.altura ? '<small>' + String(a.altura).replace(".", ",") + ' cm</small>' : '') + '</figcaption></figure>'; };
+    var pa = +ALB["mes-" + de].peso, pb = +ALB["mes-" + ate].peso;
+    h += '<section class="block"><h2>Antes e depois</h2><div class="antes">' + lado(de, "evDe", "Antes") + lado(ate, "evAte", "Depois") + '</div>' + (pa && pb && de !== ate ? '<p class="note" style="margin:0"><b>' + (pb >= pa ? 'Ganhou ' : 'Diferença de ') + pesoTxt(Math.abs(pb - pa).toFixed(2).replace(/\.?0+$/, "")) + '</b> entre ' + mesTitulo(Math.min(de, ate)).toLowerCase() + ' e ' + mesTitulo(Math.max(de, ate)).toLowerCase() + '.</p>' : '') + '</section>';
+  }
+  var med = load("medidas", []).slice().sort(function (a, b) { return a.data.localeCompare(b.data); });
+  h += grafico(med, "peso", "Peso (kg)") + grafico(med, "altura", "Altura (cm)");
+  h += '<section class="block"><h2>Mês a mês</h2><div class="linhas">' + l.slice().reverse().map(function (x) {
+    var ant = pesos.filter(function (y) { return y.m < x.m; }).pop(), dif = x.a.peso && ant ? +(x.a.peso - ant.a.peso).toFixed(2) : null;
+    return '<button class="linha evl" type="button" data-mes="' + x.m + '"><span class="li">' + (x.a.foto ? '<img src="' + x.a.foto + '" alt="">' : ic("i-camera")) + '</span><span><b>' + mesTitulo(x.m) + (x.a.peso ? ' · ' + pesoTxt(x.a.peso) : '') + '</b><small>' + (x.a.peso ? (dif == null ? 'Primeiro peso anotado' : (dif > 0 ? '+' : dif < 0 ? '−' : '') + pesoTxt(Math.abs(dif)) + ' desde ' + mesTitulo(ant.m).toLowerCase()) : 'Toque para pôr o peso') + '</small></span><svg class="seta" aria-hidden="true"><use href="#i-chev"/></svg></button>';
+  }).join("") + '</div></section>';
+  return h + '<p class="fonte">Cada criança cresce no seu ritmo. Mostre a evolução ao pediatra, que compara com as curvas da Caderneta.</p>';
 }
 
 function viewAlbum() {
@@ -2410,15 +2561,17 @@ function viewAlbum() {
   if (albErro) h += '<p class="warnbox" style="margin:0">' + albErro + '</p>';
   if (!albPronto) return h + '<p class="empty">Abrindo o álbum…</p>';
   if (aba === "meses") {
-    var com = 0; for (var c = 0; c <= 48; c++) if (ALB["mes-" + c] && ALB["mes-" + c].foto) com++;
-    var anos = [[0, 12, "1º ano"], [13, 24, "2º ano"], [25, 36, "3º ano"], [37, 48, "4º ano"]], ano = ui.albumAno != null ? ui.albumAno : m > 36 ? 3 : m > 24 ? 2 : m > 12 ? 1 : 0;
-    h += seg("Ano", anos.map(function (x, i) { var q = 0; for (var k = x[0]; k <= x[1]; k++) if (ALB["mes-" + k] && ALB["mes-" + k].foto) q++; return [i, x[2], q + (q === 1 ? " foto" : " fotos")]; }), ano, "data-ano");
-    h += '<p class="muted" style="margin:0">' + com + ' de 49 meses com foto.' + (n ? '' : ' Coloque a data de nascimento para ver a data de cada mesversário.') + '</p><div class="months">';
+    var com = 0; for (var c = 0; c <= ALB_MAX; c++) if (ALB["mes-" + c] && ALB["mes-" + c].foto) com++;
+    var anos = [0, 1, 2, 3, 4, 5, 6, 7].map(function (y) { return [y ? y * 12 + 1 : 0, y * 12 + 12, (y + 1) + "º ano"]; }), ano = ui.albumAno != null ? ui.albumAno : Math.max(0, Math.min(7, Math.ceil(m / 12) - 1));
+    h += seg("Ano", anos.map(function (x, i) { var q = 0; for (var k = x[0]; k <= x[1]; k++) if (ALB["mes-" + k] && ALB["mes-" + k].foto) q++; return [i, x[2], q + (q === 1 ? " foto" : " fotos")]; }), ano, "data-ano").replace('class="seg"', 'class="seg quatro"');
+    h += '<p class="muted" style="margin:0">' + com + ' de ' + (ALB_MAX + 1) + ' meses com foto.' + (n ? '' : ' Coloque a data de nascimento para ver a data de cada mesversário.') + '</p><div class="months">';
     for (var i = anos[ano][0]; i <= anos[ano][1]; i++) {
       var a = ALB["mes-" + i], fut = i > m;
-      h += '<button class="mtile' + (i === m ? ' now' : '') + (fut && !(a && a.foto) ? ' futuro' : '') + '" type="button" data-mes="' + i + '"><span class="ph">' + (a && a.foto ? '<img src="' + a.foto + '" alt="Foto de ' + mesTitulo(i) + '">' : ic("i-camera")) + '</span><span class="lb"><b>' + mesTitulo(i) + '</b><small>' + (n ? fmtData(addMeses(n, i)) : (a && a.foto ? 'com foto' : 'sem foto')) + '</small></span></button>';
+      h += '<button class="mtile' + (i === m ? ' now' : '') + (fut && !(a && a.foto) ? ' futuro' : '') + '" type="button" data-mes="' + i + '"><span class="ph">' + (a && a.foto ? '<img src="' + a.foto + '" alt="Foto de ' + mesTitulo(i) + '">' : ic("i-camera")) + '</span><span class="lb"><b>' + mesTitulo(i) + '</b><small>' + (n ? fmtData(addMeses(n, i)) : (a && a.foto ? 'com foto' : 'sem foto')) + '</small>' + (a && a.peso ? '<small class="kg">' + pesoTxt(a.peso) + '</small>' : a && a.foto && i >= 12 ? '<small class="kg falta">pôr o peso</small>' : '') + '</span></button>';
     }
     h += '</div>';
+  } else if (aba === "evolucao") {
+    h += viewEvolucao();
   } else if (aba === "primeiras") {
     var lista = PRIMEIRAS.map(function (t, i) { return { k: "pv-" + i, t: t }; });
     Object.keys(ALB).filter(function (k) { return k.indexOf("pvc-") === 0; }).sort().forEach(function (k) { lista.push({ k: k, t: ALB[k].titulo || "Momento especial" }); });
@@ -2457,16 +2610,14 @@ function ligarEditor(salvar) {
 function editarMes(i) {
   var a = ALB["mes-" + i] || {}, n = nascDate();
   modal.innerHTML = '<form class="card" id="edForm"><h2>' + mesTitulo(i) + (n ? ' <small class="muted" style="font-family:var(--body);font-size:.9rem">· ' + fmtData(addMeses(n, i)) + '</small>' : '') + '</h2>' + editorFoto(a.foto) +
+    '<div class="row2"><div class="field"><label for="edPeso">Quanto pesou (kg)</label><input id="edPeso" type="number" inputmode="decimal" step="0.01" min="0" max="90" placeholder="Ex.: 9,8" value="' + esc(a.peso || "") + '"></div><div class="field"><label for="edAlt">Altura (cm)</label><input id="edAlt" type="number" inputmode="decimal" step="0.1" value="' + esc(a.altura || "") + '"></div></div>' +
     '<div class="field"><label for="edNota">O que ela fez neste mês</label><textarea id="edNota" rows="3" maxlength="600" placeholder="Ex.: aprendeu a dar tchau, ama banana amassada.">' + esc(a.nota || "") + '</textarea></div>' +
-    '<div class="row2"><div class="field"><label for="edPeso">Peso (kg)</label><input id="edPeso" type="number" inputmode="decimal" step="0.01" value="' + esc(a.peso || "") + '"></div><div class="field"><label for="edAlt">Altura (cm)</label><input id="edAlt" type="number" inputmode="decimal" step="0.1" value="' + esc(a.altura || "") + '"></div></div>' +
     '<div class="row2"><button class="btn ghost" type="button" data-cancel>Cancelar</button><button class="btn" type="submit">Salvar</button></div></form>';
   ligarEditor(function () {
     var obj = { k: "mes-" + i, foto: ui.edFoto, nota: document.getElementById("edNota").value.trim(), peso: document.getElementById("edPeso").value, altura: document.getElementById("edAlt").value };
-    if (obj.peso || obj.altura) {
-      var med = load("medidas", []).filter(function (x) { return x.id !== "mes-" + i; });
-      med.push({ id: "mes-" + i, data: n ? isoDe(addMeses(n, i)) : hojeISO(), peso: obj.peso ? +obj.peso : null, altura: obj.altura ? +obj.altura : null });
-      save("medidas", med);
-    }
+    var med = load("medidas", []).filter(function (x) { return x.id !== "mes-" + i; });
+    if (obj.peso || obj.altura) med.push({ id: "mes-" + i, data: isoDe(n ? addMeses(n, i) : addMeses(hoje12(), i - idadeMeses())), peso: obj.peso ? +obj.peso : null, altura: obj.altura ? +obj.altura : null });
+    save("medidas", med);
     if (!obj.foto && !obj.nota && !obj.peso && !obj.altura) return albApagar(obj.k);
     return albSalvar(obj);
   });
@@ -2616,6 +2767,13 @@ document.addEventListener("click", function (e) {
     return;
   }
   if (d.semfoto) { try { localStorage.removeItem("babyli:foto:" + d.semfoto); } catch (e) {} var y0 = sheet.scrollTop; openRec(d.semfoto); sheet.scrollTop = y0; render(); return; }
+  if (d.vacmodo) { save("vacModo", d.vacmodo); return render(); }
+  if (d.agnova !== undefined) { e.preventDefault(); var cr = CONSULTAS.filter(function (x) { return x.k === d.agnova; })[0], nd = nascDate(), dd = cr && nd ? isoDe(addMeses(nd, cr.m)) : ""; return editarConsulta(null, cr ? { cons: cr.k, motivo: "Consulta de " + cr.nome, data: dd >= hojeISO() ? dd : "" } : null); }
+  if (d.agedit) { ui.agApagar = null; return editarConsulta(d.agedit); }
+  if (d.agret) { var or = lerAgenda().filter(function (x) { return x.id === d.agret; })[0]; return editarConsulta(null, { retDe: or.id, data: or.retorno, medico: or.medico, tipo: or.tipo, local: or.local, tel: or.tel, motivo: "Retorno" }); }
+  if (d.agfeito) { var agl = lerAgenda(); agl.forEach(function (x) { if (x.id === d.agfeito) { x.feito = 1; if (x.cons) { var cc = load("consultas", {}); cc[x.cons] = x.data; save("consultas", cc); } } }); save("agenda", agl); return keepRender(); }
+  if (d.agdel) { if (ui.agApagar !== d.agdel) { ui.agApagar = d.agdel; t.textContent = "Apagar mesmo? Toque de novo"; return; } save("agenda", lerAgenda().filter(function (x) { return x.id !== d.agdel; })); ui.agApagar = null; modal.hidden = true; return keepRender(); }
+  if (d.agcal) return calendarioConsulta(d.agcal);
   if (d.saba) { ui.saudeAba = d.saba; if (tab !== "saude") return go("saude"); return render(); }
   if (d.aaba) { ui.albumAba = d.aaba; return render(); }
   if (d.guia) { var gp = d.guia.split(":"); return openGuia(gp[0], gp[1]); }
@@ -2650,8 +2808,15 @@ document.addEventListener("click", function (e) {
 });
 document.addEventListener("change", function (e) {
   var dt = e.target.dataset || {};
-  if (dt.vac) { var vac = load("vacinas", {}); if (e.target.checked) vac[dt.vac] = hojeISO(); else delete vac[dt.vac]; save("vacinas", vac); return keepRender(); }
-  if (dt.vacdata) { var vac2 = load("vacinas", {}); vac2[dt.vacdata] = e.target.value || hojeISO(); save("vacinas", vac2); return; }
+  if (dt.vac) {
+    var vac = lerVacinas(), on = load("vacOnde", {});
+    dt.vac.split("+").forEach(function (k) { if (e.target.checked) { if (!vac[k]) { vac[k] = hojeISO(); on[k] = modoVac(); } } else { delete vac[k]; delete on[k]; } });
+    save("vacinas", vac); save("vacOnde", on); return keepRender();
+  }
+  if (dt.vaconde) { var on2 = load("vacOnde", {}); dt.vaconde.split("+").forEach(function (k) { on2[k] = e.target.value; }); save("vacOnde", on2); return; }
+  if (e.target.id === "evDe") { ui.evDe = +e.target.value; return keepRender(); }
+  if (e.target.id === "evAte") { ui.evAte = +e.target.value; return keepRender(); }
+  if (dt.vacdata) { var vac2 = lerVacinas(); dt.vacdata.split("+").forEach(function (k) { vac2[k] = e.target.value || hojeISO(); }); save("vacinas", vac2); return; }
   if (dt.cons) { var cs = load("consultas", {}); if (e.target.checked) cs[dt.cons] = hojeISO(); else delete cs[dt.cons]; save("consultas", cs); return keepRender(); }
   if (dt.consdata) { var cs2 = load("consultas", {}); cs2[dt.consdata] = e.target.value || hojeISO(); save("consultas", cs2); return; }
   if (dt.marco) { var mk = load("marcosDev", {}); if (e.target.checked) mk[dt.marco] = hojeISO(); else delete mk[dt.marco]; save("marcosDev", mk); return keepRender(); }
