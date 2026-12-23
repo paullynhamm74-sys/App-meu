@@ -34,21 +34,25 @@
   --water-soft: #e2eff9;
   --done: #8aa596;
   --high: #c2452f;
+  --night: #5a54a8;
+  --night-soft: #e7e6f6;
   --high-soft: #f8e1dc;
   --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --body: "Nunito", "Segoe UI", system-ui, sans-serif;
+  --r: 18px;
+  --shadow: 0 6px 20px -14px rgba(30, 60, 40, .35);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #121a15; --surface: #1a251e; --ink: #e8efe9; --muted: #9fb3a6; --line: #2b3a31;
     --leaf: #7cc49c; --leaf-soft: #20352a; --apricot: #f0a36f; --apricot-soft: #3a2a1f;
-    --water: #72b4ea; --water-soft: #1b2e3d; --done: #5f7a6b; --high: #f08a76; --high-soft: #3d221d; color-scheme: dark;
+    --water: #72b4ea; --water-soft: #1b2e3d; --done: #5f7a6b; --high: #f08a76; --high-soft: #3d221d; --night: #a9a4f0; --night-soft: #25233f; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
   --bg: #121a15; --surface: #1a251e; --ink: #e8efe9; --muted: #9fb3a6; --line: #2b3a31;
   --leaf: #7cc49c; --leaf-soft: #20352a; --apricot: #f0a36f; --apricot-soft: #3a2a1f;
-  --water: #72b4ea; --water-soft: #1b2e3d; --done: #5f7a6b; --high: #f08a76; --high-soft: #3d221d; color-scheme: dark;
+  --water: #72b4ea; --water-soft: #1b2e3d; --done: #5f7a6b; --high: #f08a76; --high-soft: #3d221d; --night: #a9a4f0; --night-soft: #25233f; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -60,7 +64,7 @@ body {
   max-width: 640px; margin: 0 auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 20px 110px;
+  padding-block: 20px 120px;
   display: grid; gap: 20px;
 }
 h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; line-height: 1.15; }
@@ -75,7 +79,54 @@ button { font: inherit; color: inherit; cursor: pointer; }
 button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); outline-offset: 2px; }
 
 /* header */
-.top { display: grid; gap: 12px; }
+.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.head { display: grid; gap: 2px; }
+.card, .next { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow); }
+.btn, .qbtn, .lrow, .back, .day, .check, .bell { min-height: 44px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.big-btn { padding: 14px 22px; font-size: 1.05rem; }
+.btn.wbtn { background: var(--water); color: var(--surface); }
+
+/* progresso do dia */
+.prog { padding: 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; justify-items: center; }
+.ring { --c: var(--leaf); --t: var(--leaf-soft); width: 88px; max-width: 100%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--c) calc(var(--p) * 360deg), var(--t) 0); }
+.ring > div { width: 74%; aspect-ratio: 1; border-radius: 50%; background: var(--surface); display: grid; place-content: center; text-align: center; line-height: 1.05; }
+.ring b { font-family: var(--display); font-size: 1.15rem; }
+.ring small { font-size: .68rem; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+.ring.water { --c: var(--water); --t: var(--water-soft); }
+.ring.kcal { --c: var(--apricot); --t: var(--apricot-soft); }
+.prog-note { grid-column: 1 / -1; text-align: center; font-size: .9rem; }
+.btn.water-btn { grid-column: 1 / -1; width: 100%; background: var(--water); color: var(--surface); padding: 14px; font-size: 1.02rem; }
+
+/* atalhos */
+.quick { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.qbtn { border: 0; border-radius: var(--r); padding: 16px 14px; display: grid; gap: 2px; text-align: left; text-decoration: none; align-content: start; min-height: 104px; }
+.qbtn svg { width: 28px; height: 28px; margin-bottom: 6px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.qbtn b { font-family: var(--display); font-size: 1.02rem; line-height: 1.15; }
+.qbtn span { font-size: .8rem; opacity: .85; }
+.qbtn.warm { background: var(--apricot); color: var(--surface); }
+.qbtn.leaf { background: var(--leaf); color: var(--bg); }
+.qbtn.soft { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.qbtn.soft svg { color: var(--leaf); }
+
+/* lista do Mais */
+.list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.lrow { width: 100%; border: 0; background: none; display: flex; gap: 14px; align-items: center; padding: 14px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+.lrow:last-child { border-bottom: 0; }
+.li { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; flex: none; }
+.li svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.li.warm { background: var(--apricot-soft); color: var(--apricot); }
+.li.leaf { background: var(--leaf-soft); color: var(--leaf); }
+.li.water { background: var(--water-soft); color: var(--water); }
+.li.soft { background: var(--bg); color: var(--muted); }
+.lt { flex: 1; min-width: 0; display: grid; }
+.lt b { font-weight: 800; }
+.lt small { color: var(--muted); font-size: .85rem; }
+.chev { color: var(--muted); font-size: 1.5rem; line-height: 1; }
+.back { justify-self: start; display: inline-flex; align-items: center; gap: 4px; border: 0; background: none; color: var(--leaf); font-weight: 800; padding: 0 8px 0 0; margin-bottom: -6px; }
+.back svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .stats { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill {
   display: inline-flex; align-items: center; gap: 6px;
@@ -88,7 +139,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
 /* day chips */
 .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
 .day {
-  border: 1px solid var(--line); background: var(--surface); border-radius: 12px;
+  border: 1px solid var(--line); background: var(--surface); border-radius: 14px;
   padding: 8px 0; display: grid; justify-items: center; gap: 0; font-weight: 800; font-size: .85rem;
 }
 .day small { font-weight: 600; font-size: .7rem; color: var(--muted); }
@@ -97,11 +148,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
 .day.today:not([aria-pressed="true"]) { border-color: var(--leaf); }
 
 /* next meal */
-.next {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
-  padding: 18px; display: grid; gap: 10px;
-  box-shadow: 0 6px 20px -12px rgba(30, 60, 40, .35);
-}
+.next { padding: 18px; display: grid; gap: 10px; }
 .next .when { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .next .time { font-family: var(--display); font-size: 2rem; font-weight: 800; color: var(--leaf); }
 
@@ -118,7 +165,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
 .meal.is-next .t::after { content: "agora"; display: block; font-family: var(--body); font-size: .62rem; letter-spacing: .06em; text-transform: uppercase; color: var(--apricot); }
 
 .check {
-  width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface);
+  width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line); background: var(--surface);
   display: grid; place-items: center; flex: none;
 }
 .check svg { width: 18px; height: 18px; opacity: 0; }
@@ -126,7 +173,7 @@ button:focus-visible, input:focus-visible { outline: 3px solid var(--apricot); o
 .check[aria-pressed="true"] svg { opacity: 1; stroke: var(--bg); }
 
 .btn {
-  border: 0; border-radius: 12px; padding: 12px 16px; font-weight: 800;
+  border: 0; border-radius: 14px; padding: 12px 18px; font-weight: 800;
   background: var(--leaf); color: var(--bg);
 }
 .btn.ghost { background: var(--leaf-soft); color: var(--leaf); }
@@ -229,7 +276,7 @@ ul.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--
 .msg.me .muted { color: var(--bg); opacity: .8; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { border: 1px solid var(--apricot); background: var(--apricot-soft); color: var(--ink); border-radius: 999px; padding: 7px 12px; font-size: .85rem; font-weight: 700; }
-.composer { position: sticky; bottom: calc(66px + env(safe-area-inset-bottom, 0px)); z-index: 3; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 8px; display: grid; gap: 8px; box-shadow: 0 8px 24px -14px rgba(30, 60, 40, .45); }
+.composer { position: sticky; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); z-index: 3; background: var(--surface); border: 1px solid var(--line); border-radius: 22px; padding: 8px; display: grid; gap: 8px; box-shadow: 0 8px 24px -14px rgba(30, 60, 40, .45); }
 .crow { display: flex; align-items: flex-end; gap: 4px; }
 .crow textarea { flex: 1; min-width: 0; resize: none; font: inherit; border: 0; background: transparent; color: var(--ink); padding: 9px 6px; max-height: 140px; }
 .crow textarea:focus-visible { outline: none; }
@@ -251,8 +298,8 @@ ul.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--
 .shortcut span { font-size: .88rem; color: var(--muted); }
 
 /* lembretes */
-.bell { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--leaf); border-radius: 999px; padding: 6px 12px; font-weight: 800; font-size: .82rem; }
-.bell svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.bell { width: 46px; height: 46px; flex: none; display: grid; place-items: center; border: 1px solid var(--line); background: var(--surface); color: var(--leaf); border-radius: 50%; padding: 0; }
+.bell svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .ics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .ics a { text-decoration: none; text-align: center; }
 .ics a:first-child { grid-column: 1 / -1; }
@@ -269,6 +316,86 @@ ul.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--
 
 .keybox { display: grid; gap: 8px; padding-top: 12px; border-top: 1px solid var(--line); }
 
+.wake { border-radius: var(--r); padding: 14px 16px; display: grid; gap: 10px; }
+.wake.ask { background: var(--apricot-soft); border: 1px solid var(--apricot); }
+.wake.done { background: var(--leaf-soft); display: flex; gap: 10px; justify-content: space-between; align-items: center; font-size: .92rem; }
+.wrow { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; }
+.wrow #wake-now { grid-column: 1 / -1; padding: 14px; font-size: 1.02rem; }
+.wrow input { min-width: 0; min-height: 44px; }
+.wrow input, .sono input { font: inherit; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.linkbtn { border: 0; background: none; color: var(--leaf); font-weight: 800; text-decoration: underline; padding: 4px; flex: none; }
+.sono { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sono label { display: grid; gap: 4px; font-weight: 700; font-size: .88rem; }
+
+/* receitas */
+.seerec { justify-self: start; margin-top: 4px; border: 0; background: var(--apricot-soft); color: var(--ink); border-radius: 999px; padding: 6px 12px; min-height: 32px; font-weight: 800; font-size: .8rem; }
+.rdays { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.rday { flex: none; min-height: 40px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 800; font-size: .85rem; }
+.rday.today { border-color: var(--leaf); }
+.rday[aria-pressed="true"] { background: var(--leaf); border-color: var(--leaf); color: var(--bg); }
+.rgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.rcard { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); padding: 0; overflow: hidden; display: grid; grid-template-rows: auto 1fr; text-align: left; box-shadow: var(--shadow, none); min-width: 0; }
+.rband { display: flex; align-items: center; gap: 8px; padding: 12px; }
+.rband svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.rband small { font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.rcard.warm .rband, .rhero.warm { background: var(--apricot-soft); color: var(--apricot); }
+.rcard.leaf .rband, .rhero.leaf { background: var(--leaf-soft); color: var(--leaf); }
+.rcard.water .rband, .rhero.water { background: var(--water-soft); color: var(--water); }
+.rcard.night .rband, .rhero.night { background: var(--night-soft); color: var(--night); }
+.rbody { padding: 10px 12px 12px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.rbody b { font-family: var(--display); font-size: 1rem; line-height: 1.2; color: var(--ink); overflow-wrap: anywhere; }
+.rmeta { font-size: .78rem; color: var(--muted); font-weight: 700; }
+.todayrec { display: grid; gap: 8px; }
+.trhead { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.trlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.rec { display: grid; gap: 16px; }
+.rhero { border-radius: var(--r); padding: 18px; display: grid; gap: 6px; }
+.rhero svg { width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.rhero h2 { color: var(--ink); }
+.rhero p:last-child { color: var(--ink); }
+.rfacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.rfacts div { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px; display: grid; justify-items: center; }
+.rfacts b { font-family: var(--display); font-size: 1.4rem; color: var(--leaf); line-height: 1.1; }
+.rfacts small { font-size: .75rem; color: var(--muted); font-weight: 700; }
+.rtags { display: flex; flex-wrap: wrap; gap: 6px; }
+.rtags span { background: var(--leaf-soft); color: var(--leaf); border-radius: 999px; padding: 4px 10px; font-size: .78rem; font-weight: 800; }
+.rsec { display: grid; gap: 8px; }
+.tq { display: grid; gap: 8px; }
+.tql { font-weight: 800; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); font-weight: 700; font-size: .88rem; }
+.seg button[aria-pressed="true"] { background: var(--leaf); border-color: var(--leaf); color: var(--bg); }
+.tphotos { display: flex; gap: 8px; flex-wrap: wrap; }
+.tph { position: relative; width: 96px; }
+.tph img { width: 96px; height: 128px; object-fit: cover; border-radius: 12px; display: block; }
+.tph button { position: absolute; top: -6px; right: -6px; width: 28px; height: 28px; border-radius: 50%; border: 0; background: var(--ink); color: var(--bg); font-weight: 800; }
+.shoot2 { display: flex; gap: 8px; flex-wrap: wrap; }
+.shoot2 label { position: relative; cursor: pointer; min-height: 44px; display: inline-flex; align-items: center; }
+.shoot2 input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.btn.big { min-height: 52px; font-size: 1.05rem; }
+.tplan { display: grid; gap: 12px; }
+.tobs { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: .92rem; }
+.tday { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.tmin { font-family: var(--display); font-size: 1.8rem; font-weight: 800; color: var(--water); line-height: 1; text-align: center; }
+.tmin small { display: block; font-family: var(--body); font-size: .7rem; color: var(--muted); }
+.texs label > span small { display: block; color: var(--muted); font-size: .84rem; }
+.tcta { width: 100%; border: 1px solid var(--line); background: var(--water-soft); border-radius: var(--r); padding: 14px 16px; display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; text-align: left; align-items: center; }
+.tcta b { font-family: var(--display); font-size: 1.02rem; color: var(--ink); }
+.tcta span { grid-column: 1; font-size: .85rem; color: var(--muted); }
+.tcta i { grid-row: 1 / span 2; grid-column: 2; font-style: normal; font-size: 1.4rem; color: var(--water); }
+.ingr { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.ingr label { display: flex; gap: 12px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; min-height: 44px; }
+.ingr input { width: 22px; height: 22px; accent-color: var(--leaf); flex: none; }
+.ingr input:checked + span { color: var(--done); text-decoration: line-through; }
+.motiv { margin: 14px 0 4px; background: var(--leaf-soft); border-radius: 16px; padding: 14px 16px; display: flex; gap: 12px; align-items: flex-start; }
+.motiv .mq { font-size: 1.6rem; line-height: 1; color: var(--leaf); font-family: Georgia, serif; flex: none; }
+.motiv p { margin: 0; font-size: 1rem; line-height: 1.45; color: var(--ink); font-weight: 600; }
+.motiv button { background: none; border: 0; color: var(--leaf); font: inherit; font-size: .82rem; padding: 6px 0 0; min-height: 32px; cursor: pointer; text-decoration: underline; }
+.recdone { width: 100%; margin-top: 16px; min-height: 52px; font-size: 1.05rem; }
+.rsteps { margin: 0; padding: 0; list-style: none; counter-reset: st; display: grid; gap: 10px; }
+.rsteps li { counter-increment: st; display: grid; grid-template-columns: 32px 1fr; gap: 10px; align-items: start; }
+.rsteps li::before { content: counter(st); width: 32px; height: 32px; border-radius: 50%; background: var(--leaf); color: var(--bg); display: grid; place-items: center; font-family: var(--display); font-weight: 800; }
+
 /* bottom nav */
 nav.tabs {
   position: fixed; left: 0; right: 0; bottom: 0; z-index: 5;
@@ -277,15 +404,19 @@ nav.tabs {
   padding-left: max(8px, env(safe-area-inset-left, 0px));
   padding-right: max(8px, env(safe-area-inset-right, 0px));
 }
-nav.tabs .in { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); }
+nav.tabs .in { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; }
 nav.tabs button {
-  border: 0; background: none; padding: 10px 2px 12px; display: grid; justify-items: center; gap: 2px;
-  font-size: .66rem; font-weight: 800; color: var(--muted);
+  border: 0; background: none; padding: 8px 2px 10px; display: grid; justify-items: center; gap: 2px; min-height: 58px;
+  font-size: .72rem; font-weight: 800; color: var(--muted);
 }
 nav.tabs svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+nav.tabs svg circle[r="1.6"] { fill: currentColor; }
 nav.tabs button[aria-current="page"] { color: var(--leaf); }
-nav.tabs button.fome[aria-current="page"], nav.tabs button.fome { color: var(--apricot); }
-nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
+nav.tabs button.foto { color: var(--leaf); }
+nav.tabs .fab { width: 56px; height: 56px; margin-top: -26px; border-radius: 50%; background: var(--leaf); color: var(--bg); display: grid; place-items: center;
+  box-shadow: 0 8px 20px -8px rgba(30, 60, 40, .6); border: 4px solid var(--surface); }
+nav.tabs .fab svg { width: 26px; height: 26px; }
+nav.tabs button.foto[aria-current="page"] .fab { background: var(--apricot); }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -295,23 +426,45 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
 <!--APP-BODY-START-->
 <div class="wrap">
   <header class="top">
-    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <div>
       <p class="eyebrow" id="today-label">Hoje</p>
-      <button type="button" class="bell" id="bell" aria-label="Lembretes"><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>Lembretes</button>
+      <h1 id="greet">Olá, mamãe</h1>
     </div>
-    <h1 id="greet">Olá, mamãe</h1>
-    <div class="stats">
-      <span class="pill num">~1.900 kcal/dia</span>
-      <span class="pill water num" id="water-pill">Água 0 de 12 copos</span>
-      <span class="pill warm">Amamentando</span>
-      <span class="pill num" id="peso-pill">Meta: −0,5 kg/semana</span>
-    </div>
+    <button type="button" class="bell" id="bell" aria-label="Lembretes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></button>
   </header>
 
-  <!-- CARDÁPIO -->
-  <section data-view="cardapio">
-    <div class="days" id="days" role="group" aria-label="Dia da semana"></div>
+  <!-- HOJE -->
+  <section data-view="hoje">
+    <div class="wake" id="wake"></div>
     <div class="next" id="next"></div>
+
+    <div class="card prog" aria-label="Seu dia">
+      <div class="ring meals" id="ring-meals" style="--p:0"><div><b class="num" id="prog-meals">0/6</b><small>refeições</small></div></div>
+      <div class="ring water" id="ring-water" style="--p:0"><div><b class="num" id="prog-water">0/12</b><small>copos</small></div></div>
+      <div class="ring kcal" id="ring-kcal" style="--p:0"><div><b class="num" id="prog-kcal">0</b><small>kcal</small></div></div>
+      <p class="muted num prog-note" id="water-pill">Água 0 de 12 copos</p>
+      <button type="button" class="btn water-btn" id="water-add-home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>Bebi 1 copo de água</button>
+    </div>
+
+    <div class="quick">
+      <button type="button" class="qbtn warm" data-go="fome"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-3-3-8-1-8 4 0 5 4 10 8 10s8-5 8-10c0-5-5-7-8-4z"/><path d="M12 7c0-2 1-4 3-4"/></svg><b>Bateu fome?</b><span>Lanches rápidos</span></button>
+      <button type="button" class="qbtn leaf" data-go="nutri"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><b>Tirar foto</b><span>Calorias da comida</span></button>
+      <a class="qbtn soft" href="https://claude.ai/artifact/WmfgUp6aLxhiP91EeT8g8M" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg><b>Pode ou não pode?</b><span>Resposta rápida</span></a>
+      <button type="button" class="qbtn soft" data-go="lembretes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b>Lembretes</b><span>Água e refeições</span></button>
+      <a class="qbtn warm" href="treinos.html" style="grid-column:1 / -1;min-height:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><b>Treino de hoje</b><span>Exercícios em casa com bonequinho mostrando</span></a>
+    </div>
+    <div id="treino-hoje"></div>
+    <div class="todayrec">
+      <div class="trhead"><h3>Receitas de hoje</h3><button type="button" class="linkbtn" data-go="receitas">Ver todas</button></div>
+      <div class="trlist" id="today-rec"></div>
+    </div>
+    <div class="note" id="day-note"></div>
+  </section>
+
+  <!-- CARDÁPIO -->
+  <section data-view="cardapio" hidden>
+    <div class="head"><p class="eyebrow">Semana</p><h2>Cardápio</h2></div>
+    <div class="days" id="days" role="group" aria-label="Dia da semana"></div>
     <div>
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px">
         <h2 id="day-title">Cardápio</h2>
@@ -319,11 +472,11 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
       </div>
       <div class="meals" id="meals"></div>
     </div>
-    <div class="note" id="day-note"></div>
   </section>
 
   <!-- FOME -->
   <section data-view="fome" hidden>
+    <button type="button" class="back" data-go="mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button>
     <div>
       <p class="eyebrow">Bateu a fome fora de hora?</p>
       <h2>Lanches rápidos, já com a porção</h2>
@@ -345,7 +498,7 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
   <section data-view="nutri" hidden>
     <div style="display:flex;justify-content:space-between;align-items:end;gap:8px;flex-wrap:wrap">
       <div>
-        <p class="eyebrow">Sua agente de calorias</p>
+        <p class="eyebrow">Foto e calorias</p>
         <h2>Nutri</h2>
       </div>
       <button class="btn ghost" id="chat-new" type="button" style="padding:8px 12px;font-size:.85rem">Nova conversa</button>
@@ -409,15 +562,15 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
 
   <!-- ÁGUA -->
   <section data-view="agua" hidden>
-    <div>
-      <p class="eyebrow">Meta de hoje</p>
+    <div class="head">
+      <p class="eyebrow">Água · meta de hoje</p>
       <h2 class="num" id="water-title">0 de 3 litros</h2>
     </div>
     <div class="bar" aria-hidden="true"><i id="water-bar"></i></div>
     <p class="muted">Cada copo = 250 ml. Toque no copo quando beber.</p>
     <div class="glasses" id="glasses"></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn" id="water-add" type="button">+1 copo</button>
+      <button class="btn big-btn wbtn" id="water-add" type="button">+1 copo</button>
       <button class="btn ghost" id="water-undo" type="button">Desfazer</button>
     </div>
     <div class="note">
@@ -429,6 +582,7 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
 
   <!-- COMPRAS -->
   <section data-view="compras" hidden>
+    <button type="button" class="back" data-go="mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button>
     <div>
       <p class="eyebrow">Para a semana toda</p>
       <h2>Lista de compras</h2>
@@ -452,6 +606,7 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
 
   <!-- LEMBRETES -->
   <section data-view="lembretes" hidden>
+    <button type="button" class="back" data-go="mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button>
     <div>
       <p class="eyebrow">Para não esquecer</p>
       <h2>Lembretes de comida e água</h2>
@@ -461,7 +616,7 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap">
         <h3>1. No calendário do celular</h3><span class="pill">Recomendado</span>
       </div>
-      <p class="muted">Avisa <b>mesmo com o app fechado</b>. O aviso de cada refeição já mostra o que comer naquele dia. Faça isso uma vez só.</p>
+      <p class="muted">Avisa <b>mesmo com o app fechado</b>. O aviso de cada refeição já mostra o que comer naquele dia. Faça isso uma vez só. Esses lembretes usam os horários fixos (acordando às 06:30). Para horários ajustados à hora que você acordou, use os avisos do app ou o botão "Pôr os horários de hoje no calendário".</p>
       <div class="ics">
         <a class="btn" id="ics-all" href="lembretes.ics">Refeições + água</a>
         <a class="btn ghost" id="ics-meals" href="lembretes-refeicoes.ics">Só refeições</a>
@@ -483,6 +638,17 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
     </div>
 
     <div class="next">
+      <h3>Meu horário</h3>
+      <p class="muted">Todo dia, ao acordar, toque em <b>Acordei agora</b> na tela <b>Hoje</b>. Os horários da água e das refeições se ajustam e você não perde nenhum copo nem refeição.</p>
+      <div class="sono">
+        <label for="s-wake">Costumo acordar às<input id="s-wake" type="time"></label>
+        <label for="s-bed">Costumo dormir às<input id="s-bed" type="time"></label>
+      </div>
+      <p class="muted" style="font-size:.88rem">Se você não informar a hora que acordou, o app usa o horário de costume. Se o dia ficar curto até a hora de dormir, os intervalos diminuem um pouco, mas a quantidade continua a mesma: 6 refeições e 11 copos de água (mais 1 a cada mamada).</p>
+      <button class="btn ghost" id="ics-today" type="button">Pôr os horários de hoje no calendário</button>
+    </div>
+
+    <div class="next">
       <h3>2. Avisos do app</h3>
       <p class="muted">O app avisa na hora certa <b>enquanto estiver aberto ou minimizado</b>. Se você fechar o app, use o calendário acima.</p>
       <label class="tog"><input type="checkbox" id="n-meals" checked> <span>Avisar as refeições</span></label>
@@ -500,9 +666,10 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
     </div>
   </section>
 
-  <!-- DICAS -->
-  <section data-view="dicas" hidden>
-    <div>
+  <!-- MEU PLANO -->
+  <section data-view="plano" hidden>
+    <button type="button" class="back" data-go="mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button>
+    <div class="head">
       <p class="eyebrow">Avaliação</p>
       <h2>Meu plano</h2>
     </div>
@@ -533,11 +700,107 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
       </form>
       <ul class="plog num" id="peso-log"></ul>
     </div>
+  </section>
 
+  <!-- TREINO -->
+  <section data-view="treino" hidden>
+    <button type="button" class="back" data-go="mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button>
+    <div class="head"><p class="eyebrow">Plano feito pelo Claude</p><h2>Avaliação do corpo</h2></div>
+
+    <div id="tr-plan" hidden></div>
+
+    <div class="next" id="tr-form">
+      <h3 id="tr-form-title">Montar meu plano de exercícios</h3>
+      <p class="muted" style="font-size:.92rem">Responda rapidinho. A foto é opcional, mas ajuda a ver postura e pontos de atenção.</p>
+
+      <div class="tq">
+        <p class="tql">Quanto tempo faz que o bebê nasceu?</p>
+        <div class="seg" data-q="pos">
+          <button type="button" data-v="menos de 6 semanas">Menos de 6 sem.</button>
+          <button type="button" data-v="6 semanas a 3 meses">6 sem. a 3 meses</button>
+          <button type="button" data-v="3 a 6 meses">3 a 6 meses</button>
+          <button type="button" data-v="mais de 6 meses">Mais de 6 meses</button>
+        </div>
+      </div>
+      <div class="tq">
+        <p class="tql">Como foi o parto?</p>
+        <div class="seg" data-q="parto"><button type="button" data-v="normal">Normal</button><button type="button" data-v="cesárea">Cesárea</button></div>
+      </div>
+      <div class="tq">
+        <p class="tql">A médica já liberou exercícios?</p>
+        <div class="seg" data-q="liberada"><button type="button" data-v="sim">Sim</button><button type="button" data-v="não">Ainda não</button><button type="button" data-v="não perguntei">Não perguntei</button></div>
+      </div>
+      <div class="tq">
+        <p class="tql">Quanto tempo você tem por dia?</p>
+        <div class="seg" data-q="tempo"><button type="button" data-v="10">10 min</button><button type="button" data-v="20">20 min</button><button type="button" data-v="30">30 min</button></div>
+      </div>
+      <div class="tq">
+        <p class="tql">Sente alguma dessas coisas? <span class="muted" style="font-weight:600">(pode marcar mais de uma)</span></p>
+        <div class="seg multi" data-q="queixas">
+          <button type="button" data-v="dor nas costas">Dor nas costas</button>
+          <button type="button" data-v="dor no joelho">Dor no joelho</button>
+          <button type="button" data-v="escape de xixi">Escape de xixi</button>
+          <button type="button" data-v="barriga com abertura no meio (possível diástase)">Abertura na barriga</button>
+          <button type="button" data-v="nenhuma">Nenhuma</button>
+        </div>
+      </div>
+
+      <div class="tq">
+        <p class="tql">Fotos do corpo <span class="muted" style="font-weight:600">(opcional, até 2: de frente e de lado)</span></p>
+        <div class="tphotos" id="tr-photos"></div>
+        <div class="shoot2">
+          <label class="btn ghost" for="tr-cam">Tirar foto<input id="tr-cam" type="file" accept="image/*" capture="environment"></label>
+          <label class="btn ghost" for="tr-gal">Da galeria<input id="tr-gal" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+        </div>
+        <p class="muted" style="font-size:.82rem">Use roupa de ginástica, em pé, corpo inteiro na foto. <b>A foto não fica salva no app</b>: ela vai só para o Claude analisar e some quando você sai da tela.</p>
+      </div>
+
+      <button type="button" class="btn big" id="tr-go">Montar meu plano</button>
+      <p class="err" id="tr-err" hidden></p>
+    </div>
+    <div class="next" id="tr-wait" hidden><div class="thinking"><span class="dot"></span>Montando seu plano... pode levar até 1 minuto.</div></div>
+    <p class="muted" id="tr-off" hidden>Para montar o plano, abra pelo link do Claude ou coloque a sua chave da API na tela da Nutri.</p>
+    <div class="note"><p><strong>Importante:</strong> este plano não substitui a sua médica nem uma fisioterapeuta. Pare se sentir dor, sangramento, tontura ou se o xixi escapar durante o exercício.</p></div>
+  </section>
+
+  <!-- RECEITAS -->
+  <section data-view="receitas" hidden>
+    <button type="button" class="back" data-go="mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button>
+    <div class="head"><p class="eyebrow">Do seu cardápio</p><h2>Receitas da semana</h2></div>
+    <div class="rdays" id="rdays" role="group" aria-label="Filtrar por dia"></div>
+    <div class="rgrid" id="rgrid"></div>
+  </section>
+
+  <!-- RECEITA (detalhe) -->
+  <section data-view="receita" hidden>
+    <button type="button" class="back" id="rec-back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button>
+    <article class="rec" id="rec"></article>
+  </section>
+
+  <!-- MAIS -->
+  <section data-view="mais" hidden>
+    <div class="head"><p class="eyebrow">Tudo do app</p><h2>Mais</h2></div>
+    <div class="list">
+      <a class="lrow" href="treinos.html" style="text-decoration:none;color:inherit"><span class="li warm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></span><span class="lt"><b>Meus Treinos</b><small>19 exercícios com bonequinho e treino guiado</small></span><span class="chev">›</span></a>
+      <button type="button" class="lrow" data-go="treino"><span class="li water"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="M12 8v6M8 21l4-7 4 7M6 11h12"/></svg></span><span class="lt"><b>Avaliação do corpo</b><small>Mande foto e o Claude monta seu plano da semana</small></span><span class="chev">›</span></button>
+      <button type="button" class="lrow" data-go="receitas"><span class="li warm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-1.5 1-2 1-3M12 7c0-1.5 1-2 1-3M16 7c0-1.5 1-2 1-3"/></svg></span><span class="lt"><b>Receitas da semana</b><small>19 receitas fáceis do cardápio</small></span><span class="chev">›</span></button>
+      <button type="button" class="lrow" data-go="fome"><span class="li warm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7c-3-3-8-1-8 4 0 5 4 10 8 10s8-5 8-10c0-5-5-7-8-4z"/><path d="M12 7c0-2 1-4 3-4"/></svg></span><span class="lt"><b>Lanches de fome</b><small>12 opções de até 200 kcal</small></span><span class="chev">›</span></button>
+      <button type="button" class="lrow" data-go="compras"><span class="li leaf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg></span><span class="lt"><b>Compras e preparo</b><small>Lista da semana e domingo</small></span><span class="chev">›</span></button>
+      <button type="button" class="lrow" data-go="plano"><span class="li leaf"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></span><span class="lt"><b>Meu plano e peso</b><small id="peso-pill">Meta: −0,5 kg/semana</small></span><span class="chev">›</span></button>
+      <button type="button" class="lrow" data-go="lembretes"><span class="li water"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></span><span class="lt"><b>Lembretes</b><small>Avisos, calendário e horário de acordar</small></span><span class="chev">›</span></button>
+      <button type="button" class="lrow" data-go="dicas"><span class="li soft"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span><span class="lt"><b>Dicas</b><small>Medidas caseiras, trocas e cuidados</small></span><span class="chev">›</span></button>
+    </div>
+    <p class="muted" style="font-size:.85rem;text-align:center">Plano de ~1.900 kcal por dia para quem amamenta. Mostre para a sua nutricionista ou médica.</p>
+  </section>
+
+  <!-- DICAS -->
+  <section data-view="dicas" hidden>
+    <button type="button" class="back" data-go="mais"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>Voltar</button>
+    <div class="head"><p class="eyebrow">Para ler com calma</p><h2>Dicas</h2></div>
     <div class="tips">
       <div class="tip"><h3>Suas contas</h3><p>Seu corpo gasta cerca de <b>1.330 kcal</b> só para funcionar (metabolismo basal, calculado para uma mulher de uns 30 anos). Com a rotina de casa e o bebê, isso vai para uns <b>1.850 kcal</b>. A amamentação soma mais uns <b>500 kcal</b>. Total: cerca de <b>2.350 kcal</b> por dia.</p><p style="margin-top:6px">O plano dá <b>~1.900 kcal</b>. A diferença de ~450 kcal por dia vira cerca de <b>0,5 kg a menos por semana</b>, sem mexer no seu leite.</p></div>
       <div class="tip"><h3>Proteína: 90 a 110 g por dia</h3><p>É o que mais segura a fome e protege o leite. Por isso todo café da manhã tem ovo, leite ou queijo, e almoço e jantar têm frango ou ovo.</p></div>
-      <div class="tip"><h3>Como não passar fome</h3><p>1. Coma a cada 2h30 a 3h, nos horários do cardápio. Pular refeição dá fome forte depois.<br>2. Comece almoço e jantar pela salada. Folhas e legumes são à vontade.<br>3. Mastigue devagar: o corpo leva 20 minutos para avisar que está satisfeito.<br>4. Água antes de cada refeição e em toda mamada.<br>5. Fome mesmo assim? Use a aba <b>Fome!</b>: até 2 lanches extras por dia estão previstos.<br>6. Durma quando o bebê dormir, se der. Noite mal dormida aumenta a fome no dia seguinte.</p></div>
+      <div class="tip"><h3>Como não passar fome</h3><p>1. Coma a cada 2h30 a 3h, nos horários do cardápio. Pular refeição dá fome forte depois.<br>2. Comece almoço e jantar pela salada. Folhas e legumes são à vontade.<br>3. Mastigue devagar: o corpo leva 20 minutos para avisar que está satisfeito.<br>4. Água antes de cada refeição e em toda mamada.<br>5. Fome mesmo assim? Toque em <b>Bateu fome?</b> na tela Hoje: até 2 lanches extras por dia estão previstos.<br>6. Durma quando o bebê dormir, se der. Noite mal dormida aumenta a fome no dia seguinte.</p></div>
       <div class="tip"><h3>Sem café</h3><p>Você não toma café preto, então o café da manhã usa <b>leite puro ou morno com canela</b>. Você não precisa de cafeína, e o bebê também agradece.</p></div>
       <div class="tip"><h3>Não desça de 1.800 kcal</h3><p>Comer menos que isso amamentando pode diminuir o leite e deixar você sem energia. Perder mais rápido que 1 kg por semana não é o objetivo.</p></div>
       <div class="tip"><h3>Medidas caseiras</h3><p><b>Colher de sopa (cs)</b> = colher grande de mesa, cheia mas sem montinho. <b>Concha</b> = concha média de feijão. <b>Filé de frango de 120 g</b> = do tamanho da palma da sua mão. <b>Xícara</b> = 240 ml.</p></div>
@@ -554,18 +817,11 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
 
 <nav class="tabs" aria-label="Seções">
   <div class="in">
-    <button type="button" data-tab="cardapio" aria-current="page">
-      <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Cardápio</button>
-    <button type="button" data-tab="fome" class="fome">
-      <svg viewBox="0 0 24 24"><path d="M12 7c-3-3-8-1-8 4 0 5 4 10 8 10s8-5 8-10c0-5-5-7-8-4z"/><path d="M12 7c0-2 1-4 3-4"/></svg>Fome!</button>
-    <button type="button" data-tab="nutri">
-      <svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6M12 7v6"/></svg>Nutri</button>
-    <button type="button" data-tab="agua">
-      <svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>Água</button>
-    <button type="button" data-tab="compras">
-      <svg viewBox="0 0 24 24"><path d="M3 4h2l2.5 11h11L21 7H6.5"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>Compras</button>
-    <button type="button" data-tab="dicas">
-      <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg>Meu plano</button>
+    <button type="button" data-tab="hoje" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Hoje</button>
+    <button type="button" data-tab="cardapio"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Cardápio</button>
+    <button type="button" data-tab="nutri" class="foto"><span class="fab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>Foto</button>
+    <button type="button" data-tab="agua"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg>Água</button>
+    <button type="button" data-tab="mais"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>Mais</button>
   </div>
 </nav>
 
@@ -700,6 +956,30 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
   function dayState(idx) { return load("mp:" + key(dateFor(idx)), { meals: {}, water: 0 }); }
   function setDayState(idx, s) { save("mp:" + key(dateFor(idx)), s); }
 
+  // ---------- HORÁRIOS PELA HORA QUE ACORDOU ----------
+  // Os horários do plano foram feitos para quem acorda às 06:30. Quando ela informa a hora que acordou,
+  // tudo anda junto. Se o dia ficar curto até a hora de dormir, os intervalos encolhem um pouco,
+  // mas a quantidade de refeições e de copos de água continua a mesma.
+  var BASE_WAKE = "06:30";
+  var BASE_SLOT = SLOTS.map(function (s) { return s.time; });
+  var BASE_WATER = WATER.map(function (w) { return w.t; });
+  var wakeToday = null;
+  function m2hm(m) { m = ((Math.round(m) % 1440) + 1440) % 1440; return pad(Math.floor(m / 60)) + ":" + pad(m % 60); }
+  function sono() { return load("mp:sono", { wake: BASE_WAKE, bed: "22:30" }); }
+  function applyWake() {
+    var cfg = sono();
+    wakeToday = load("mp:wake:" + key(new Date()), null);
+    var wm = minutes(wakeToday || cfg.wake || BASE_WAKE), base = minutes(BASE_WAKE);
+    var bed = minutes(cfg.bed || "22:30"); if (bed <= wm) bed += 1440;
+    var span = minutes(BASE_SLOT[BASE_SLOT.length - 1]) - base; // do acordar até a ceia
+    var avail = bed - 60 - wm;
+    var f = avail < span ? Math.max(0.6, avail / span) : 1;
+    function at(t) { var off = (minutes(t) - base) * f; return m2hm(off === 0 ? wm : wm + Math.round(off / 5) * 5); }
+    SLOTS.forEach(function (s, i) { s.time = at(BASE_SLOT[i]); });
+    WATER.forEach(function (w, i) { if (/^\d\d:\d\d$/.test(BASE_WATER[i])) w.t = at(BASE_WATER[i]); });
+  }
+  applyWake();
+
   var $ = function (id) { return document.getElementById(id); };
   var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>';
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
@@ -728,7 +1008,6 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
 
   function renderNext() {
     var box = $("next");
-    if (selected !== todayIdx) { box.hidden = true; return; }
     var i = nextSlotIdx();
     box.hidden = false;
     if (i === -1) {
@@ -744,7 +1023,7 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
       '<ul>' + m.items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul>' +
       '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">' +
       '<span class="muted num">≈ ' + m.k + ' kcal · + 1 copo de água</span>' +
-      '<button type="button" class="btn" data-eat="' + s.id + '">' + (st.meals[s.id] ? "Feito ✓" : "Já comi") + '</button></div>';
+      '<button type="button" class="btn" data-today="1" data-eat="' + s.id + '">' + (st.meals[s.id] ? "Feito ✓" : "Já comi") + '</button></div>';
   }
 
   function renderMeals() {
@@ -758,23 +1037,36 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
       return '<div class="meal' + (isDone ? " done" : "") + (i === ni ? " is-next" : "") + '">' +
         '<span class="t num">' + s.time + '</span>' +
         '<div class="body"><h3>' + s.name + '</h3><ul>' + m.items.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + '</ul>' +
-        '<span class="kcal num">≈ ' + m.k + ' kcal</span></div>' +
+        '<span class="kcal num">≈ ' + m.k + ' kcal</span>' +
+        (recFor(selected, s.name) ? '<button type="button" class="seerec" data-rec="' + recFor(selected, s.name).id + '">Ver receita ›</button>' : '') + '</div>' +
         '<button type="button" class="check" aria-label="Marcar ' + s.name + ' como feita" aria-pressed="' + isDone + '" data-eat="' + s.id + '">' + CHECK + '</button>' +
         '</div>';
     }).join("");
     $("day-progress").textContent = done + "/6 feitas · ≈ " + total.toLocaleString("pt-BR") + " kcal";
-    $("day-note").innerHTML = "<p><strong>Dica do dia:</strong> " + esc(d.note) + "</p>";
+    $("day-note").innerHTML = "<p><strong>Dica do dia:</strong> " + esc(WEEK[todayIdx].note) + "</p>";
   }
 
-  function renderCardapio() { renderDays(); renderNext(); renderMeals(); }
+  function renderCardapio() { renderDays(); renderNext(); renderMeals(); renderHoje(); }
+
+  // progresso do dia na tela Hoje
+  function renderHoje() {
+    var st = dayState(todayIdx), done = 0, kcal = 0;
+    SLOTS.forEach(function (s) { if (st.meals[s.id]) { done++; kcal += WEEK[todayIdx].meals[s.id].k; } });
+    try { kcal += logTotal(); } catch (e) {}
+    var w = st.water || 0;
+    $("prog-meals").textContent = done + "/6"; $("ring-meals").style.setProperty("--p", Math.min(1, done / 6));
+    $("prog-water").textContent = w + "/" + WATER_GOAL; $("ring-water").style.setProperty("--p", Math.min(1, w / WATER_GOAL));
+    $("prog-kcal").textContent = kcal.toLocaleString("pt-BR"); $("ring-kcal").style.setProperty("--p", Math.min(1, kcal / 1900));
+  }
 
   document.addEventListener("click", function (e) {
     var day = e.target.closest("[data-day]");
     if (day) { selected = +day.getAttribute("data-day"); renderCardapio(); return; }
     var eat = e.target.closest("[data-eat]");
     if (eat) {
-      var st = dayState(selected), id = eat.getAttribute("data-eat");
-      st.meals[id] = !st.meals[id]; setDayState(selected, st); renderCardapio();
+      var idx = eat.hasAttribute("data-today") ? todayIdx : selected;
+      var st = dayState(idx), id = eat.getAttribute("data-eat");
+      st.meals[id] = !st.meals[id]; setDayState(idx, st); renderCardapio();
     }
   });
 
@@ -800,7 +1092,8 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
     var liters = (n * 0.25).toLocaleString("pt-BR", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
     $("water-title").textContent = liters + " de 3 litros" + (n >= WATER_GOAL ? " · meta batida!" : "");
     $("water-bar").style.width = Math.min(100, n / WATER_GOAL * 100) + "%";
-    $("water-pill").textContent = "Água " + n + " de " + WATER_GOAL + " copos";
+    $("water-pill").textContent = n >= WATER_GOAL ? "Meta de água batida! Continue bebendo nas mamadas." : "Faltam " + (WATER_GOAL - n) + " copos de água hoje (" + liters + " de 3 litros).";
+    renderHoje();
   }
   function setWater(n) { var st = dayState(todayIdx); st.water = Math.max(0, Math.min(20, n)); setDayState(todayIdx, st); renderWater(); }
   $("glasses").addEventListener("click", function (e) {
@@ -809,10 +1102,14 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
     setWater(n === cur ? n - 1 : n);
   });
   $("water-add").addEventListener("click", function () { setWater((dayState(todayIdx).water || 0) + 1); });
+  $("water-add-home").addEventListener("click", function () { setWater((dayState(todayIdx).water || 0) + 1); toast("Mais 1 copo ✓", (dayState(todayIdx).water || 0) + " de " + WATER_GOAL + " copos hoje"); });
   $("water-undo").addEventListener("click", function () { setWater((dayState(todayIdx).water || 0) - 1); });
-  $("wtimes").innerHTML = WATER.map(function (w) {
-    return '<div class="wtime"><b class="num">' + w.t + '</b><small>' + esc(w.w) + '</small></div>';
-  }).join("");
+  function renderWTimes() {
+    $("wtimes").innerHTML = WATER.map(function (w) {
+      return '<div class="wtime water"><b class="num">' + w.t + '</b><small>' + esc(w.w) + '</small></div>';
+    }).join("");
+  }
+  renderWTimes();
 
   // ---------- COMPRAS ----------
   var shopState = load("mp:shop", {});
@@ -901,6 +1198,7 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
     }).join("");
     $("foto-empty").hidden = fotoLog.length > 0;
     $("foto-sum").textContent = fotoLog.length ? logTotal() + " kcal registradas" : "";
+    renderHoje();
   }
   $("foto-log").addEventListener("click", function (e) {
     var b = e.target.closest("[data-fdel]"); if (!b) return;
@@ -918,6 +1216,7 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
       plano_de_hoje: SLOTS.map(function (s) {
         return { refeicao: s.name, horario: s.time, kcal: d.meals[s.id].k, itens: d.meals[s.id].items, ja_comeu: !!st.meals[s.id] };
       }),
+      acordou_as: wakeToday || "não informou (usando " + (sono().wake || BASE_WAKE) + ")",
       registrado_pela_nutri_hoje: fotoLog.map(function (x) { return { hora: x.t, comida: x.n, kcal: x.k }; }),
       total_registrado_kcal: logTotal(),
       copos_de_agua: st.water || 0
@@ -1116,9 +1415,9 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
     if (cfg.meals) SLOTS.forEach(function (s) {
       list.push({ id: "m-" + s.id, t: s.time, kind: "meal", title: s.name + " (" + s.time + ")", body: function () { return shortMeal(WEEK[todayIdx].meals[s.id].items); } });
     });
-    if (cfg.water) WATER.forEach(function (w) {
+    if (cfg.water) WATER.forEach(function (w, i) {
       if (!/^\d\d:\d\d$/.test(w.t)) return;
-      list.push({ id: "w-" + w.t, t: w.t, kind: "water", title: "Hora da água 💧", body: function () { return "Beba 1 copo (250 ml) · " + w.w; } });
+      list.push({ id: "w" + i, t: w.t, kind: "water", title: "Hora da água 💧", body: function () { return "Beba 1 copo (250 ml) · " + w.w; } });
     });
     return list.sort(function (a, b) { return a.t < b.t ? -1 : 1; });
   }
@@ -1210,6 +1509,15 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
 
   // ---------- CALENDÁRIO (.ics) ----------
   window.__buildICS = function (opts) {
+    if (!opts.today) {
+      // calendário fixo: sempre nos horários padrão (acordando às 06:30)
+      SLOTS.forEach(function (x, i) { x.time = BASE_SLOT[i]; });
+      WATER.forEach(function (x, i) { x.t = BASE_WATER[i]; });
+      try { return buildICS(opts); } finally { applyWake(); }
+    }
+    return buildICS(opts);
+  };
+  function buildICS(opts) {
     function esci(s) { return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
     function fold(line) {
       var out = [], cur = "", bytes = 0;
@@ -1226,11 +1534,24 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
     function ev(uid, date, time, dur, rrule, summary, desc) {
       var hm = time.replace(":", "");
       L.push("BEGIN:VEVENT", "UID:" + uid + "@meu-prato", "DTSTAMP:" + stamp,
-        "DTSTART:" + ymd(date) + "T" + hm + "00", "DURATION:" + dur, "RRULE:" + rrule,
+        "DTSTART:" + ymd(date) + "T" + hm + "00", "DURATION:" + dur);
+      if (rrule) L.push("RRULE:" + rrule);
+      L.push(
         fold("SUMMARY:" + esci(summary)), fold("DESCRIPTION:" + esci(desc)), "TRANSP:TRANSPARENT",
         "BEGIN:VALARM", "ACTION:DISPLAY", fold("DESCRIPTION:" + esci(summary)), "TRIGGER:PT0M", "END:VALARM", "END:VEVENT");
     }
     var BYDAY = ["MO", "TU", "WE", "TH", "FR", "SA", "SU"];
+    if (opts.today) {
+      var td = new Date(), di = (td.getDay() + 6) % 7, tag = ymd(td);
+      SLOTS.forEach(function (s) {
+        var m = WEEK[di].meals[s.id];
+        ev("hoje-" + tag + "-" + s.id, td, s.time, "PT20M", null, s.name + ": " + shortMeal(m.items), m.items.map(function (x) { return "- " + x; }).join("\n") + "\n\n≈ " + m.k + " kcal");
+      });
+      WATER.forEach(function (w, i) {
+        if (!/^\d\d:\d\d$/.test(w.t)) return;
+        ev("hoje-" + tag + "-agua" + i, td, w.t, "PT5M", null, "Beber água: 1 copo (250 ml)", w.w);
+      });
+    }
     if (opts.meals) WEEK.forEach(function (d, i) {
       var date = new Date(start); date.setDate(start.getDate() + i);
       SLOTS.forEach(function (s) {
@@ -1245,7 +1566,7 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
     });
     L.push("END:VCALENDAR");
     return L.join("\r\n") + "\r\n";
-  };
+  }
 
 
   // chave da API (app instalado)
@@ -1260,15 +1581,533 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
     if (rm) rm.addEventListener("click", function () { window.__apiKey.clear(); location.reload(); });
   })();
 
-  // ---------- ABAS ----------
-  var TABS = ["cardapio", "fome", "nutri", "agua", "compras", "dicas", "lembretes"];
-  function show(tab) {
-    if (TABS.indexOf(tab) < 0) tab = "cardapio";
-    document.querySelectorAll("section[data-view]").forEach(function (s) { s.hidden = s.getAttribute("data-view") !== tab; });
-    document.querySelectorAll("nav.tabs button").forEach(function (b) {
-      if (b.getAttribute("data-tab") === tab) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  // ---------- ACORDEI ----------
+  function refreshSchedule() {
+    applyWake(); renderCardapio(); renderWTimes(); renderTimes(); nStatus(); renderWake();
+  }
+  function renderWake() {
+    var box = $("wake"), cfg = sono();
+    box.hidden = false;
+    if (!wakeToday) {
+      box.className = "wake ask";
+      box.innerHTML = '<div><p class="eyebrow">' + (new Date().getHours() < 12 ? "Bom dia!" : "Olá!") + '</p><h3>Que horas você acordou hoje?</h3>' +
+        '<p class="muted" style="font-size:.88rem">Assim a água e as refeições ficam no seu ritmo. Agora estão no horário de costume (' + (cfg.wake || BASE_WAKE) + ').</p></div>' +
+        '<div class="wrow"><button type="button" class="btn" id="wake-now">Acordei agora</button>' +
+        '<label for="wake-at" class="sr">Hora que acordou</label><input type="time" id="wake-at" value="' + m2hm(Math.floor((new Date().getHours() * 60 + new Date().getMinutes()) / 5) * 5) + '">' +
+        '<button type="button" class="btn ghost" id="wake-set">Salvar</button></div>';
+    } else {
+      box.className = "wake done";
+      box.innerHTML = '<p>Você acordou às <b class="num">' + wakeToday + '</b>. Horários de hoje ajustados: café ' + SLOTS[0].time + ', almoço ' + SLOTS[2].time + ', ceia ' + SLOTS[5].time + '.</p>' +
+        '<button type="button" class="linkbtn" id="wake-edit">Mudar</button>';
+    }
+  }
+  function setWake(hm) {
+    if (!/^\d\d:\d\d$/.test(hm || "")) return;
+    var d = new Date(), sentKey = "mp:sent:" + key(d), sent = load(sentKey, {}), nowM = d.getHours() * 60 + d.getMinutes();
+    save("mp:wake:" + key(d), hm);
+    applyWake();
+    // não avisar de uma vez tudo o que já passou: marca como avisado o que ficou para trás
+    reminderList().forEach(function (r) { if (nowM - minutes(r.t) > 2) sent[r.id] = true; else delete sent[r.id]; });
+    save(sentKey, sent);
+    refreshSchedule(); checkReminders();
+    toast("Horários ajustados ✓", "Próxima: " + (nextReminder() ? nextReminder().t + " · " + nextReminder().title.replace(/ \(.*\)/, "") : "amanhã"));
+  }
+  document.addEventListener("click", function (e) {
+    if (e.target.id === "wake-now") { var d = new Date(); setWake(pad(d.getHours()) + ":" + pad(d.getMinutes())); }
+    if (e.target.id === "wake-set") setWake($("wake-at").value);
+    if (e.target.id === "wake-edit") { save("mp:wake:" + key(new Date()), null); try { localStorage.removeItem("mp:wake:" + key(new Date())); } catch (x) {} refreshSchedule(); }
+  });
+  var sc = sono();
+  $("s-wake").value = sc.wake || BASE_WAKE; $("s-bed").value = sc.bed || "22:30";
+  function saveSono() { var c = sono(); c.wake = $("s-wake").value || BASE_WAKE; c.bed = $("s-bed").value || "22:30"; save("mp:sono", c); refreshSchedule(); }
+  $("s-wake").addEventListener("change", saveSono); $("s-bed").addEventListener("change", saveSono);
+  $("ics-today").addEventListener("click", function () {
+    var ics = window.__buildICS({ today: true });
+    if (inClaude) { toast("Abra pelo app instalado", "No Claude não dá para baixar arquivos."); return; }
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    a.download = "meu-prato-hoje.ics"; document.body.appendChild(a); a.click(); a.remove();
+  });
+  var _rc = renderCardapio; renderCardapio = function () { _rc(); renderWake(); };
+  renderWake();
+
+  // ---------- RECEITAS ----------
+  // Receitas do cardápio "Meu Prato da Semana".
+  // Cada receita rende as porções indicadas; "kcal" é por porção, igual à porção do cardápio.
+  // Sem chia, quiabo, carne vermelha ou café. Proteína: frango, ovos, leite, queijo, feijão.
+  var RECEITAS = [
+    {
+      id: "frango-base", nome: "Frango cozido e desfiado da semana", dias: [6], refeicao: "Preparo de domingo",
+      tempo: 50, porcoes: 10, kcal: 160, tags: ["Base da semana", "Congela bem"],
+      resumo: "Faça no domingo e use a semana toda: sanduíche, tapioca, wrap, escondidinho e sopa.",
+      ingredientes: ["1,2 kg de peito de frango", "1 cebola grande cortada em 4", "4 dentes de alho amassados", "2 folhas de louro", "1 col. chá de sal", "Água para cobrir"],
+      passos: [
+        "Coloque o frango, a cebola, o alho, o louro e o sal na panela de pressão.",
+        "Cubra com água e cozinhe por 20 minutos depois que pegar pressão.",
+        "Espere a pressão sair, tire o frango e guarde o caldo (serve para a sopa de quinta).",
+        "Separe 3 filés inteiros para grelhar na semana. Desfie o resto com dois garfos ainda morno.",
+        "Guarde em potes: 4 dias na geladeira ou 3 meses no congelador."
+      ],
+      dica: "Porção do cardápio: 4 colheres de sopa de frango desfiado = cerca de 100 g."
+    },
+    {
+      id: "frango-grelhado", nome: "Filé de frango grelhado", dias: [0], refeicao: "Almoço",
+      tempo: 15, porcoes: 1, kcal: 200, tags: ["Rápido"],
+      resumo: "O filé que mais aparece no cardápio. Suculento e pronto em 15 minutos.",
+      ingredientes: ["1 filé de peito de frango (120 g, do tamanho da palma da mão)", "1/2 limão", "1 dente de alho amassado", "1 pitada de sal e de páprica", "1 col. chá de azeite"],
+      passos: [
+        "Tempere o filé com limão, alho, sal e páprica. Se der, deixe 10 minutos no tempero.",
+        "Aqueça bem uma frigideira antiaderente com o azeite.",
+        "Grelhe 4 a 5 minutos de cada lado sem mexer, até dourar.",
+        "Corte no meio: por dentro não pode ficar rosado."
+      ],
+      dica: "Bata o filé com um copo para deixar fino por igual. Assim cozinha mais rápido e não resseca."
+    },
+    {
+      id: "omelete-tomate", nome: "Omelete de tomate e cebola", dias: [0], refeicao: "Jantar",
+      tempo: 10, porcoes: 1, kcal: 210, tags: ["Rápido", "Jantar leve"],
+      resumo: "Jantar de 10 minutos, com proteína para segurar a fome da noite.",
+      ingredientes: ["2 ovos", "1/2 tomate picado sem sementes", "1 col. sopa de cebola picada", "Cheiro-verde a gosto", "1 pitada de sal", "1 fio de azeite"],
+      passos: [
+        "Bata os ovos com o sal até espumar.",
+        "Misture o tomate, a cebola e o cheiro-verde.",
+        "Aqueça a frigideira com o azeite em fogo baixo e despeje a mistura.",
+        "Tampe e deixe 3 minutos. Vire com a ajuda de um prato e deixe mais 1 minuto."
+      ],
+      dica: "Sirva com 3 colheres de sopa de arroz e salada à vontade, como no cardápio."
+    },
+    {
+      id: "tapioca-ovo-queijo", nome: "Tapioca com ovo e queijo", dias: [1, 6], refeicao: "Café da manhã",
+      tempo: 10, porcoes: 1, kcal: 300, tags: ["Café da manhã", "Sem glúten"],
+      resumo: "Café da manhã quentinho que fica pronto enquanto o leite esquenta.",
+      ingredientes: ["3 col. sopa de goma de tapioca", "1 ovo", "1 fatia de queijo branco (30 g)", "1 pitada de sal", "Tomate em rodelas (domingo)"],
+      passos: [
+        "Faça o ovo mexido com uma pitada de sal e reserve.",
+        "Peneire a goma na frigideira fria, espalhando como um disco.",
+        "Ligue o fogo médio. Quando a goma grudar e soltar das bordas (uns 2 minutos), vire.",
+        "Recheie metade com o ovo e o queijo (e o tomate, no domingo), dobre e deixe 1 minuto."
+      ],
+      dica: "Peneirar a goma é o segredo para a tapioca não ficar dura."
+    },
+    {
+      id: "frango-desfiado-tomate", nome: "Frango desfiado refogado com tomate", dias: [1], refeicao: "Almoço",
+      tempo: 15, porcoes: 3, kcal: 170, tags: ["Usa o frango de domingo"],
+      resumo: "O frango da semana ganha molho e vira almoço em 15 minutos.",
+      ingredientes: ["12 col. sopa de frango desfiado (300 g)", "2 tomates maduros picados", "1/2 cebola picada", "1 dente de alho", "1 col. chá de azeite", "Cheiro-verde e sal a gosto"],
+      passos: [
+        "Refogue a cebola e o alho no azeite até murchar.",
+        "Junte o tomate e cozinhe 5 minutos, amassando com a colher.",
+        "Acrescente o frango, misture e deixe mais 3 minutos.",
+        "Finalize com cheiro-verde. Porção: 4 colheres de sopa."
+      ],
+      dica: "Rende 3 porções: almoço de terça e recheio do sanduíche e do wrap."
+    },
+    {
+      id: "sanduiche-frango", nome: "Sanduíche natural de frango", dias: [1], refeicao: "Jantar",
+      tempo: 5, porcoes: 1, kcal: 420, tags: ["5 minutos", "Sem fogão"],
+      resumo: "Jantar sem fogão para os dias mais cansativos.",
+      ingredientes: ["2 fatias de pão integral", "3 col. sopa de frango desfiado", "1 col. sopa de requeijão light", "Alface, tomate e cenoura ralada à vontade"],
+      passos: [
+        "Misture o frango com o requeijão.",
+        "Espalhe sobre uma fatia de pão.",
+        "Cubra com alface, tomate e cenoura ralada e feche com a outra fatia."
+      ],
+      dica: "Leve ao fogo numa frigideira, 1 minuto de cada lado, se quiser quentinho."
+    },
+    {
+      id: "panqueca-banana", nome: "Panqueca de banana e aveia", dias: [2], refeicao: "Café da manhã",
+      tempo: 10, porcoes: 1, kcal: 330, tags: ["Doce sem açúcar", "Café da manhã"],
+      resumo: "Doce, sem açúcar e cheia de proteína. Ótima para os dias de vontade de doce.",
+      ingredientes: ["1 banana madura", "2 ovos", "2 col. sopa de aveia em flocos", "1 pitada de canela"],
+      passos: [
+        "Amasse bem a banana com um garfo.",
+        "Misture os ovos, a aveia e a canela até ficar uma massa.",
+        "Despeje pequenas porções na frigideira antiaderente em fogo baixo.",
+        "Vire quando aparecerem bolhinhas (uns 2 minutos) e deixe mais 1 minuto."
+      ],
+      dica: "Quanto mais madura a banana, mais doce fica a panqueca."
+    },
+    {
+      id: "coxa-assada-brocolis", nome: "Coxa de frango assada com brócolis", dias: [2], refeicao: "Almoço",
+      tempo: 45, porcoes: 4, kcal: 230, tags: ["Forno", "Faça a mais"],
+      resumo: "Asse 4 coxas de uma vez: uma para hoje, as outras para sábado e domingo.",
+      ingredientes: ["4 coxas ou sobrecoxas de frango sem pele", "Suco de 1 limão", "2 dentes de alho", "1 col. chá de páprica", "1 col. chá de sal", "1 maço de brócolis em ramos"],
+      passos: [
+        "Tempere as coxas com limão, alho, páprica e sal.",
+        "Asse em forno a 200 °C por 35 minutos, numa assadeira untada com um fio de azeite.",
+        "Nos últimos 10 minutos, coloque os ramos de brócolis ao redor do frango.",
+        "Porção: 1 coxa + 4 ramos de brócolis."
+      ],
+      dica: "Tirar a pele corta quase metade da gordura do frango."
+    },
+    {
+      id: "macarrao-frango", nome: "Macarrão integral com frango ao molho de tomate", dias: [2], refeicao: "Jantar",
+      tempo: 20, porcoes: 2, kcal: 450, tags: ["Conforto"],
+      resumo: "Prato de conforto, na medida certa para o plano.",
+      ingredientes: ["160 g de macarrão integral (2 xícaras cozido)", "6 col. sopa de frango desfiado", "1 caixinha de molho de tomate (ou 3 tomates batidos)", "1/2 cebola e 1 dente de alho picados", "Manjericão ou orégano"],
+      passos: [
+        "Cozinhe o macarrão em água com sal pelo tempo da embalagem.",
+        "Refogue a cebola e o alho com um fio de azeite.",
+        "Junte o molho de tomate e o frango e cozinhe 5 minutos.",
+        "Misture ao macarrão. Porção: 1 prato raso (1 xícara de macarrão + molho)."
+      ],
+      dica: "Guarde a segunda porção para o almoço do dia seguinte."
+    },
+    {
+      id: "strogonoff-light", nome: "Strogonoff de frango light", dias: [3], refeicao: "Almoço",
+      tempo: 25, porcoes: 3, kcal: 230, tags: ["Favorito da família"],
+      resumo: "O sabor do strogonoff, trocando o creme de leite por iogurte natural.",
+      ingredientes: ["400 g de peito de frango em cubos", "1/2 cebola picada", "2 dentes de alho", "1 caixinha de molho de tomate", "1 col. sopa de mostarda", "6 col. sopa de iogurte natural", "Sal a gosto"],
+      passos: [
+        "Doure o frango em cubos com a cebola e o alho numa panela com um fio de azeite.",
+        "Junte o molho de tomate e a mostarda e cozinhe 10 minutos em fogo baixo.",
+        "Desligue o fogo e espere 2 minutos.",
+        "Só então misture o iogurte, para não talhar. Porção: 4 colheres de sopa."
+      ],
+      dica: "Acompanhe com 4 colheres de arroz e salada, e deixe a batata palha de fora."
+    },
+    {
+      id: "sopa-legumes-frango", nome: "Sopa de legumes com frango", dias: [3], refeicao: "Jantar",
+      tempo: 30, porcoes: 4, kcal: 330, tags: ["Congela bem", "Noite fria"],
+      resumo: "Faça o dobro e congele: é o jantar dos dias em que não der tempo de nada.",
+      ingredientes: ["2 batatas médias em cubos", "2 cenouras em rodelas", "1 chuchu em cubos", "1 abobrinha em cubos", "8 col. sopa de frango desfiado", "1 litro do caldo do frango (ou água)", "Cebola, alho, sal e cheiro-verde"],
+      passos: [
+        "Refogue a cebola e o alho com um fio de azeite.",
+        "Junte a batata, a cenoura e o chuchu, cubra com o caldo e cozinhe 15 minutos.",
+        "Acrescente a abobrinha e o frango e cozinhe mais 5 minutos.",
+        "Acerte o sal e finalize com cheiro-verde. Porção: 1 prato fundo."
+      ],
+      dica: "Congele em potes de 1 porção. Dura 3 meses."
+    },
+    {
+      id: "cuscuz-ovos", nome: "Cuscuz de milho com ovos mexidos", dias: [4], refeicao: "Café da manhã",
+      tempo: 15, porcoes: 1, kcal: 400, tags: ["Segura a fome", "Café da manhã"],
+      resumo: "O café da manhã que segura a fome até o almoço.",
+      ingredientes: ["4 col. sopa de flocão de milho", "4 col. sopa de água", "1 pitada de sal", "2 ovos", "1 fio de azeite"],
+      passos: [
+        "Misture o flocão, a água e o sal e deixe hidratar 5 minutos.",
+        "Coloque na cuscuzeira (ou num pote coberto no micro-ondas por 2 minutos).",
+        "Cozinhe no vapor por 8 minutos.",
+        "Enquanto isso, faça os ovos mexidos com o azeite e sirva junto."
+      ],
+      dica: "Sem cuscuzeira: use uma peneira de metal sobre uma panela com água fervendo, tampada."
+    },
+    {
+      id: "frango-acebolado-abobora", nome: "Frango acebolado com purê de abóbora", dias: [4], refeicao: "Almoço",
+      tempo: 25, porcoes: 1, kcal: 300, tags: ["Colorido"],
+      resumo: "Purê cremoso e docinho sem manteiga, com o filé acebolado.",
+      ingredientes: ["1 filé de frango (120 g)", "1 cebola em rodelas", "1 fatia grande de abóbora (200 g)", "2 col. sopa de leite", "Sal, alho e noz-moscada"],
+      passos: [
+        "Cozinhe a abóbora em cubos no vapor ou na água até ficar macia (12 minutos).",
+        "Amasse com o leite, uma pitada de sal e de noz-moscada.",
+        "Grelhe o filé temperado com sal e alho, 4 minutos de cada lado.",
+        "Na mesma frigideira, doure a cebola por 3 minutos e coloque por cima do frango. Porção do purê: 3 colheres de sopa."
+      ],
+      dica: "Abóbora cabotiá fica mais doce e cremosa."
+    },
+    {
+      id: "wrap-frango", nome: "Wrap de frango", dias: [4], refeicao: "Jantar",
+      tempo: 5, porcoes: 1, kcal: 430, tags: ["5 minutos", "Sem fogão"],
+      resumo: "Sexta-feira com cara de lanche, sem sair do plano.",
+      ingredientes: ["1 pão sírio integral", "3 col. sopa de frango desfiado", "1 col. sopa de requeijão light", "Alface, tomate e cenoura ralada"],
+      passos: [
+        "Abra o pão sírio e espalhe o requeijão.",
+        "Coloque o frango e as verduras no centro.",
+        "Enrole bem apertado e corte ao meio."
+      ],
+      dica: "Esquente o pão 30 segundos na frigideira para enrolar sem rasgar."
+    },
+    {
+      id: "escondidinho", nome: "Escondidinho de batata com frango", dias: [5], refeicao: "Almoço",
+      tempo: 35, porcoes: 3, kcal: 400, tags: ["Fim de semana", "Forno"],
+      resumo: "Almoço de sábado gostoso e na medida do plano.",
+      ingredientes: ["4 batatas médias", "1/2 xícara de leite", "12 col. sopa de frango desfiado", "1 tomate e 1/2 cebola picados", "3 col. sopa de queijo ralado", "Sal e noz-moscada"],
+      passos: [
+        "Cozinhe as batatas e amasse com o leite, o sal e a noz-moscada.",
+        "Refogue o frango com o tomate e a cebola por 5 minutos.",
+        "Num refratário, faça uma camada de frango e cubra com o purê.",
+        "Polvilhe o queijo e leve ao forno a 200 °C por 15 minutos, até gratinar. Porção: 4 cs de purê + 4 cs de frango."
+      ],
+      dica: "Monte na sexta à noite e só leve ao forno no sábado."
+    },
+    {
+      id: "pizza-frigideira", nome: "Pizza de frigideira", dias: [5], refeicao: "Jantar",
+      tempo: 15, porcoes: 1, kcal: 430, tags: ["Vontade de pizza", "Rápido"],
+      resumo: "Mata a vontade de pizza com massa de ovo e aveia.",
+      ingredientes: ["2 ovos", "2 col. sopa de aveia", "1 pitada de sal", "2 col. sopa de molho de tomate", "2 col. sopa de frango desfiado", "1 fatia de queijo (mussarela ou branco)", "Orégano e rodelas de tomate"],
+      passos: [
+        "Bata os ovos com a aveia e o sal.",
+        "Despeje numa frigideira antiaderente untada, tampe e deixe em fogo baixo 4 minutos.",
+        "Vire a massa e espalhe o molho, o frango, o queijo e o tomate.",
+        "Tampe de novo até o queijo derreter (3 minutos). Finalize com orégano."
+      ],
+      dica: "Fogo baixo e frigideira tampada: assim a massa cozinha sem queimar."
+    },
+    {
+      id: "coxa-batatas", nome: "Coxa de frango assada com batatas", dias: [6], refeicao: "Almoço",
+      tempo: 50, porcoes: 4, kcal: 380, tags: ["Almoço de família", "Forno"],
+      resumo: "Almoço de domingo de uma assadeira só.",
+      ingredientes: ["4 coxas de frango sem pele", "8 batatas pequenas cortadas ao meio", "1 cebola em gomos", "Suco de 1 limão", "3 dentes de alho", "Alecrim, páprica e sal", "1 col. sopa de azeite"],
+      passos: [
+        "Tempere as coxas com limão, alho, páprica e sal.",
+        "Misture as batatas e a cebola com o azeite, o alecrim e uma pitada de sal.",
+        "Coloque tudo na assadeira, cubra com papel-alumínio e asse a 200 °C por 25 minutos.",
+        "Tire o papel e asse mais 20 minutos para dourar. Porção: 1 coxa + 2 batatas pequenas."
+      ],
+      dica: "Enquanto o forno trabalha, faça o preparo da semana."
+    },
+    {
+      id: "risoto-frango", nome: "Arroz com legumes e frango (estilo risoto)", dias: [6], refeicao: "Jantar",
+      tempo: 25, porcoes: 2, kcal: 400, tags: ["Uma panela só"],
+      resumo: "Usa o arroz e o frango prontos. Uma panela só para lavar.",
+      ingredientes: ["2 xícaras de arroz cozido", "6 col. sopa de frango desfiado", "1 cenoura ralada", "1/2 abobrinha em cubinhos", "1/2 xícara de ervilha (opcional)", "1/2 xícara do caldo do frango", "1 col. sopa de queijo ralado"],
+      passos: [
+        "Refogue a cenoura e a abobrinha com um fio de azeite por 3 minutos.",
+        "Junte o frango, o arroz e o caldo e mexa por 5 minutos até ficar cremoso.",
+        "Desligue e misture o queijo ralado.",
+        "Porção: 1 prato raso."
+      ],
+      dica: "Um ótimo jeito de usar o arroz que sobrou da semana."
+    },
+    {
+      id: "vitamina-mamao", nome: "Vitamina de mamão com aveia", dias: [3, 6], refeicao: "Lanche da tarde",
+      tempo: 3, porcoes: 1, kcal: 210, tags: ["Bebida", "Intestino"],
+      resumo: "Lanche de 3 minutos que ajuda o intestino.",
+      ingredientes: ["200 ml de leite", "1/2 mamão papaia (ou 1 banana, no domingo)", "1 col. sopa de aveia", "Canela a gosto"],
+      passos: ["Bata tudo no liquidificador por 1 minuto.", "Beba na hora."],
+      dica: "Sem açúcar: a fruta madura já adoça."
+    }
+  ];
+  
+  var REC_ICON = {
+    "Café da manhã": '<path d="M12 4v2M5 7l1.5 1.5M19 7l-1.5 1.5M4 14h16"/><path d="M7 14a5 5 0 0 1 10 0"/>',
+    "Almoço": '<circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.5"/>',
+    "Jantar": '<path d="M19 14A8 8 0 1 1 10 5a6 6 0 0 0 9 9z"/>',
+    "Lanche da tarde": '<path d="M12 7c-3-3-8-1-8 4 0 5 4 10 8 10s8-5 8-10c0-5-5-7-8-4z"/><path d="M12 7c0-2 1-4 3-4"/>',
+    "Preparo de domingo": '<path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M8 7c0-1.5 1-2 1-3M12 7c0-1.5 1-2 1-3M16 7c0-1.5 1-2 1-3"/>'
+  };
+  var REC_TONE = { "Café da manhã": "warm", "Almoço": "leaf", "Jantar": "night", "Lanche da tarde": "water", "Preparo de domingo": "warm" };
+  function recFor(day, slotName) {
+    return RECEITAS.filter(function (r) { return r.refeicao === slotName && r.dias.indexOf(day) >= 0; })[0] || null;
+  }
+  function recById(id) { return RECEITAS.filter(function (r) { return r.id === id; })[0] || null; }
+  function recIcon(r) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + (REC_ICON[r.refeicao] || REC_ICON["Almoço"]) + '</svg>'; }
+  function recCard(r, compact) {
+    var days = r.dias.map(function (d) { return WEEK[d].short; }).join(" · ");
+    return '<button type="button" class="rcard ' + (REC_TONE[r.refeicao] || "leaf") + (compact ? " compact" : "") + '" data-rec="' + r.id + '">' +
+      '<span class="rband">' + recIcon(r) + '<small>' + esc(r.refeicao) + '</small></span>' +
+      '<span class="rbody"><b>' + esc(r.nome) + '</b>' +
+      '<span class="rmeta num">' + r.tempo + ' min · ' + r.kcal + ' kcal' + (compact ? '' : ' · ' + days) + '</span></span></button>';
+  }
+  var recDay = todayIdx;
+  function renderReceitas() {
+    $("rdays").innerHTML = '<button type="button" class="rday" data-rday="-1" aria-pressed="' + (recDay === -1) + '">Todas</button>' +
+      WEEK.map(function (d, i) { return '<button type="button" class="rday' + (i === todayIdx ? " today" : "") + '" data-rday="' + i + '" aria-pressed="' + (recDay === i) + '">' + d.short + '</button>'; }).join("");
+    var list = RECEITAS.filter(function (r) { return recDay === -1 || r.dias.indexOf(recDay) >= 0; });
+    var order = ["Preparo de domingo", "Café da manhã", "Almoço", "Lanche da tarde", "Jantar"];
+    list.sort(function (a, b) { return order.indexOf(a.refeicao) - order.indexOf(b.refeicao); });
+    $("rgrid").innerHTML = list.map(function (r) { return recCard(r, false); }).join("") ||
+      '<p class="muted">Nenhuma receita neste dia: as refeições são de montar, sem receita.</p>';
+  }
+  function renderTodayRec() {
+    var list = RECEITAS.filter(function (r) { return r.dias.indexOf(todayIdx) >= 0 && r.refeicao !== "Preparo de domingo"; });
+    $("today-rec").innerHTML = list.map(function (r) { return recCard(r, true); }).join("") || '<p class="muted">Hoje as refeições são de montar, sem receita.</p>';
+  }
+  var recFrom = "receitas";
+  var MOTIV = [
+    "Cada refeição que você prepara é um carinho com você e com seu bebê. 💚",
+    "Você não precisa ser perfeita, só constante. Um prato de cada vez.",
+    "Cozinhar para si mesma também é cuidar de quem você ama.",
+    "Seu corpo gerou uma vida e agora alimenta outra. Ele merece o melhor.",
+    "Pequenas escolhas hoje viram grandes resultados amanhã.",
+    "Comer bem não é dieta, é amor-próprio no prato.",
+    "Você está fazendo mais do que imagina. Orgulhe-se de cada passo!",
+    "Mãe forte se alimenta bem. Bora cozinhar! 💪",
+    "Emagrecer sem passar fome é possível, e você está provando isso.",
+    "O cansaço passa, o hábito fica. Continue!",
+    "Hoje você escolheu se cuidar. Isso já é uma vitória.",
+    "Leite bom vem de mãe bem nutrida. Você está no caminho certo!",
+    "Devagar também se chega. O importante é não parar.",
+    "Seu futuro eu vai agradecer por esta receita.",
+    "Você merece comida gostosa e saudável, todos os dias.",
+    "Cada receita feita é um tijolinho na sua nova rotina.",
+    "Respira, sorri e cozinha: você consegue!",
+    "Não é sobre o espelho, é sobre ter energia para viver seus dias com seu bebê."
+  ];
+  var DONE_MSG = [
+    "Arrasou! Mais uma receita saudável feita. 🎉",
+    "Parabéns! Você cuidou de você hoje. 💚",
+    "Que orgulho! Cada prato conta na sua meta.",
+    "Feito! Seu corpo e seu bebê agradecem. 👏"
+  ];
+  var motivI = Math.floor(Math.random() * MOTIV.length);
+  function nextMotiv() { motivI = (motivI + 1 + Math.floor(Math.random() * (MOTIV.length - 1))) % MOTIV.length; return MOTIV[motivI]; }
+  function openRec(id) {
+    var r = recById(id); if (!r) return;
+    var days = r.dias.map(function (d) { return WEEK[d].name; }).join(", ");
+    $("rec").innerHTML =
+      '<div class="rhero ' + (REC_TONE[r.refeicao] || "leaf") + '">' + recIcon(r) +
+        '<p class="eyebrow">' + esc(r.refeicao) + ' · ' + esc(days) + '</p><h2>' + esc(r.nome) + '</h2><p>' + esc(r.resumo) + '</p></div>' +
+      '<div class="motiv" role="note"><span class="mq" aria-hidden="true">\u201C</span><div><p id="motiv-txt">' + esc(nextMotiv()) + '</p><button type="button" id="motiv-next">Outra frase</button></div></div>' +
+      '<div class="rfacts num"><div><b>' + r.tempo + '</b><small>minutos</small></div><div><b>' + r.porcoes + '</b><small>' + (r.porcoes > 1 ? "porções" : "porção") + '</small></div><div><b>' + r.kcal + '</b><small>kcal/porção</small></div></div>' +
+      (r.tags && r.tags.length ? '<div class="rtags">' + r.tags.map(function (t) { return '<span>' + esc(t) + '</span>'; }).join("") + '</div>' : '') +
+      '<div class="rsec"><h3>Ingredientes</h3><p class="muted" style="font-size:.85rem">Toque para marcar o que já separou.</p><ul class="ingr">' +
+        r.ingredientes.map(function (x, i) { return '<li><label for="ri-' + i + '"><input type="checkbox" id="ri-' + i + '"><span>' + esc(x) + '</span></label></li>'; }).join("") + '</ul></div>' +
+      '<div class="rsec"><h3>Modo de preparo</h3><ol class="rsteps">' + r.passos.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ol></div>' +
+      (r.dica ? '<div class="note"><p><strong>Dica:</strong> ' + esc(r.dica) + '</p></div>' : '') +
+      '<button type="button" class="btn recdone" id="rec-done">Fiz essa receita! 💪</button>';
+    $("motiv-next").onclick = function () { $("motiv-txt").textContent = nextMotiv(); };
+    $("rec-done").onclick = function () { toast(DONE_MSG[Math.floor(Math.random() * DONE_MSG.length)], nextMotiv()); };
+    show("receita");
+  }
+  document.addEventListener("click", function (e) {
+    var c = e.target.closest("[data-rec]");
+    if (c) { recFrom = document.querySelector('section[data-view="hoje"]').hidden === false ? "hoje" : (document.querySelector('section[data-view="cardapio"]').hidden === false ? "cardapio" : "receitas"); openRec(c.getAttribute("data-rec")); return; }
+    var d = e.target.closest("[data-rday]");
+    if (d) { recDay = +d.getAttribute("data-rday"); renderReceitas(); }
+  });
+  $("rec-back").addEventListener("click", function () { show(recFrom); });
+  renderReceitas(); renderTodayRec();
+
+  // ---------- MEU TREINO (avaliação do corpo por foto) ----------
+  var trAns = load("mp:treino:resp", {}), trPhotos = [], trBusy = false, trDay = todayIdx;
+  function trSyncSeg() {
+    document.querySelectorAll("#tr-form .seg").forEach(function (g) {
+      var q = g.getAttribute("data-q"), v = trAns[q];
+      g.querySelectorAll("button").forEach(function (b) {
+        var on = Array.isArray(v) ? v.indexOf(b.getAttribute("data-v")) >= 0 : v === b.getAttribute("data-v");
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
     });
-    save("mp:tab", tab);
+  }
+  $("tr-form").addEventListener("click", function (e) {
+    var b = e.target.closest(".seg button"); if (!b) return;
+    var g = b.parentNode, q = g.getAttribute("data-q"), v = b.getAttribute("data-v");
+    if (g.classList.contains("multi")) {
+      var arr = Array.isArray(trAns[q]) ? trAns[q] : [];
+      if (v === "nenhuma") arr = arr.indexOf(v) >= 0 ? [] : ["nenhuma"];
+      else { arr = arr.filter(function (x) { return x !== "nenhuma"; }); arr = arr.indexOf(v) >= 0 ? arr.filter(function (x) { return x !== v; }) : arr.concat(v); }
+      trAns[q] = arr;
+    } else trAns[q] = v;
+    save("mp:treino:resp", trAns); trSyncSeg();
+  });
+  function trRenderPhotos() {
+    $("tr-photos").innerHTML = trPhotos.map(function (p, i) {
+      return '<div class="tph"><img src="' + p.url + '" alt="Foto ' + (i + 1) + '"><button type="button" data-trx="' + i + '" aria-label="Remover foto">×</button></div>';
+    }).join("");
+  }
+  function trPick(e) {
+    var f = e.target.files && e.target.files[0]; e.target.value = "";
+    if (!f) return;
+    if (trPhotos.length >= 2) trPhotos.shift();
+    trPhotos.push({ file: f, url: URL.createObjectURL(f) }); trRenderPhotos();
+  }
+  $("tr-cam").addEventListener("change", trPick); $("tr-gal").addEventListener("change", trPick);
+  $("tr-photos").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-trx]"); if (!b) return;
+    var p = trPhotos.splice(+b.getAttribute("data-trx"), 1)[0]; if (p) URL.revokeObjectURL(p.url); trRenderPhotos();
+  });
+  function trClearPhotos() { trPhotos.forEach(function (p) { URL.revokeObjectURL(p.url); }); trPhotos = []; trRenderPhotos(); }
+
+  function trPrompt(withPhotos) {
+    var q = function (k, d) { var v = trAns[k]; return Array.isArray(v) ? (v.length ? v.join(", ") : d) : (v || d); };
+    return "Você é uma educadora física especializada em pós-parto, gentil e cuidadosa. Monte um plano de exercícios em casa para uma mulher que quer emagrecer com segurança.\n\n" +
+      "Dados: 1,50 m, " + fmt(curWeight(), 1) + " kg, AMAMENTANDO, dia muito corrido, faz os exercícios em casa com o bebê por perto, sem equipamentos.\n" +
+      "Tempo desde o parto: " + q("pos", "não informado") + ". Parto: " + q("parto", "não informado") + ". Liberação médica: " + q("liberada", "não informado") + ".\n" +
+      "Tempo por dia: " + q("tempo", "20") + " minutos. Queixas: " + q("queixas", "nenhuma informada") + ".\n" +
+      (withPhotos ? "As fotos anexadas são do corpo dela. Observe só postura (ombros, pelve, curvatura lombar), alinhamento e sinais visíveis de afastamento abdominal, para escolher exercícios. NÃO comente aparência, beleza, gordura, celulite ou estrias, NÃO estime peso nem percentual de gordura. Se a foto não mostrar o corpo, ignore a foto.\n" : "Ela não mandou foto.\n") +
+      "\nRegras de segurança (obrigatórias):\n" +
+      "- Menos de 6 semanas, ou sem liberação médica: só caminhada leve, respiração diafragmática e ativação do assoalho pélvico. Diga para pedir liberação na consulta.\n" +
+      "- Cesárea com menos de 3 meses: nada de abdominal tradicional, prancha ou pular.\n" +
+      "- Possível diástase: proibido abdominal tradicional, prancha frontal e torção; use ativação do transverso, ponte, exercícios em 4 apoios.\n" +
+      "- Escape de xixi: priorize assoalho pélvico, sem impacto, e recomende fisioterapeuta pélvica.\n" +
+      "- Dor no joelho: sem agachamento profundo nem afundo; dor nas costas: fortaleça glúteo e core profundo, sem flexão de tronco com carga.\n" +
+      "- Amamentando: beber água antes e depois, amamentar antes de treinar fica mais confortável, intensidade moderada (dá para conversar).\n" +
+      "- Inclua caminhada (pode ser com o carrinho) em vários dias: é o que mais ajuda a emagrecer com segurança. Inclua 1 ou 2 dias de descanso ativo.\n" +
+      "\nResponda SOMENTE com JSON:\n" +
+      '{"fase": "nome curto da fase, ex.: Volta aos exercícios (fase 2)", "observacoes": ["2 a 4 frases curtas e gentis sobre o que você levou em conta (postura, queixas, tempo de parto)"], "cuidados": ["2 a 4 cuidados importantes"], ' +
+      '"semana": [{"dia": "Segunda", "foco": "ex.: Caminhada + assoalho pélvico", "minutos": 20, "exercicios": [{"nome": "Ponte de glúteo", "quantidade": "3 x 12", "como": "1 frase simples de como fazer"}]}], "dica_bebe": "1 frase de como fazer com o bebê junto"}\n' +
+      "A semana deve ter os 7 dias, de Segunda a Domingo, cada dia com 2 a 5 exercícios que caibam no tempo dela. Português do Brasil, linguagem simples.";
+  }
+
+  function trRender() {
+    var plan = load("mp:treino:plano", null), box = $("tr-plan");
+    $("tr-form-title").textContent = plan ? "Refazer meu plano" : "Montar meu plano de exercícios";
+    if (!plan || !Array.isArray(plan.semana)) { box.hidden = true; renderTreinoHoje(); return; }
+    box.hidden = false;
+    var d = plan.semana[trDay] || plan.semana[0];
+    var doneKey = "mp:treino:feito:" + key(dateFor(trDay)), done = load(doneKey, {});
+    box.innerHTML =
+      '<div class="next tplan"><p class="eyebrow">' + esc(plan.fase || "Seu plano") + '</p>' +
+      (plan.observacoes && plan.observacoes.length ? '<ul class="tobs">' + plan.observacoes.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul>' : '') +
+      '<div class="rdays">' + WEEK.map(function (w, i) { return '<button type="button" class="rday' + (i === todayIdx ? " today" : "") + '" data-trday="' + i + '" aria-pressed="' + (i === trDay) + '">' + w.short + '</button>'; }).join("") + '</div>' +
+      '<div class="tday"><div><h3>' + esc(d.dia || WEEK[trDay].name) + (trDay === todayIdx ? ' (hoje)' : '') + '</h3><p class="muted">' + esc(d.foco || "") + '</p></div><span class="tmin num">' + (Number(d.minutos) || 0) + '<small>min</small></span></div>' +
+      '<ul class="ingr texs">' + (d.exercicios || []).map(function (x, i) {
+        return '<li><label for="tx-' + i + '"><input type="checkbox" id="tx-' + i + '" data-txi="' + i + '"' + (done[i] ? " checked" : "") + '><span><b>' + esc(x.nome || "") + '</b> · <span class="num">' + esc(x.quantidade || "") + '</span><small>' + esc(x.como || "") + '</small></span></label></li>';
+      }).join("") + '</ul>' +
+      (plan.dica_bebe ? '<p class="muted" style="font-size:.9rem"><b>Com o bebê:</b> ' + esc(plan.dica_bebe) + '</p>' : '') +
+      '</div>' +
+      (plan.cuidados && plan.cuidados.length ? '<div class="note"><p><strong>Cuidados:</strong></p><ul style="margin:0;padding-left:18px">' + plan.cuidados.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join("") + '</ul></div>' : '');
+    renderTreinoHoje();
+  }
+  $("tr-plan").addEventListener("click", function (e) {
+    var b = e.target.closest("[data-trday]"); if (b) { trDay = +b.getAttribute("data-trday"); trRender(); }
+  });
+  $("tr-plan").addEventListener("change", function (e) {
+    var i = e.target.getAttribute && e.target.getAttribute("data-txi"); if (i === null) return;
+    var k = "mp:treino:feito:" + key(dateFor(trDay)), done = load(k, {}); done[i] = e.target.checked; save(k, done); renderTreinoHoje();
+  });
+
+  function renderTreinoHoje() {
+    var el = $("treino-hoje"); if (!el) return;
+    var plan = load("mp:treino:plano", null);
+    if (!plan || !Array.isArray(plan.semana)) {
+      el.innerHTML = '<button type="button" class="tcta" data-go="treino"><b>Avaliação do corpo</b><span>Mande uma foto e receba um plano para a sua fase</span><i>›</i></button>'; return;
+    }
+    var d = plan.semana[todayIdx] || {}, n = (d.exercicios || []).length, done = load("mp:treino:feito:" + key(new Date()), {});
+    var c = Object.keys(done).filter(function (k) { return done[k]; }).length;
+    el.innerHTML = '<button type="button" class="tcta has" data-go="treino"><b>Plano da avaliação · ' + (Number(d.minutos) || 0) + ' min</b><span>' + esc(d.foco || "") + ' · ' + c + '/' + n + ' feitos</span><i>›</i></button>';
+  }
+
+  $("tr-go").addEventListener("click", function () {
+    if (trBusy) return;
+    var err = $("tr-err"); err.hidden = true;
+    if (!trAns.pos || !trAns.parto || !trAns.liberada) { err.textContent = "Responda pelo menos: tempo desde o parto, tipo de parto e liberação médica."; err.hidden = false; return; }
+    useCap("sample").then(function (fn) {
+      if (!fn) { $("tr-off").hidden = false; return; }
+      trBusy = true; $("tr-form").hidden = true; $("tr-wait").hidden = false;
+      var files = trPhotos.map(function (p) { return p.file; });
+      var opts = { effort: "medium" };
+      if (files.length) opts.images = files;
+      return fn.json(trPrompt(files.length > 0), opts).then(function (plan) {
+        if (!plan || !Array.isArray(plan.semana) || !plan.semana.length) throw { code: "invalid_json" };
+        save("mp:treino:plano", plan); trDay = todayIdx; trClearPhotos(); trRender();
+        window.scrollTo(0, 0); toast("Plano pronto ✓", "Seu treino da semana está logo acima.");
+      }).catch(function (e) {
+        var code = e && e.code;
+        err.textContent = code === "not_granted" ? "O Claude não foi liberado neste aparelho." :
+          code === "rate_limited" ? "Muitos pedidos seguidos. Espere alguns minutos." :
+          code === "image_rejected" ? "Não consegui abrir a foto. Tente outra." :
+          code === "refused" ? "Não consegui analisar essa foto. Tente sem foto ou com outra foto, de roupa de ginástica." :
+          code === "bad_key" ? "A chave da API não funcionou." :
+          code === "no_credit" ? "Acabaram os créditos da API." : "Não deu certo agora. Tente de novo.";
+        err.hidden = false;
+      }).then(function () { trBusy = false; $("tr-wait").hidden = true; $("tr-form").hidden = false; });
+    });
+  });
+  trSyncSeg(); trRender();
+
+  // ---------- ABAS ----------
+  var TABS = ["hoje", "cardapio", "nutri", "agua", "mais", "fome", "compras", "plano", "dicas", "lembretes", "receitas", "receita", "treino"];
+  var NAV_OF = { treino: "mais", receitas: "mais", receita: "mais", fome: "mais", compras: "mais", plano: "mais", dicas: "mais", lembretes: "mais" };
+  function show(tab) {
+    if (TABS.indexOf(tab) < 0) tab = "hoje";
+    document.querySelectorAll("section[data-view]").forEach(function (s) { s.hidden = s.getAttribute("data-view") !== tab; });
+    var nav = NAV_OF[tab] || tab;
+    document.querySelector("header.top").hidden = tab !== "hoje";
+    document.querySelectorAll("nav.tabs button").forEach(function (b) {
+      if (b.getAttribute("data-tab") === nav) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+    });
     window.scrollTo(0, 0);
   }
   $("bell").addEventListener("click", function () { show("lembretes"); });
@@ -1276,16 +2115,19 @@ nav.tabs button.fome:not([aria-current="page"]) { opacity: .85; }
   document.querySelector("nav.tabs").addEventListener("click", function (e) {
     var b = e.target.closest("[data-tab]"); if (b) show(b.getAttribute("data-tab"));
   });
+  document.addEventListener("click", function (e) {
+    var g = e.target.closest("[data-go]"); if (g) show(g.getAttribute("data-go"));
+  });
 
   renderCardapio(); renderWater(); renderShop(); renderPeso();
-  show((location.hash || "").slice(1) || "cardapio");
+  var startTab = (location.hash || "").slice(1) || "hoje"; show(startTab === "receita" ? "receitas" : startTab);
 
   // atualiza "próxima refeição" a cada minuto
   setInterval(function () {
     now = new Date(); nowMin = now.getHours() * 60 + now.getMinutes();
     var newToday = (now.getDay() + 6) % 7;
-    if (newToday !== todayIdx) { todayIdx = newToday; selected = newToday; renderWater(); }
-    renderNext(); renderMeals();
+    if (newToday !== todayIdx) { todayIdx = newToday; selected = newToday; renderTodayRec(); applyWake(); renderWater(); renderWTimes(); renderTimes(); renderWake(); }
+    renderNext(); renderMeals(); renderHoje();
   }, 60000);
 })();
 </script>
