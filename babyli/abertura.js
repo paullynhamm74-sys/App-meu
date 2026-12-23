@@ -1,11 +1,11 @@
-/* BabyLi: abertura do app. Ela engatinha até a bola, senta, dá risada e o nome aparece e é falado.
+/* BabyLi: abertura do app. Ela engatinha até a bola, senta, dá risada e o nome aparece letra por letra, com notas de caixinha de música e estrelas.
    - Uma vez a cada abertura. Tocar durante a animação pula. Tocar no logo do topo mostra de novo.
    - O celular só deixa tocar som depois de um toque: nesse caso ela espera ("Toque em mim") e, sem toque, segue muda.
    - O botão de som fica salvo em babyli:som ("nao" = sem som).
-   Risada: "Baby Giggle", iccleste (freesound 260825, CC0). Voz: gerada com Kokoro (Apache 2.0) e afinada para soar infantil. */
+   Risada: "Baby Giggle", iccleste (freesound 260825, CC0). Música do nome: tools/gerar_magia.py. */
 (function () {
-  var M = window.ABERTURA_MIDIA || { engatinha: "img/abertura-engatinha.webp", sentada: "img/abertura-sentada.webp", riso: "img/abertura-riso.webp", risada: "som/risada.mp3", nome: "som/nome.mp3" };
-  var NOME = "BabyLi", FIM = 7500, CSS = '' +
+  var M = window.ABERTURA_MIDIA || { engatinha: "img/abertura-engatinha.webp", sentada: "img/abertura-sentada.webp", riso: "img/abertura-riso.webp", risada: "som/risada.mp3", magia: "som/magia.mp3" };
+  var NOME = "BabyLi", FIM = 7900, CSS = '' +
     '#abertura{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:#f3edfc;cursor:pointer;opacity:1;transition:opacity .4s;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}' +
     '#abertura.sai{opacity:0;pointer-events:none}' +
     '#abertura .palco{position:relative;width:min(78vw,320px);height:min(62vh,440px)}' +
@@ -18,6 +18,7 @@
     '#abertura .nome{left:-20%;right:-20%;bottom:0;text-align:center;font-family:var(--display,system-ui),system-ui,sans-serif;font-weight:700;font-size:clamp(3rem,16vw,4.4rem);line-height:1.1;color:#4f2388;letter-spacing:-.01em}' +
     '#abertura .nome span{display:inline-block;opacity:0}' +
     '#abertura .cor{left:50%;top:36%;width:26px;height:26px;opacity:0;color:#a57be0}' +
+    '#abertura .estrela{width:24px;height:24px;opacity:0;color:#8a55d6;left:var(--x);bottom:var(--y)}#abertura.toca .estrela{animation:abBrilha .9s ease-out both;animation-delay:calc(5.6s + var(--i)*130ms)}' +
     '#abertura button{font:700 1.05rem/1.2 var(--body,system-ui),system-ui,sans-serif;color:#4f2388;background:#fff;border:0;border-radius:999px;min-height:48px;padding:0 20px;cursor:pointer;box-shadow:0 2px 10px rgba(79,35,136,.16)}' +
     '#abertura button:focus-visible{outline:3px solid #4f2388;outline-offset:3px}' +
     '#abertura .som{position:absolute;top:calc(env(safe-area-inset-top,0px) + 14px);right:14px;display:flex;align-items:center;gap:8px;font-size:.95rem}' +
@@ -30,7 +31,7 @@
     '#abertura.toca .bola{animation:abBola 1.45s 2.6s both}' +
     '#abertura.toca .rosto{animation:abRosto .5s 3.95s cubic-bezier(.3,1.5,.5,1) both,abRi .22s 3.95s steps(4) 8 alternate both,abBalanca .55s 4.45s ease-in-out 4}' +
     '#abertura.toca .cor{animation:abCor .6s 4.2s ease-out both}' +
-    '#abertura.toca .nome span{animation:abLetra .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(5.4s + var(--i)*80ms)}' +
+    '#abertura.toca .nome span{animation:abLetra .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(5.45s + var(--i)*130ms)}' +
     '#abertura.parada .rosto{transform:none}#abertura.parada .nome span{opacity:1}#abertura.parada .chao,#abertura.parada .bola{opacity:0}' +
     '@keyframes abQuadros{from{background-position:0 0}to{background-position:109.0909% 0}}' +
     '@keyframes abAnda{0%{opacity:1;transform:translateX(-121.5%)}99%{opacity:1}100%{opacity:0;transform:none}}' +
@@ -41,7 +42,8 @@
     '@keyframes abRosto{from{transform:scale(0)}to{transform:scale(1)}}' +
     '@keyframes abRi{from{background-position:0 0}to{background-position:133.3333% 0}}' +
     '@keyframes abBalanca{0%,100%{transform:none}30%{transform:rotate(-3deg) scale(1.03)}70%{transform:rotate(3deg) scale(1.03)}}' +
-    '@keyframes abLetra{from{opacity:0;transform:translateY(26px) scale(.7)}to{opacity:1;transform:none}}' +
+    '@keyframes abLetra{0%{opacity:0;transform:translateY(34px) scale(.4) rotate(-14deg)}55%{opacity:1;transform:translateY(-14px) scale(1.18) rotate(6deg)}100%{opacity:1;transform:none}}' +
+    '@keyframes abBrilha{0%{opacity:0;transform:scale(0) rotate(-40deg)}45%{opacity:1;transform:scale(1.15) rotate(10deg)}100%{opacity:0;transform:scale(.3) rotate(60deg)}}' +
     '@keyframes abCor{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}15%{opacity:1}100%{opacity:1;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1.15)}}';
   var COR = '<path d="M12 21C5 16 2 12.500 2 8.400A5.400 5.400 0 0 1 12 5.600A5.400 5.400 0 0 1 22 8.400C22 12.500 19 16 12 21z" fill="currentColor"/>';
   function guarda(onde, k, v) { try { if (v !== undefined) window[onde].setItem(k, v); return window[onde].getItem(k); } catch (e) { return null; } }
@@ -53,7 +55,7 @@
   function carregarSom() {
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     if (!ctx) { try { ctx = new AC(); } catch (e) { return; } }
-    ["risada", "nome"].forEach(function (k) {
+    ["risada", "magia"].forEach(function (k) {
       if (faixas[k] || !M[k]) return;
       var u = M[k], bytes;
       if (u.indexOf("data:") === 0) { var b = atob(u.split(",")[1]), v = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) v[i] = b.charCodeAt(i); bytes = Promise.resolve(v.buffer); }
@@ -79,6 +81,7 @@
     el.innerHTML = '<div class="palco"><span class="chao"></span><span class="engatinha"></span><img class="sentada" alt="" draggable="false" src="' + M.sentada + '"><span class="bola"></span>' +
       [[-148, -148], [150, -140], [-146, 150], [150, 142], [-58, -212], [62, -206]].map(function (c) { return '<svg class="cor" viewBox="0 0 24 24" aria-hidden="true" style="--x:' + c[0] + 'px;--y:' + c[1] + 'px">' + COR + '</svg>'; }).join("") +
       '<span class="rosto"></span><span class="nome" aria-hidden="true">' + NOME.split("").map(function (l, i) { return '<span style="--i:' + i + '">' + l + '</span>'; }).join("") + '</span>' +
+      [[-6, 74], [18, -20], [38, 88], [62, -24], [82, 84], [100, -4], [104, 62], [-10, 6], [50, 96]].map(function (e, i) { return '<svg class="estrela" viewBox="0 0 24 24" aria-hidden="true" style="--x:' + e[0] + '%;--y:' + e[1] + 'px;--i:' + i + '"><path d="M12 1c1 6.500 4 9.500 11 11-7 1.500-10 4.500-11 11-1-6.500-4-9.500-11-11 7-1.500 10-4.500 11-11z" fill="currentColor"/></svg>'; }).join("") +
       '<button type="button" class="toque">Toque em mim</button></div><button type="button" class="som"></button>';
     var bs = el.querySelector(".som");
     function pintaSom() {
@@ -92,7 +95,7 @@
       if (fase === "fim" || fase === "toca") return; fase = "toca"; limpa();
       el.classList.remove("espera"); el.classList.add(calmo ? "parada" : "toca");
       var ini = ctx ? ctx.currentTime : 0;
-      tocar("risada", calmo ? 100 : 2950, ini); tocar("nome", calmo ? 2650 : 5500, ini);
+      tocar("risada", calmo ? 100 : 2950, ini); tocar("magia", calmo ? 2650 : 5450, ini);
       t.push(setTimeout(sair, calmo ? 4300 : FIM));
     }
     function destravar() { return ctx ? prazo(Promise.resolve(ctx.resume()).then(function () { return ctx.state === "running"; }), 300, ctx.state === "running") : Promise.resolve(false); }
