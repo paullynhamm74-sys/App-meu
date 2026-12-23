@@ -19,5 +19,22 @@ window.BRINQ_CREDITOS = {
   lego: ["Lego (4289782818).jpg", "C Slack", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Lego_(4289782818).jpg"],
   tabuleiro: ["Ludo skråfoto.JPG", "Bubblemaker at no", "CC BY 3.0", "https://creativecommons.org/licenses/by/3.0", "https://commons.wikimedia.org/wiki/File:Ludo_skr%C3%A5foto.JPG"],
   patinete: ["Monopatin celeste.JPG", "Ganímedes", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Monopatin_celeste.JPG"],
-  bambole: ["LongAcreFarmsBack40HulaHoops.jpg", "DanielPenfield", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:LongAcreFarmsBack40HulaHoops.jpg"]
+  bambole: ["LongAcreFarmsBack40HulaHoops.jpg", "DanielPenfield", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:LongAcreFarmsBack40HulaHoops.jpg"],
+  empurrar: ["Baby Walker (50842018142).jpg", "ajay_suresh", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Baby_Walker_(50842018142).jpg"],
+  triciclo: ["Children's bicycle and tricycle, Winschoten (2018) 01.jpg", "Donald Trung Quoc Don (Chữ Hán: 徵國單) - Wikimedia Commons.(Want to use this image?)", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Children%27s_bicycle_and_tricycle,_Winschoten_(2018)_01.jpg"],
+  bicicleta: ["CADILLAC kids bike. (14563341987).jpg", "MIKI Yoshihito from Sapporo City,Hokkaido., JAPAN", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:CADILLAC_kids_bike._(14563341987).jpg"],
+  baldinho: ["Sand bucket.jpg", "David", "CC BY 2.0", "https://creativecommons.org/licenses/by/2.0", "https://commons.wikimedia.org/wiki/File:Sand_bucket.jpg"],
+  quebracabeca: ["Jigsaw rainbow flower puzzle.jpg", "ElleAnónime", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Jigsaw_rainbow_flower_puzzle.jpg"],
+  corda: ["BeadedRope.jpg", "autor não informado", "CC BY-SA 3.0", "http://creativecommons.org/licenses/by-sa/3.0/", "https://commons.wikimedia.org/wiki/File:BeadedRope.jpg"],
+  tangram: ["Tangram set 00.jpg", "Nevit Dilmen", "CC BY-SA 3.0", "http://creativecommons.org/licenses/by-sa/3.0/", "https://commons.wikimedia.org/wiki/File:Tangram_set_00.jpg"],
+  ciencia: ["A magnifying glass.jpg", "PLBechly", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:A_magnifying_glass.jpg"],
+  ambar: ["Baltic amber necklace - MUSE.jpg", "autor não informado", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Baltic_amber_necklace_-_MUSE.jpg"],
+  laser: ["Laser pen.jpg", "Netweb", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Laser_pen.jpg"],
+  pilha: ["Coin-cells.jpg", "Gerhard H Wrodnigg", "CC BY-SA 2.5", "https://creativecommons.org/licenses/by-sa/2.5", "https://commons.wikimedia.org/wiki/File:Coin-cells.jpg"],
+  gude: ["Colorful marbles (21447639398).jpg", "StockyPics", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Colorful_marbles_(21447639398).jpg"],
+  gel: ["Water beads (42106).jpg", "Rhododendrites", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Water_beads_(42106).jpg"],
+  slime: ["Red and Blue slimes.jpg", "Alessandro e Damiano", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Red_and_Blue_slimes.jpg"],
+  balao: ["Toy Balloons, Helium Balloons in the sky.jpg", "Conrad 7", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Toy_Balloons,_Helium_Balloons_in_the_sky.jpg"],
+  trampolim: ["OutdoorTrampoline.png", "Hans", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:OutdoorTrampoline.png"],
+  boia: ["Inflatable armbands.jpg", "Donmul627 D.Mul", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Inflatable_armbands.jpg"]
 };
