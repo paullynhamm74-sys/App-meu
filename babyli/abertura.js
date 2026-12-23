@@ -1,10 +1,10 @@
-/* BabyLi: abertura do app. Ela engatinha até a bola, senta, dá risada e o nome aparece e é falado.
+/* BabyLi: abertura do app. Ela engatinha até a bola, senta, dá risada e o nome aparece.
    - Uma vez a cada abertura. Tocar durante a animação pula. Tocar no logo do topo mostra de novo.
    - O celular só deixa tocar som depois de um toque: nesse caso ela espera ("Toque em mim") e, sem toque, segue muda.
    - O botão de som fica salvo em babyli:som ("nao" = sem som).
-   Risada: "Young girl laughing uncontrollably", caculo (freesound 164243, CC0). Voz: Kokoro (Apache 2.0). */
+   Risada: "Baby Giggle", iccleste (freesound 260825, CC0). */
 (function () {
-  var M = window.ABERTURA_MIDIA || { engatinha: "img/abertura-engatinha.webp", sentada: "img/abertura-sentada.webp", riso: "img/abertura-riso.webp", risada: "som/risada.mp3", nome: "som/nome.mp3" };
+  var M = window.ABERTURA_MIDIA || { engatinha: "img/abertura-engatinha.webp", sentada: "img/abertura-sentada.webp", riso: "img/abertura-riso.webp", risada: "som/risada.mp3" };  // para o nome ser falado, junte nome: "som/nome.mp3"
   var NOME = "BabyLi", FIM = 7000, CSS = '' +
     '#abertura{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:#f3edfc;cursor:pointer;opacity:1;transition:opacity .4s;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}' +
     '#abertura.sai{opacity:0;pointer-events:none}' +
@@ -28,7 +28,7 @@
     '#abertura.toca .sentada{animation:abSenta 1.35s 2.7s both}' +
     '#abertura.toca .chao{animation:abSome .25s 3.95s both}' +
     '#abertura.toca .bola{animation:abBola 1.45s 2.6s both}' +
-    '#abertura.toca .rosto{animation:abRosto .5s 3.95s cubic-bezier(.3,1.5,.5,1) both,abRi .17s 3.95s steps(4) 10 alternate both,abBalanca .55s 4.45s ease-in-out 4}' +
+    '#abertura.toca .rosto{animation:abRosto .5s 3.95s cubic-bezier(.3,1.5,.5,1) both,abRi .22s 3.95s steps(4) 8 alternate both,abBalanca .55s 4.45s ease-in-out 4}' +
     '#abertura.toca .cor{animation:abCor .6s 4.2s ease-out both}' +
     '#abertura.toca .nome span{animation:abLetra .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(5s + var(--i)*80ms)}' +
     '#abertura.parada .rosto{transform:none}#abertura.parada .nome span{opacity:1}#abertura.parada .chao,#abertura.parada .bola{opacity:0}' +
@@ -54,7 +54,7 @@
     var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
     if (!ctx) { try { ctx = new AC(); } catch (e) { return; } }
     ["risada", "nome"].forEach(function (k) {
-      if (faixas[k]) return;
+      if (faixas[k] || !M[k]) return;
       var u = M[k], bytes;
       if (u.indexOf("data:") === 0) { var b = atob(u.split(",")[1]), v = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) v[i] = b.charCodeAt(i); bytes = Promise.resolve(v.buffer); }
       else bytes = fetch(u).then(function (r) { if (!r.ok) throw new Error(u); return r.arrayBuffer(); });
