@@ -1,11 +1,11 @@
-/* BabyLi: abertura do app. Ela engatinha até a bola, senta, dá risada e o nome aparece.
+/* BabyLi: abertura do app. Ela engatinha até a bola, senta, dá risada e o nome aparece e é falado.
    - Uma vez a cada abertura. Tocar durante a animação pula. Tocar no logo do topo mostra de novo.
    - O celular só deixa tocar som depois de um toque: nesse caso ela espera ("Toque em mim") e, sem toque, segue muda.
    - O botão de som fica salvo em babyli:som ("nao" = sem som).
-   Risada: "Baby Giggle", iccleste (freesound 260825, CC0). */
+   Risada: "Baby Giggle", iccleste (freesound 260825, CC0). Voz: gerada com Kokoro (Apache 2.0) e afinada para soar infantil. */
 (function () {
-  var M = window.ABERTURA_MIDIA || { engatinha: "img/abertura-engatinha.webp", sentada: "img/abertura-sentada.webp", riso: "img/abertura-riso.webp", risada: "som/risada.mp3" };  // para o nome ser falado, junte nome: "som/nome.mp3"
-  var NOME = "BabyLi", FIM = 7000, CSS = '' +
+  var M = window.ABERTURA_MIDIA || { engatinha: "img/abertura-engatinha.webp", sentada: "img/abertura-sentada.webp", riso: "img/abertura-riso.webp", risada: "som/risada.mp3", nome: "som/nome.mp3" };
+  var NOME = "BabyLi", FIM = 7500, CSS = '' +
     '#abertura{position:fixed;inset:0;z-index:100;display:grid;place-items:center;overflow:hidden;background:#f3edfc;cursor:pointer;opacity:1;transition:opacity .4s;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}' +
     '#abertura.sai{opacity:0;pointer-events:none}' +
     '#abertura .palco{position:relative;width:min(78vw,320px);height:min(62vh,440px)}' +
@@ -30,7 +30,7 @@
     '#abertura.toca .bola{animation:abBola 1.45s 2.6s both}' +
     '#abertura.toca .rosto{animation:abRosto .5s 3.95s cubic-bezier(.3,1.5,.5,1) both,abRi .22s 3.95s steps(4) 8 alternate both,abBalanca .55s 4.45s ease-in-out 4}' +
     '#abertura.toca .cor{animation:abCor .6s 4.2s ease-out both}' +
-    '#abertura.toca .nome span{animation:abLetra .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(5s + var(--i)*80ms)}' +
+    '#abertura.toca .nome span{animation:abLetra .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(5.4s + var(--i)*80ms)}' +
     '#abertura.parada .rosto{transform:none}#abertura.parada .nome span{opacity:1}#abertura.parada .chao,#abertura.parada .bola{opacity:0}' +
     '@keyframes abQuadros{from{background-position:0 0}to{background-position:109.0909% 0}}' +
     '@keyframes abAnda{0%{opacity:1;transform:translateX(-121.5%)}99%{opacity:1}100%{opacity:0;transform:none}}' +
@@ -92,8 +92,8 @@
       if (fase === "fim" || fase === "toca") return; fase = "toca"; limpa();
       el.classList.remove("espera"); el.classList.add(calmo ? "parada" : "toca");
       var ini = ctx ? ctx.currentTime : 0;
-      tocar("risada", calmo ? 100 : 2950, ini); tocar("nome", calmo ? 2100 : 5050, ini);
-      t.push(setTimeout(sair, calmo ? 3400 : FIM));
+      tocar("risada", calmo ? 100 : 2950, ini); tocar("nome", calmo ? 2650 : 5500, ini);
+      t.push(setTimeout(sair, calmo ? 4300 : FIM));
     }
     function destravar() { return ctx ? prazo(Promise.resolve(ctx.resume()).then(function () { return ctx.state === "running"; }), 300, ctx.state === "running") : Promise.resolve(false); }
     bs.addEventListener("click", function (e) {
