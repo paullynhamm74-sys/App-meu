@@ -92,9 +92,9 @@ var PODE_G = {
     ]]
   ]
 };
-var PG_ABAS = [["guias", "Guias"], ["comer", "Comer e beber"], ["tarefas", "Tarefas"], ["mexer", "Exercícios"]];
+var PG_ABAS = [["guias", "Guias"], ["comer", "Comer e beber"], ["tarefas", "Tarefas"], ["mexer", "Exercícios"], ["enxoval", "Enxoval"]];
 var PG_TAG = { ok: "Pode", warn: "Com cuidado", no: "Não pode" };
-var PG_FRASE = { guias: "Para você viver bem a gravidez.", comer: "O que pode e o que não pode comer e beber.", tarefas: "O que pode e o que não pode fazer no dia a dia.", mexer: "Exercícios que fazem bem e os que são perigosos." };
+var PG_FRASE = { enxoval: "O que comprar para a chegada do bebê.", guias: "Para você viver bem a gravidez.", comer: "O que pode e o que não pode comer e beber.", tarefas: "O que pode e o que não pode fazer no dia a dia.", mexer: "Exercícios que fazem bem e os que são perigosos." };
 function itemPG(x) { return '<div class="pgi ' + x[1] + '"><div><b>' + x[0] + '</b><small>' + x[2] + '</small></div><span class="tag ' + x[1] + '">' + PG_TAG[x[1]] + '</span></div>'; }
 function listaPG(aba, q) {
   var f = ui.pgF || "tudo", n = 0, h = PODE_G[aba].map(function (g) {
@@ -117,7 +117,7 @@ function viewPodeG(aba) {
 function viewCuidadosG() {
   var a = ui.gCuid || "guias";
   return cabeca("i-hands", "Cuidados", PG_FRASE[a], '<nav class="subnav" aria-label="Opções desta parte">' + PG_ABAS.map(function (x) { return '<button type="button" data-x="pg:' + x[0] + '" aria-current="' + (x[0] === a ? "page" : "false") + '">' + (x[0] === "comer" ? "Comer" : x[1]) + '</button>'; }).join("") + '</nav>') +
-    (a === "guias" ? '<section class="block"><h2>Pode ou não pode?</h2><div class="linhas">' + PG_ABAS.slice(1).map(function (x, i) { return linha('data-x="pg:' + x[0] + '"', ["i-apple", "i-home", "i-steps"][i], x[1], PG_FRASE[x[0]]); }).join("") + '</div></section><section class="block"><h2>Guias</h2>' + gcards("gravidez") + '</section>' + notaG() : viewPodeG(a));
+    (a === "guias" ? '<section class="block"><h2>Pode ou não pode?</h2><div class="linhas">' + PG_ABAS.slice(1, 4).map(function (x, i) { return linha('data-x="pg:' + x[0] + '"', ["i-apple", "i-home", "i-steps"][i], x[1], PG_FRASE[x[0]]); }).join("") + '</div></section><section class="block"><h2>Para a chegada</h2><div class="linhas">' + linhaEnxoval() + '</div></section><section class="block"><h2>Guias</h2>' + gcards("gravidez") + '</section>' + notaG() : a === "enxoval" ? viewEnxoval() : viewPodeG(a));
 }
 document.addEventListener("click", function (e) {
   var b = e.target.closest("[data-x]"); if (!b) return; var p = b.dataset.x.split(":");

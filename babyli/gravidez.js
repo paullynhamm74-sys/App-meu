@@ -76,6 +76,8 @@ function proximosG(s) {
   else h += linha('data-saba="pediatra"', "i-steth", "Marcar a próxima consulta", s < 28 ? "Até 28 semanas, uma por mês" : s < 36 ? "De 28 a 36 semanas, a cada 15 dias" : "A partir de 36 semanas, toda semana");
   var v = VACINAS_G.filter(function (x) { return !vac[x[0]] && x[0] !== "hepb" && x[0] !== "dt" && s >= x[3]; }); if (v.length) h += linha('data-saba="vacinas"', "i-syringe", "Vacinas para tomar ou marcar", v.map(function (x) { return x[1].split(" (")[0]; }).join(", "));
   var tr = EXAMES_G[triDe(s) - 1], fal = tr[2].filter(function (x) { return !ex[x[0]]; }).length; if (fal) h += linha('data-saba="exames"', "i-check", "Exames do " + triDe(s) + "º trimestre", fal + (fal === 1 ? " para marcar" : " para marcar"));
+  var us = ULTRAS.filter(function (x) { return x[0] !== "d3" && x[0] !== "cresc" && s >= x[2] && s <= x[3] && !ultrasG().some(function (y) { return y.tipo === x[0]; }) && !(x[0] === "primeiro" && ex.us1); })[0]; if (us) h += linha('data-saba="ultra"', "i-camera", us[1], us[4]);
+  if (s >= 14) h += linhaEnxoval();
   return '<section class="block"><header><h2>Pré-natal agora</h2><button class="link" type="button" data-tab="saude">Abrir Saúde</button></header><div class="linhas">' + h + '</div></section>';
 }
 function notaG() { return '<p class="note"><b>Importante:</b> informações gerais baseadas na Caderneta Brasileira da Gestante (Ministério da Saúde). Tamanho, peso e fruta são uma média e uma brincadeira de comparação: quem diz se o bebê está crescendo bem é o ultrassom e a sua equipe. Emergência: 192 (SAMU).</p>'; }
@@ -98,10 +100,11 @@ function viewGravidez(t) {
 }
 function listaMarcar(itens, marc, attr) { return itens.map(function (x) { return '<label class="vrow"><input type="checkbox" data-g="' + attr + ':' + x[0] + '"' + (marc[x[0]] ? ' checked' : '') + '><span><b>' + x[1] + '</b>' + (x[2] ? '<small>' + x[2] + '</small>' : '') + (marc[x[0]] && marc[x[0]] !== 1 ? '<small>Marcado em ' + dataBR(marc[x[0]]) + '</small>' : '') + '</span></label>'; }).join(""); }
 function saudeG(g) {
-  var aba = ui.saudeAba || "guia", s = g.s, fr = { guia: "Quando procurar ajuda na hora.", pediatra: "Suas consultas do pré-natal.", exames: "Marque os que você já fez.", vacinas: "Protegem você e o bebê.", pressao: "Anote o que mediram na consulta." }; if (!fr[aba]) aba = "guia";
-  var h = cabeca("i-cross", "Saúde", fr[aba], subnav([["guia", "Alerta"], ["pediatra", "Pré-natal"], ["exames", "Exames"], ["vacinas", "Vacinas"], ["pressao", "Pressão e peso"]], aba, "data-saba"));
+  var aba = ui.saudeAba || "guia", s = g.s, fr = { guia: "Quando procurar ajuda na hora.", pediatra: "Suas consultas do pré-natal.", ultra: "Quando fazer, e as imagens guardadas.", exames: "Marque os que você já fez.", vacinas: "Protegem você e o bebê.", pressao: "Anote o que mediram na consulta." }; if (!fr[aba]) aba = "guia";
+  var h = cabeca("i-cross", "Saúde", fr[aba], subnav([["guia", "Alerta"], ["pediatra", "Pré-natal"], ["ultra", "Ultrassom"], ["exames", "Exames"], ["vacinas", "Vacinas"], ["pressao", "Pressão e peso"]], aba, "data-saba"));
   if (aba === "guia") h += '<section class="urg"><h2>Vá para a maternidade se tiver</h2>' + SOS + '<ul class="alg">' + ALERTA_G.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul></section><p class="note">Na dúvida, vá. Você não precisa ter certeza para ser atendida.</p>';
   else if (aba === "pediatra") h += '<p class="note" style="margin:0"><b>No mínimo 7 consultas</b> e uma com o dentista. Até 28 semanas, uma por mês; de 28 a 36, a cada 15 dias; depois, toda semana. O pré-natal vai até o parto.</p>' + viewPediatra();
+  else if (aba === "ultra") h += viewUltra(g);
   else if (aba === "exames") { var ex = load("gex", {}); EXAMES_G.forEach(function (x, i) { var f = x[2].filter(function (y) { return ex[y[0]]; }).length; h += '<section class="vgroup' + (i === triDe(s) - 1 ? ' now' : '') + '"><header><b>' + x[0] + '</b><span class="tag ' + (f === x[2].length ? 'ok' : 'age') + '">' + f + ' de ' + x[2].length + '</span></header>' + listaMarcar(x[2], ex, "gex") + '</section>'; }); h += '<p class="fonte">Lista de rotina da Caderneta Brasileira da Gestante. A sua equipe pode pedir outros ou dispensar algum.</p>'; }
   else if (aba === "vacinas") h += '<section class="vgroup">' + listaMarcar(VACINAS_G.map(function (x) { return [x[0], x[1], x[2] + (s < x[3] ? ". Daqui a " + (x[3] - s) + (x[3] - s === 1 ? " semana" : " semanas") : "")]; }), load("gvac", {}), "gvac") + '</section><p class="note">De graça no posto. Febre amarela só com avaliação. Tríplice viral, varicela e dengue não são tomadas na gravidez.</p><p class="fonte">Fonte: Calendário Nacional de Vacinação da Gestante 2026, do Ministério da Saúde.</p>';
   else {
@@ -118,8 +121,9 @@ function gradeBarriga(lista, agora) {
   return '<div class="months">' + lista.map(function (i) { var a = ALB["bar-" + i]; return '<button class="mtile' + (i === agora ? ' now' : '') + '" type="button" data-x="barriga:' + i + '"><span class="ph">' + (a && a.foto ? '<img src="' + a.foto + '" alt="Barriga na semana ' + i + '">' : ic("i-camera")) + '</span><span class="lb"><b>' + i + ' semanas</b><small>' + (a && a.foto ? 'com foto' : 'sem foto') + '</small></span></button>'; }).join("") + '</div>';
 }
 function albumG(g) {
-  var h = cabeca("i-camera", "Álbum da barriga", "Uma foto por semana, guardada só neste celular."), s = Math.min(42, Math.max(4, g.s)), l = [];
+  var h = cabeca("i-camera", "Álbum da gravidez", "Fica guardado só neste celular.", '<nav class="subnav" aria-label="Opções desta parte">' + [["barriga", "Barriga por semana"], ["fotos", "Todas as fotos"]].map(function (x) { return '<button type="button" data-x="galb:' + x[0] + '" aria-current="' + ((ui.galb || "barriga") === x[0] ? "page" : "false") + '">' + x[1] + '</button>'; }).join("") + '</nav>'), s = Math.min(42, Math.max(4, g.s)), l = [];
   if (albErro) h += '<p class="warnbox" style="margin:0">' + albErro + '</p>'; if (!albPronto) return h + '<p class="empty">Abrindo o álbum…</p>';
+  if (ui.galb === "fotos") return h + galeriaG() + copiaHTML();
   for (var i = s; i >= 4; i--) l.push(i);
   return h + gradeBarriga(l, s) + copiaHTML();
 }

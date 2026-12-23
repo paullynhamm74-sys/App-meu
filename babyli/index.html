@@ -24,6 +24,8 @@
 <script src="brinqdesenhos.js"></script>
 <script src="brinquedos.js"></script>
 <script src="gravidapode.js"></script>
+<script src="enxoval.js"></script>
+<script src="ultrassom.js"></script>
 <!--APP-START-->
 <title>BabyLi Papinha</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -459,7 +461,7 @@ details.shop .ings { border-radius: var(--r-sm); }
 .radios label:has(input:checked) { background: var(--beet); border-color: var(--beet); color: var(--on-accent); }
 .radios label:has(input:focus-visible) { outline: 3px solid var(--beet); outline-offset: 2px; }
 .field textarea { border: 1.5px solid var(--line-strong); background: var(--surface-2); border-radius: var(--r-sm); padding: 11px 12px; width: 100%; resize: vertical; }
-.modal .card { max-height: 92vh; overflow-y: auto; }
+.modal .card { max-height: 92vh; overflow-y: auto; grid-auto-rows: max-content; }
 .err { color: var(--no); font-weight: 700; margin: 0; }
 .addbtn { display: flex; align-items: center; justify-content: center; gap: 8px; }
 .addbtn svg { width: 18px; height: 18px; }
@@ -838,6 +840,17 @@ a.sos { text-decoration: none; }
 span.ghero { display: grid; } span.ghero.cena .bdes { max-height: 260px; } span.ghero:has(img) { background: #fff; }
 span.ghero img { display: block; width: 100%; max-height: 340px; object-fit: cover; }
 .cred { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; } .cred .fonte { margin: 4px 0 0; }
+/* enxoval, ultrassom e fotos da gravidez */
+.enxr { display: grid; grid-template-columns: 1fr auto; align-items: center; border-top: 1px solid var(--line); } .enxr .vrow { border-top: 0; } .enxr .iconbtn { margin-right: 10px; } .enxr:has(input:checked) { background: color-mix(in srgb, var(--ok-soft) 55%, var(--surface)); }
+.enxq { display: inline-block; background: var(--beet-soft); color: var(--beet-ink); font-weight: 700; font-size: .82rem; border-radius: 999px; padding: 1px 9px; margin-left: 2px; }
+.enxadd { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; } .enxadd .field { min-width: 0; }
+.btn:has(> svg) { display: inline-flex; align-items: center; justify-content: center; gap: 8px; } .btn > svg { width: 20px; height: 20px; flex: none; }
+.uslist, .uslista { display: grid; gap: 10px; }
+.uscard { display: grid; grid-template-columns: 96px 1fr; gap: 13px; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-lg); padding: 9px; box-shadow: var(--shadow-sm); color: inherit; }
+.uscard .ph { width: 96px; height: 96px; border-radius: 13px; overflow: hidden; display: grid; place-items: center; background: var(--surface-2); color: var(--beet); } .uscard .ph img { width: 100%; height: 100%; object-fit: cover; } .uscard .ph svg { width: 30px; height: 30px; }
+.uscard .ut { display: grid; gap: 2px; align-content: center; min-width: 0; } .uscard small { color: var(--muted); font-size: .88rem; } .uscard .un { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.usinfo { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px; display: grid; gap: 6px; box-shadow: var(--shadow-sm); } .usinfo.now { border: 2px solid var(--beet); } .usinfo p { margin: 0; } .usinfo header { display: flex; justify-content: space-between; align-items: start; gap: 10px; } .usinfo header b { font-size: 1.08rem; } .usinfo .tag { flex: none; } .usinfo .uq { color: var(--beet-ink); font-weight: 700; font-size: .92rem; }
+.fgprev { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; min-height: 84px; background: var(--surface-2); border-radius: var(--r-md); padding: 8px; place-items: center; } .fgprev > svg { grid-column: 1 / -1; width: 34px; height: 34px; color: var(--beet); } .fgprev img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 9px; }
 .pgbusca { position: relative; } .pgbusca svg { position: absolute; left: 14px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--muted); }
 .pgbusca input { width: 100%; min-height: 50px; padding: 10px 14px 10px 44px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: inherit; font: inherit; font-size: 1rem; }
 .pgf { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1718,6 +1731,7 @@ var MAPA = [
     ["cuidados:brincar", "Brincar e telas", "Estímulos e tempo de tela", "i-blocks", "celular tv brinquedo"]] },
   { tab: "album", nome: "Álbum", ic: "i-camera", itens: [
     ["album:meses", "Mês a mês", "Foto e peso de cada mês, até 8 anos", "i-camera", "fotos mesversário peso"],
+    ["album:barriga", "Gravidez", "Barriga, ultrassom, chá e ensaio", "i-heart", "grávida gestação ultrassom chá de bebê revelação ensaio fotos barriga"],
     ["album:evolucao", "Evolução", "Antes e depois, com o peso", "i-chart", "peso altura comparar crescimento fotos"],
     ["album:primeiras", "Primeiras vezes", "Dente, passo, palavra e outras", "i-star", "momentos fotos"],
     ["album:nascimento", "Nascimento", "Foto, hora, peso e a história", "i-baby", "maternidade parto nasceu"],
@@ -2641,7 +2655,7 @@ function copiaHTML() {
 }
 function viewAlbum() {
   var aba = ui.albumAba || "meses", m = idadeMeses(), n = nascDate();
-  var h = cabeca("i-camera", "Álbum" + (perfil.nome ? " de " + esc(perfil.nome) : ""), "Fica guardado só neste celular.", subnav(subsDe("album").concat(barrigas().length ? [["barriga", "Gravidez"]] : []), aba, "data-aaba"));
+  var h = cabeca("i-camera", "Álbum" + (perfil.nome ? " de " + esc(perfil.nome) : ""), "Fica guardado só neste celular.", subnav(subsDe("album"), aba, "data-aaba"));
   if (albErro) h += '<p class="warnbox" style="margin:0">' + albErro + '</p>';
   if (!albPronto) return h + '<p class="empty">Abrindo o álbum…</p>';
   if (aba === "meses") {
@@ -2655,7 +2669,7 @@ function viewAlbum() {
     }
     h += '</div>';
   } else if (aba === "barriga") {
-    h += gradeBarriga(barrigas(), -1);
+    h += '<p class="muted" style="margin:0">As fotos de quando você estava grávida' + (perfil.nome ? " de " + esc(perfil.nome) : "") + '.</p>' + galeriaG();
   } else if (aba === "evolucao") {
     h += viewEvolucao();
   } else if (aba === "primeiras") {

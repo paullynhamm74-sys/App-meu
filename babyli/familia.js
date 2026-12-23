@@ -18,7 +18,7 @@ function rosto(p) { return '<span class="fcara">' + (p.gravida ? DES.fruta(SEMAN
 function abrirFilho(id, destino) {
   ativo = id; save("ativo", id);
   perfil = load("perfil", { nome: "", meses: 10, nasc: "" }); provou = load("provou", []); notas = load("notas", []); feito = load("feito", {});
-  ["fase", "dia", "verMeses", "abertoA", "abertaF", "comoMes", "albumAno", "evDe", "evAte", "gSem", "apagar"].forEach(function (k) { ui[k] = null; }); ui.saudeAba = "guia"; ui.cuidAba = "tudo"; ui.albumAba = "meses";
+  ["fase", "dia", "verMeses", "abertoA", "abertaF", "comoMes", "albumAno", "evDe", "evAte", "gSem", "apagar", "galb", "fgF", "enxF", "gCuid"].forEach(function (k) { ui[k] = null; }); ui.saudeAba = "guia"; ui.cuidAba = "tudo"; ui.albumAba = "meses";
   ALB = {}; albPronto = false; go(destino || "inicio"); albCarregar().then(function () { if (ativo === id && sheet.hidden && modal.hidden) keepRender(); }); checarFesta();
 }
 function faixaFilhos() {
