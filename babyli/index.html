@@ -1995,7 +1995,7 @@ function viewSaude() {
     var vac = load("vacinas", {}), pv = proximasVacinas(m);
     h += '<p class="note" style="margin:0"><b>' + (pv.atrasadas.length ? pv.atrasadas.length + ' vacina' + (pv.atrasadas.length > 1 ? 's' : '') + ' para conferir.' : 'Tudo marcado até agora.') + '</b> Marque as vacinas que ela já tomou, conferindo a Caderneta da Criança. O calendário pode mudar: siga sempre o posto de saúde.</p>';
     VACINAS.forEach(function (g) {
-      var feitas = g.doses.filter(function (d) { return vac[d[0]]; }).length, agora = g.m <= m && feitas < g.doses.length;
+      var feitas = g.doses.filter(function (d) { return vac[d[0]]; }).length, agora = g.m === Math.max.apply(null, VACINAS.filter(function (x) { return x.m <= m; }).map(function (x) { return x.m; }));
       h += '<section class="vgroup' + (agora ? ' now' : '') + '"><header><b>' + g.idade + '</b><span class="tag ' + (feitas === g.doses.length ? 'ok' : g.m <= m ? 'no' : 'age') + '">' + (feitas === g.doses.length ? 'Completo' : g.m <= m ? feitas + ' de ' + g.doses.length : (n ? fmtData(addMeses(n, g.m)) : 'Em breve')) + '</span></header>' +
         g.doses.map(function (d) {
           var dt = vac[d[0]];
