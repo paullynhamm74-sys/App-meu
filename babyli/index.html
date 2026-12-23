@@ -13,6 +13,8 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <script src="receitas.js"></script>
 <script src="ilustra.js"></script>
+<script src="saude.js"></script>
+<script src="imagens.js"></script>
 <!--APP-START-->
 <title>BabyLi Papinha</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -121,7 +123,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 
 /* navegação */
 .nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 8; background: color-mix(in srgb, var(--surface) 94%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid var(--line); box-shadow: 0 -8px 24px -18px rgba(80, 30, 50, .35); padding-bottom: env(safe-area-inset-bottom, 0px); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
-.nav div { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(6, 1fr); }
+.nav div { max-width: 640px; margin: 0 auto; display: grid; grid-template-columns: repeat(5, 1fr); }
 .nav button { border: 0; background: none; min-height: 60px; padding: 7px 0 9px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; font-size: .7rem; font-weight: 800; color: var(--muted); letter-spacing: .01em; }
 .nav button svg { width: 48px; height: 30px; padding: 3px 12px; border-radius: 999px; transition: background-color .2s, color .2s; }
 .nav button:hover { color: var(--ink); }
@@ -476,6 +478,75 @@ details.shop .ings { border-radius: var(--r-sm); }
 .startcook { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; font-size: 1.02rem; }
 .startcook svg { width: 18px; height: 18px; }
 @media (hover: none) { .rcard:hover, .iconbtn:hover, .agebtn:hover, button.chip:hover, button.pill:hover { border-color: var(--line); } }
+/* seções: Saúde, Cuidados e Álbum */
+.subnav { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; padding: 4px; margin-inline: -4px; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; }
+.subnav::-webkit-scrollbar { display: none; }
+.subnav button { flex: none; border: 0; background: none; border-radius: 999px; padding: 9px 14px; min-height: 40px; font-weight: 800; font-size: .88rem; color: var(--muted); white-space: nowrap; }
+.subnav button[aria-current="page"] { background: var(--ink); color: var(--bg); }
+.sos { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--no-soft); color: var(--no); border-radius: 18px; padding: 12px 14px; font-weight: 800; }
+.sos b { font-family: var(--display); font-size: 1.5rem; font-variant-numeric: tabular-nums; }
+.gcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.gcard { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 18px; overflow: hidden; display: grid; padding: 0; min-height: 44px; }
+.gcard .gimg { aspect-ratio: 4 / 3; display: grid; place-items: center; background: var(--bg); }
+.gcard .gimg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gcard .gimg svg { width: 38px; height: 38px; }
+.gcard .gimg.ok { background: var(--ok-soft); color: var(--ok); }
+.gcard .gimg.warn { background: var(--warn-soft); color: var(--warn); }
+.gcard .gimg.no { background: var(--no-soft); color: var(--no); }
+.gcard span.gt { padding: 10px 12px 12px; display: grid; gap: 2px; }
+.gcard b { font-family: var(--display); font-weight: 600; font-size: 1rem; line-height: 1.2; }
+.gcard small { color: var(--muted); font-size: .8rem; line-height: 1.3; }
+.ghero { margin: 0; border-radius: 22px; overflow: hidden; aspect-ratio: 16 / 10; display: grid; place-items: center; }
+.ghero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ghero svg { width: 64px; height: 64px; }
+.ghero.ok { background: var(--ok-soft); color: var(--ok); } .ghero.warn { background: var(--warn-soft); color: var(--warn); } .ghero.no { background: var(--no-soft); color: var(--no); }
+.gsteps { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.gsteps li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+.fonte { font-size: .8rem; color: var(--muted); margin: 0; }
+.vgroup { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+.vgroup > header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 12px 14px; background: var(--bg); }
+.vgroup > header b { font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
+.vgroup.now { border-color: var(--beet); }
+.vrow { display: grid; grid-template-columns: 28px 1fr; gap: 10px; padding: 11px 14px; border-top: 1px solid var(--line); align-items: start; }
+.vrow input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--ok); margin: 2px 0 0; }
+.vrow small { display: block; color: var(--muted); font-size: .82rem; }
+.vrow input[type="date"] { margin-top: 6px; border: 1.5px solid var(--line); background: var(--bg); border-radius: 10px; padding: 6px 8px; font-size: .86rem; }
+.grow form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; }
+.grow form .field:first-child { grid-column: 1 / -1; }
+.grow form .btn { grid-column: 1 / -1; }
+.chartbox { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 12px; overflow-x: auto; }
+.chartbox svg { width: 100%; min-width: 300px; height: auto; display: block; }
+.mlist { display: grid; gap: 8px; }
+.mrow { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 10px 14px; font-variant-numeric: tabular-nums; }
+.mrow small { color: var(--muted); display: block; }
+.months { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.mtile { border: 1px solid var(--line); background: var(--surface); border-radius: 18px; overflow: hidden; padding: 0; display: grid; text-align: left; min-height: 44px; }
+.mtile .ph { aspect-ratio: 1; display: grid; place-items: center; background: var(--bg); color: var(--muted); }
+.mtile .ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.mtile .ph svg { width: 26px; height: 26px; }
+.mtile span.lb { padding: 7px 9px 9px; display: grid; gap: 0; }
+.mtile b { font-size: .86rem; }
+.mtile small { font-size: .72rem; color: var(--muted); }
+.mtile.now { border-color: var(--beet); box-shadow: 0 0 0 1px var(--beet); }
+.mtile.futuro { opacity: .55; }
+.ptile { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; text-align: left; width: 100%; border: 1px solid var(--line); background: var(--surface); border-radius: 18px; padding: 10px; }
+.ptile .ph { width: 64px; height: 64px; border-radius: 14px; overflow: hidden; background: var(--bg); display: grid; place-items: center; color: var(--muted); }
+.ptile .ph img { width: 100%; height: 100%; object-fit: cover; }
+.ptile .ph svg { width: 24px; height: 24px; }
+.ptile b { display: block; }
+.ptile small { color: var(--muted); }
+.ptile.feito small { color: var(--ok); font-weight: 800; }
+.nasc { background: var(--beet-soft); border-radius: 22px; padding: 16px; display: grid; gap: 12px; }
+.nasc .ph { border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--surface); display: grid; place-items: center; color: var(--muted); }
+.nasc .ph img { width: 100%; height: 100%; object-fit: cover; }
+.nasc dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; }
+.nasc dt { font-weight: 800; color: var(--muted); font-size: .86rem; }
+.nasc dd { margin: 0; }
+.editph { border-radius: 18px; overflow: hidden; aspect-ratio: 4 / 3; background: var(--bg); display: grid; place-items: center; color: var(--muted); }
+.editph img { width: 100%; height: 100%; object-fit: cover; }
+.mesv { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; background: var(--pumpkin-soft); border-radius: 20px; padding: 14px 16px; }
+.mesv b { font-family: var(--display); font-size: 1.15rem; }
+@media (max-width: 360px) { .months { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } .rcard:active, .mini:active, .btn:active { transform: none; } }
 @media (max-width: 360px) { .rules { grid-template-columns: 1fr; } .hero h1 { font-size: 1.55rem; } }
 </style>
@@ -505,6 +576,16 @@ details.shop .ings { border-radius: var(--r-sm); }
     <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h13l-3-3M20 16H7l3 3"/></symbol>
     <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></symbol>
     <symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h7.5l4.5 4.5v11a1.5 1.5 0 0 1-1.5 1.5h-10A1.5 1.5 0 0 1 5.5 19V5a1.5 1.5 0 0 1 1-1.5z"/><path d="M13.5 3.5V8.5h5M9 13h6M9 16.5h4"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19z"/><path d="M12 10v4M12 17.5v.01"/></symbol>
+    <symbol id="i-temp" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4a2 2 0 0 1 4 0v10a4 4 0 1 1-4 0z"/><path d="M12 9v7"/></symbol>
+    <symbol id="i-tooth" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c-3 0-4 3-3 6 .8 2.4 1 5 1.6 8 .4 2 1.2 4 2.4 4s1.4-2.6 2-4.5c.4-1.2 1.6-1.2 2 0 .6 1.9.8 4.5 2 4.5s2-2 2.4-4c.6-3 .8-5.6 1.6-8 1-3 0-6-3-6-2 0-3 1-5 1S9 3 7 3z"/></symbol>
+    <symbol id="i-baby" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9.5 15c1.5 1.3 3.5 1.3 5 0"/><path d="M12 3c-1 1.5-.5 3 1 3"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+    <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16V11l2-5h12l2 5v5"/><path d="M3 16h18v3H3z"/><circle cx="7.5" cy="19" r="1.5"/><circle cx="16.5" cy="19" r="1.5"/></symbol>
+    <symbol id="i-screen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-cross" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+    <symbol id="i-hands" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M9 11h6M12 8v6"/></symbol>
     <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
     <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.8"/><path d="M12 7.5V12l3 2"/></symbol>
   </defs>
@@ -523,11 +604,10 @@ details.shop .ings { border-radius: var(--r-sm); }
 <nav class="nav" aria-label="Seções">
   <div>
     <button type="button" data-tab="inicio"><svg><use href="#i-home"/></svg>Início</button>
-    <button type="button" data-tab="semana"><svg><use href="#i-cal"/></svg>Semana</button>
-    <button type="button" data-tab="receitas"><svg><use href="#i-bowl"/></svg>Receitas</button>
-    <button type="button" data-tab="pode"><svg><use href="#i-check"/></svg>Pode?</button>
-    <button type="button" data-tab="fases"><svg><use href="#i-steps"/></svg>Fases</button>
-    <button type="button" data-tab="notas"><svg><use href="#i-note"/></svg>Notas</button>
+    <button type="button" data-tab="comer"><svg><use href="#i-bowl"/></svg>Alimentação</button>
+    <button type="button" data-tab="saude"><svg><use href="#i-cross"/></svg>Saúde</button>
+    <button type="button" data-tab="cuidados"><svg><use href="#i-hands"/></svg>Cuidados</button>
+    <button type="button" data-tab="album"><svg><use href="#i-camera"/></svg>Álbum</button>
   </div>
 </nav>
 
@@ -1229,6 +1309,7 @@ function idadeMeses() {
 }
 function faseDe(m) { var f = FASES[0]; for (var i = 0; i < FASES.length; i++) if (m >= FASES[i].de) f = FASES[i]; return f; }
 function idadeTxt(m) {
+  if (m === 0) return "menos de 1 mês";
   if (m < 12) return m + (m === 1 ? " mês" : " meses");
   var a = Math.floor(m / 12), r = m % 12;
   return a + (a === 1 ? " ano" : " anos") + (r ? " e " + r + (r === 1 ? " mês" : " meses") : "");
@@ -1260,12 +1341,67 @@ function status(a, m) {
 
 /* =================== VIEWS =================== */
 var app = document.getElementById("app");
-var TABS = ["inicio", "semana", "receitas", "pode", "fases", "notas"];
+var TABS = ["inicio", "semana", "receitas", "pode", "fases", "notas", "saude", "cuidados", "album"];
+var GRUPO = { semana: "comer", receitas: "comer", pode: "comer", fases: "comer", notas: "comer" };
+var SUB_COMER = [["semana", "Cardápio"], ["receitas", "Receitas"], ["pode", "Pode ou não?"], ["fases", "Como servir"], ["notas", "Notas"]];
+function subnav(lista, atual, attr) {
+  return '<nav class="subnav" aria-label="Seções">' + lista.map(function (x) { return '<button type="button" ' + attr + '="' + x[0] + '" aria-current="' + (x[0] === atual ? "page" : "false") + '">' + x[1] + '</button>'; }).join("") + '</nav>';
+}
+function fotoIA(k) { return (typeof IMAGENS !== "undefined" && IMAGENS[k]) || null; }
+function redimensionar(file, max, q) {
+  return new Promise(function (ok, erro) {
+    var rd = new FileReader();
+    rd.onerror = erro;
+    rd.onload = function () {
+      var im = new Image();
+      im.onerror = erro;
+      im.onload = function () {
+        var k = Math.min(1, max / Math.max(im.width, im.height)), cv = document.createElement("canvas");
+        cv.width = Math.round(im.width * k); cv.height = Math.round(im.height * k);
+        cv.getContext("2d").drawImage(im, 0, 0, cv.width, cv.height);
+        ok(cv.toDataURL("image/jpeg", q));
+      };
+      im.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  });
+}
+
+/* ---------- álbum: fotos guardadas no próprio celular (IndexedDB) ---------- */
+var ALB = {}, albPronto = false, albErro = "";
+function idb() {
+  return new Promise(function (ok, erro) {
+    if (!window.indexedDB) return erro(new Error("sem IndexedDB"));
+    var r = indexedDB.open("babyli", 1);
+    r.onupgradeneeded = function () { r.result.createObjectStore("album", { keyPath: "k" }); };
+    r.onsuccess = function () { ok(r.result); };
+    r.onerror = function () { erro(r.error); };
+  });
+}
+function albCarregar() {
+  return idb().then(function (db) {
+    return new Promise(function (ok) {
+      var req = db.transaction("album").objectStore("album").getAll();
+      req.onsuccess = function () { (req.result || []).forEach(function (x) { ALB[x.k] = x; }); ok(); };
+      req.onerror = function () { ok(); };
+    });
+  }).catch(function () { albErro = "Este navegador não deixou guardar fotos. Abra o app instalado ou o site no Chrome ou Safari."; })
+    .then(function () { albPronto = true; });
+}
+function albSalvar(obj) {
+  ALB[obj.k] = obj;
+  return idb().then(function (db) { return new Promise(function (ok, erro) { var tx = db.transaction("album", "readwrite"); tx.objectStore("album").put(obj); tx.oncomplete = ok; tx.onerror = function () { erro(tx.error); }; }); });
+}
+function albApagar(k) {
+  delete ALB[k];
+  return idb().then(function (db) { return new Promise(function (ok) { var tx = db.transaction("album", "readwrite"); tx.objectStore("album").delete(k); tx.oncomplete = ok; tx.onerror = ok; }); });
+}
+function mesTitulo(n) { return n === 0 ? "Recém-nascida" : n < 12 ? n + (n === 1 ? " mês" : " meses") : (n % 12 ? Math.floor(n / 12) + "a " + (n % 12) + "m" : (n / 12) + (n === 12 ? " ano" : " anos")); }
 
 function ic(id) { return '<svg aria-hidden="true"><use href="#' + id + '"/></svg>'; }
 
 function fotoDe(id) { try { return localStorage.getItem("babyli:foto:" + id); } catch (e) { return null; } }
-function imgReceita(r) { var f = fotoDe(r.id); return f ? '<img src="' + f + '" alt="Sua foto: ' + esc(r.n) + '">' : (typeof IL !== "undefined" ? IL.receita(r) : ic(TIPO_IC[r.t])); }
+function imgReceita(r) { var f = fotoDe(r.id), ia = fotoIA("r-" + r.id); if (!f && ia) return '<img src="' + ia + '" alt="Foto ilustrativa: ' + esc(r.n) + '" loading="lazy">'; return f ? '<img src="' + f + '" alt="Sua foto: ' + esc(r.n) + '">' : (typeof IL !== "undefined" ? IL.receita(r) : ic(TIPO_IC[r.t])); }
 function cortesHTML(lista, m, ant) {
   return '<div class="cuts">' + lista.map(function (c) {
     var e = IL.etapa(c, Math.min(m, 12)), nv = ant != null && m > 6 && c.e.some(function (x) { return x[0] > ant && x[0] <= m; });
@@ -1295,7 +1431,15 @@ function viewInicio() {
   var m = idadeMeses(), f = faseDe(m);
   var desta = RECEITAS.filter(function (r) { return faseDe(r.f).id === f.id; });
   var cuidado = ALIMENTOS.filter(function (a) { return a[5] && status(a, m).k !== "ok"; });
-  var h = cardContador();
+  var h = cardContador() + cardMesversario() + cardSaudeAgora();
+  if (m < 6) {
+    h += '<section class="hero"><div class="eyebrow">De 0 a 6 meses</div><h1>Só leite para <em>' + nomeBebe() + '</em>, ' + idadeTxt(m) + '</h1>' +
+      '<div class="facts">' + fact("i-milk", "Alimentação", "Leite materno exclusivo e em livre demanda (ou fórmula infantil, se não amamenta). Nada de água, chá ou suco até os 6 meses.") +
+      fact("i-moon", "Sono", "Sempre de barriga para cima, no berço, sem travesseiro nem bichinhos.") +
+      fact("i-cross", "Saúde", "Consultas e vacinas em dia. Veja a aba Saúde.") + '</div>' +
+      '<div class="mact"><button class="pill" type="button" data-guia="cuidados:amamentacao">Amamentação</button><button class="pill" type="button" data-guia="cuidados:sono">Sono seguro</button><button class="pill" type="button" data-guia="saude:alerta">Sinais de alerta</button></div></section>';
+    return h + '<div id="installSlot"></div>' + note();
+  }
   h += '<section class="hero" aria-labelledby="h-fase">' +
     '<div class="eyebrow">Fase ' + f.nome + '</div>' +
     '<h1 id="h-fase">' + f.titulo + ' para <em>' + nomeBebe() + '</em>, ' + idadeTxt(m) + '</h1>' +
@@ -1354,6 +1498,31 @@ function cardContador() {
   return h + '</section>';
 }
 
+function proximasVacinas(m) {
+  var vac = load("vacinas", {}), atrasadas = [], prox = null;
+  VACINAS.forEach(function (g) {
+    g.doses.forEach(function (d) { if (g.m <= m && !vac[d[0]]) atrasadas.push(d[1] + " (" + g.idade + ")"); });
+    if (!prox && g.m > m) prox = g;
+  });
+  return { atrasadas: atrasadas, prox: prox };
+}
+function cardSaudeAgora() {
+  var m = idadeMeses(), pv = proximasVacinas(m), cons = load("consultas", {});
+  var proxC = CONSULTAS.filter(function (c) { return !cons[c.k] && c.m >= Math.max(0, m - 1); })[0];
+  var n = nascDate();
+  var h = '<section class="block"><header><h2>Saúde agora</h2><button class="link" type="button" data-tab="saude">Abrir Saúde</button></header><div class="list">';
+  if (pv.atrasadas.length) h += '<button class="rcard" type="button" data-saba="vacinas" style="grid-template-columns:46px 1fr"><span class="emo t-sobremesa">' + ic("i-cross") + '</span><span style="min-width:0"><b>Vacinas para conferir</b><small>' + pv.atrasadas.slice(0, 3).join(", ") + (pv.atrasadas.length > 3 ? " e mais " + (pv.atrasadas.length - 3) : "") + '. Marque as que ela já tomou.</small></span></button>';
+  else if (pv.prox) h += '<button class="rcard" type="button" data-saba="vacinas" style="grid-template-columns:46px 1fr"><span class="emo t-lanche">' + ic("i-cross") + '</span><span style="min-width:0"><b>Próximas vacinas: ' + pv.prox.idade + '</b><small>' + pv.prox.doses.map(function (d) { return d[1]; }).join(", ") + (n ? ' · em ' + fmtData(addMeses(n, pv.prox.m)) : '') + '</small></span></button>';
+  if (proxC) h += '<button class="rcard" type="button" data-saba="consultas" style="grid-template-columns:46px 1fr"><span class="emo t-cafe">' + ic("i-cal") + '</span><span style="min-width:0"><b>Consulta de ' + proxC.nome + '</b><small>' + proxC.txt + (n ? ' · por volta de ' + fmtData(addMeses(n, proxC.m)) : '') + '</small></span></button>';
+  return h + '</div></section>';
+}
+function cardMesversario() {
+  var c = contador(); if (!c || c.m > 48) return "";
+  var k = "mes-" + c.m, tem = ALB[k] && ALB[k].foto;
+  if (c.diasNoMes > 6 || tem) return "";
+  return '<section class="mesv"><div><span class="eyebrow">Álbum</span><br><b>' + (c.diasNoMes === 0 ? 'Hoje é mesversário! ' : '') + nomeBebe().charAt(0).toUpperCase() + nomeBebe().slice(1) + ' fez ' + mesTitulo(c.m).replace("Recém-nascida", "o primeiro dia") + '</b><p class="muted" style="margin:4px 0 0">Coloque a foto deste mês no álbum.</p></div><button class="btn" type="button" data-mes="' + c.m + '">Pôr foto</button></section>';
+}
+
 function fact(i, t, txt) { return '<div class="fact"><span class="ic">' + ic(i) + '</span><div><b>' + t + '</b><p>' + txt + '</p></div></div>'; }
 function rule(n, k, t, s) { return '<div class="rule"><b>' + n + '</b><span class="tag ' + k + '">' + t + '</span><small>' + s + '</small></div>'; }
 function note() {
@@ -1361,6 +1530,7 @@ function note() {
 }
 
 function viewSemana() {
+  if (idadeMeses() < 6) return '<header class="block"><h1 style="font-size:1.6rem">Cardápio da semana</h1></header><p class="empty">O cardápio começa aos 6 meses. Até lá, só leite materno (ou fórmula), em livre demanda. Veja as dicas de amamentação em Cuidados.</p>';
   var m = idadeMeses(), sem = montarSemana(), hj = hojeIdx();
   if (ui.dia == null) ui.dia = hj;
   var dia = sem[ui.dia];
@@ -1622,7 +1792,7 @@ function closeRec() {
 var modal = document.getElementById("modal");
 function openPerfil() {
   var opts = "";
-  for (var i = 6; i <= 72; i++) opts += '<option value="' + i + '"' + (i === perfil.meses ? " selected" : "") + '>' + idadeTxt(i) + '</option>';
+  for (var i = 0; i <= 72; i++) opts += '<option value="' + i + '"' + (i === perfil.meses ? " selected" : "") + '>' + idadeTxt(i) + '</option>';
   modal.innerHTML = '<form class="card" id="perfilForm"><h2>Sobre a bebê</h2>' +
     '<div class="field"><label for="pNome">Nome</label><input id="pNome" type="text" maxlength="30" placeholder="Ex.: Liz" value="' + esc(perfil.nome) + '"></div>' +
     '<div class="field"><label for="pNasc">Data de nascimento</label><input id="pNasc" type="date" value="' + esc(perfil.nasc) + '"><small>Com a data, a idade e a fase mudam sozinhas a cada mês.</small></div>' +
@@ -1721,21 +1891,265 @@ function checarFesta() {
   if (mc > ja) { save("celebrado", mc); festa(mc); }
 }
 
+/* =================== SAÚDE, CUIDADOS E ÁLBUM =================== */
+function guiaImg(g, cls) {
+  var f = fotoIA("guia-" + g.id);
+  return '<' + (cls === "ghero" ? 'figure' : 'span') + ' class="' + cls + ' ' + (f ? '' : g.tom) + '">' + (f ? '<img src="' + f + '" alt="" loading="lazy">' : ic(g.ic)) + '</' + (cls === "ghero" ? 'figure' : 'span') + '>';
+}
+function gcards(grupo) {
+  return '<div class="gcards">' + GUIAS[grupo].map(function (g) {
+    return '<button class="gcard" type="button" data-guia="' + grupo + ':' + g.id + '">' + guiaImg(g, "gimg") + '<span class="gt"><b>' + g.t + '</b><small>' + g.sub + '</small></span></button>';
+  }).join("") + '</div>';
+}
+function openGuia(grupo, id) {
+  var g = GUIAS[grupo].filter(function (x) { return x.id === id; })[0]; if (!g) return;
+  var h = '<div class="wrap top"><button class="iconbtn" type="button" data-close aria-label="Voltar">' + ic("i-back") + '</button><span></span></div><div class="wrap" style="display:grid;gap:18px">';
+  h += guiaImg(g, "ghero") + '<div class="rhead"><span class="tag ' + (g.tom === "no" ? "no" : g.tom === "warn" ? "warn" : "ok") + '" style="justify-self:start">' + (grupo === "saude" ? "Saúde" : "Cuidados") + '</span><h1>' + g.t + '</h1><p class="lead">' + g.sub + '</p></div>';
+  h += '<ul class="gsteps">' + g.p.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>';
+  if (g.alerta) h += '<p class="warnbox" style="margin:0">' + g.alerta + '</p>';
+  h += '<p class="sos" style="margin:0"><span>Emergência: SAMU</span><b>192</b></p>';
+  h += '<p class="fonte">Informação geral, baseada na Caderneta da Criança (Ministério da Saúde) e na Sociedade Brasileira de Pediatria. Não substitui a consulta com o pediatra.</p></div>';
+  sheet.innerHTML = h; sheet.hidden = false; sheet.scrollTop = 0; document.body.style.overflow = "hidden";
+}
+
+function viewSaude() {
+  var m = idadeMeses(), aba = ui.saudeAba || "guia", n = nascDate();
+  var h = '<header class="block"><h1 style="font-size:1.6rem">Saúde</h1><p class="lead">Do nascimento aos 4 anos: sinais de alerta, vacinas, consultas, crescimento e desenvolvimento de ' + nomeBebe() + '.</p></header>';
+  h += subnav([["guia", "Guia"], ["vacinas", "Vacinas"], ["consultas", "Consultas"], ["crescimento", "Crescimento"], ["desenvolvimento", "Desenvolvimento"]], aba, "data-saba");
+  h += '<p class="sos" style="margin:0"><span>Emergência? Ligue para o SAMU</span><b>192</b></p>';
+  if (aba === "guia") {
+    h += gcards("saude");
+  } else if (aba === "vacinas") {
+    var vac = load("vacinas", {}), pv = proximasVacinas(m);
+    h += '<p class="note" style="margin:0"><b>' + (pv.atrasadas.length ? pv.atrasadas.length + ' vacina' + (pv.atrasadas.length > 1 ? 's' : '') + ' para conferir.' : 'Tudo marcado até agora.') + '</b> Marque as vacinas que ela já tomou, conferindo a Caderneta da Criança. O calendário pode mudar: siga sempre o posto de saúde.</p>';
+    VACINAS.forEach(function (g) {
+      var feitas = g.doses.filter(function (d) { return vac[d[0]]; }).length, agora = g.m <= m && feitas < g.doses.length;
+      h += '<section class="vgroup' + (agora ? ' now' : '') + '"><header><b>' + g.idade + '</b><span class="tag ' + (feitas === g.doses.length ? 'ok' : g.m <= m ? 'no' : 'age') + '">' + (feitas === g.doses.length ? 'Completo' : g.m <= m ? feitas + ' de ' + g.doses.length : (n ? fmtData(addMeses(n, g.m)) : 'Em breve')) + '</span></header>' +
+        g.doses.map(function (d) {
+          var dt = vac[d[0]];
+          return '<label class="vrow"><input type="checkbox" data-vac="' + d[0] + '"' + (dt ? ' checked' : '') + '><span><b>' + d[1] + '</b><small>' + d[2] + '</small>' + (dt ? '<input type="date" data-vacdata="' + d[0] + '" value="' + dt + '" aria-label="Data em que tomou ' + d[1] + '">' : '') + '</span></label>';
+        }).join("") + '</section>';
+    });
+  } else if (aba === "consultas") {
+    var cs = load("consultas", {});
+    h += '<p class="note" style="margin:0">Consultas de rotina recomendadas pelo Ministério da Saúde, mesmo com ela bem. Leve a Caderneta da Criança.</p>';
+    h += '<section class="vgroup">' + CONSULTAS.map(function (c) {
+      var dt = cs[c.k];
+      return '<label class="vrow"><input type="checkbox" data-cons="' + c.k + '"' + (dt ? ' checked' : '') + '><span><b>' + c.nome + (n ? ' <small style="display:inline">· ' + fmtData(addMeses(n, c.m)) + '</small>' : '') + '</b><small>' + c.txt + '</small>' + (dt ? '<input type="date" data-consdata="' + c.k + '" value="' + dt + '" aria-label="Data da consulta">' : '') + '</span></label>';
+    }).join("") + '</section>';
+    h += '<section class="block"><h2>Testes do recém-nascido</h2><button class="rcard" type="button" data-guia="saude:testes" style="grid-template-columns:46px 1fr"><span class="emo t-lanche">' + ic("i-baby") + '</span><span><b>Pezinho, orelhinha, olhinho, coraçãozinho e linguinha</b><small>Quando fazer cada um</small></span></button></section>';
+  } else if (aba === "crescimento") {
+    var med = load("medidas", []).slice().sort(function (a, b) { return a.data.localeCompare(b.data); });
+    h += '<div class="grow"><form id="medForm"><div class="field"><label for="mData">Data</label><input id="mData" type="date" value="' + hojeISO() + '" required></div>' +
+      '<div class="field"><label for="mPeso">Peso (kg)</label><input id="mPeso" type="number" inputmode="decimal" step="0.01" min="1" max="40" placeholder="Ex.: 8,4"></div>' +
+      '<div class="field"><label for="mAlt">Altura (cm)</label><input id="mAlt" type="number" inputmode="decimal" step="0.1" min="30" max="130" placeholder="Ex.: 72"></div>' +
+      '<p class="err" id="mErr" hidden style="grid-column:1/-1">Preencha o peso ou a altura.</p><button class="btn" type="submit">Anotar medida</button></form></div>';
+    if (med.length) {
+      h += grafico(med, "peso", "Peso (kg)") + grafico(med, "altura", "Altura (cm)");
+      h += '<div class="mlist">' + med.slice().reverse().map(function (x) {
+        var idade = n ? ' · ' + idadeTxt(Math.max(0, mesesEntre(n, new Date(x.data + "T12:00:00")))) : '';
+        return '<div class="mrow"><span><b>' + [x.peso ? String(x.peso).replace(".", ",") + ' kg' : '', x.altura ? String(x.altura).replace(".", ",") + ' cm' : ''].filter(Boolean).join(' · ') + '</b><small>' + dataBR(x.data) + idade + '</small></span><button class="pill" type="button" data-delmedida="' + x.id + '">Apagar</button></div>';
+      }).join("") + '</div>';
+    } else h += '<p class="empty">Anote o peso e a altura de cada consulta. O app mostra a curva de crescimento dela aqui.</p>';
+    h += '<p class="fonte">Compare com as curvas da Caderneta da Criança junto com o pediatra. Cada criança cresce no seu ritmo.</p>';
+  } else {
+    var mk = load("marcosDev", {});
+    h += '<p class="note" style="margin:0">Marque o que ela já faz. Cada criança tem seu ritmo; se algo não aparecer até a idade indicada, converse com o pediatra.</p>';
+    MARCOS_DEV.forEach(function (g) {
+      var feitos = g.itens.filter(function (x, i) { return mk[g.m + "-" + i]; }).length, agora = m >= g.m && (MARCOS_DEV.filter(function (y) { return y.m > g.m && m >= y.m; }).length === 0);
+      h += '<section class="vgroup' + (agora ? ' now' : '') + '"><header><b>' + (g.m < 12 ? g.m + (g.m === 1 ? ' mês' : ' meses') : aPartir(g.m)) + '</b><span class="tag ' + (feitos === g.itens.length ? 'ok' : 'age') + '">' + feitos + ' de ' + g.itens.length + '</span></header>' +
+        g.itens.map(function (x, i) { var k = g.m + "-" + i; return '<label class="vrow"><input type="checkbox" data-marco="' + k + '"' + (mk[k] ? ' checked' : '') + '><span>' + x + (mk[k] ? '<small>Desde ' + dataBR(mk[k]) + '</small>' : '') + '</span></label>'; }).join("") + '</section>';
+    });
+  }
+  return h + note();
+}
+function mesesEntre(a, b) { var mm = (b.getFullYear() - a.getFullYear()) * 12 + (b.getMonth() - a.getMonth()); if (b.getDate() < a.getDate()) mm--; return mm; }
+function grafico(med, campo, titulo) {
+  var n = nascDate(), pts = med.filter(function (x) { return x[campo]; }).map(function (x, i) {
+    var d = new Date(x.data + "T12:00:00");
+    return { x: n ? (d - n) / (864e5 * 30.44) : i, y: +x[campo] };
+  });
+  if (pts.length < 1) return "";
+  var W = 320, H = 150, pl = 34, pr = 10, pt = 14, pb = 26;
+  var xmin = Math.min.apply(null, pts.map(function (p) { return p.x; })), xmax = Math.max.apply(null, pts.map(function (p) { return p.x; }));
+  var ymin = Math.min.apply(null, pts.map(function (p) { return p.y; })), ymax = Math.max.apply(null, pts.map(function (p) { return p.y; }));
+  if (xmax - xmin < 1) { xmax = xmin + 1; } var py = (ymax - ymin) * .15 || 1; ymin -= py; ymax += py;
+  function X(v) { return pl + (v - xmin) / (xmax - xmin) * (W - pl - pr); }
+  function Y(v) { return H - pb - (v - ymin) / (ymax - ymin) * (H - pt - pb); }
+  var o = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + titulo + '">';
+  for (var i = 0; i <= 3; i++) { var yv = ymin + (ymax - ymin) * i / 3; o += '<path d="M' + pl + ' ' + Y(yv) + ' H' + (W - pr) + '" stroke="var(--line)" stroke-width="1"/><text x="' + (pl - 6) + '" y="' + (Y(yv) + 3) + '" text-anchor="end" font-size="9" fill="var(--muted)">' + yv.toFixed(campo === "peso" ? 1 : 0).replace(".", ",") + '</text>'; }
+  o += '<text x="' + pl + '" y="' + (H - 6) + '" font-size="9" fill="var(--muted)">' + (n ? idadeTxt(Math.round(xmin)) : 'primeira') + '</text><text x="' + (W - pr) + '" y="' + (H - 6) + '" text-anchor="end" font-size="9" fill="var(--muted)">' + (n ? idadeTxt(Math.round(xmax)) : 'última') + '</text>';
+  var dpath = pts.map(function (p, i) { return (i ? "L" : "M") + X(p.x).toFixed(1) + " " + Y(p.y).toFixed(1); }).join(" ");
+  o += '<path d="' + dpath + ' L' + X(pts[pts.length - 1].x).toFixed(1) + ' ' + (H - pb) + ' L' + X(pts[0].x).toFixed(1) + ' ' + (H - pb) + ' Z" fill="var(--beet-soft)" opacity=".7"/>';
+  o += '<path d="' + dpath + '" fill="none" stroke="var(--beet)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>';
+  pts.forEach(function (p, i) { o += '<circle cx="' + X(p.x).toFixed(1) + '" cy="' + Y(p.y).toFixed(1) + '" r="' + (i === pts.length - 1 ? 4.5 : 3) + '" fill="var(--beet)"/>'; });
+  var u = pts[pts.length - 1];
+  o += '<text x="' + Math.min(W - pr, X(u.x) + 0) + '" y="' + Math.max(10, Y(u.y) - 9) + '" text-anchor="end" font-size="10" font-weight="700" fill="var(--ink)">' + String(u.y).replace(".", ",") + (campo === "peso" ? " kg" : " cm") + '</text></svg>';
+  return '<section class="block"><h2 style="font-size:1.05rem">' + titulo + '</h2><div class="chartbox">' + o + '</div></section>';
+}
+
+function viewCuidados() {
+  var h = '<header class="block"><h1 style="font-size:1.6rem">Cuidados</h1><p class="lead">Sono, amamentação, banho, segurança e o dia a dia de ' + nomeBebe() + ', do nascimento aos 4 anos.</p></header>';
+  h += gcards("cuidados");
+  return h + note();
+}
+
+function viewAlbum() {
+  var aba = ui.albumAba || "meses", m = idadeMeses(), n = nascDate();
+  var h = '<header class="block"><h1 style="font-size:1.6rem">Álbum de ' + (perfil.nome ? esc(perfil.nome) : 'sua bebê') + '</h1><p class="lead">Fotos de cada mês, do nascimento aos 4 anos, e as primeiras vezes. Fica guardado só neste celular.</p></header>';
+  h += subnav([["meses", "Mês a mês"], ["primeiras", "Primeiras vezes"], ["nascimento", "Nascimento"], ["copia", "Cópia de segurança"]], aba, "data-aaba");
+  if (albErro) h += '<p class="warnbox" style="margin:0">' + albErro + '</p>';
+  if (!albPronto) return h + '<p class="empty">Abrindo o álbum…</p>';
+  if (aba === "meses") {
+    var com = 0; for (var c = 0; c <= 48; c++) if (ALB["mes-" + c] && ALB["mes-" + c].foto) com++;
+    h += '<p class="muted" style="margin:0">' + com + ' de 49 meses com foto.' + (n ? '' : ' Coloque a data de nascimento para ver a data de cada mesversário.') + '</p><div class="months">';
+    for (var i = 0; i <= 48; i++) {
+      var a = ALB["mes-" + i], fut = i > m;
+      h += '<button class="mtile' + (i === m ? ' now' : '') + (fut && !(a && a.foto) ? ' futuro' : '') + '" type="button" data-mes="' + i + '"><span class="ph">' + (a && a.foto ? '<img src="' + a.foto + '" alt="Foto de ' + mesTitulo(i) + '">' : ic("i-camera")) + '</span><span class="lb"><b>' + mesTitulo(i) + '</b><small>' + (n ? fmtData(addMeses(n, i)) : (a && a.foto ? 'com foto' : 'sem foto')) + '</small></span></button>';
+    }
+    h += '</div>';
+  } else if (aba === "primeiras") {
+    var lista = PRIMEIRAS.map(function (t, i) { return { k: "pv-" + i, t: t }; });
+    Object.keys(ALB).filter(function (k) { return k.indexOf("pvc-") === 0; }).sort().forEach(function (k) { lista.push({ k: k, t: ALB[k].titulo || "Momento especial" }); });
+    var feitas = lista.filter(function (x) { return ALB[x.k] && (ALB[x.k].data || ALB[x.k].foto); }).length;
+    h += '<p class="muted" style="margin:0">' + feitas + ' de ' + lista.length + ' momentos guardados.</p><div class="list">';
+    lista.forEach(function (x) {
+      var a = ALB[x.k], ok = a && (a.data || a.foto);
+      h += '<button class="ptile' + (ok ? ' feito' : '') + '" type="button" data-pv="' + x.k + '"><span class="ph">' + (a && a.foto ? '<img src="' + a.foto + '" alt="">' : ic("i-camera")) + '</span><span><b>' + esc(x.t) + '</b><small>' + (a && a.data ? dataBR(a.data) + (n ? ' · ' + idadeTxt(Math.max(0, mesesEntre(n, new Date(a.data + "T12:00:00")))) : '') : ok ? 'Guardado' : 'Ainda não') + '</small></span></button>';
+    });
+    h += '</div><button class="btn ghost addbtn" type="button" data-novapv>' + ic("i-plus") + 'Adicionar outro momento</button>';
+  } else if (aba === "nascimento") {
+    var b = ALB.nasc || {};
+    h += '<section class="nasc"><div class="ph">' + (b.foto ? '<img src="' + b.foto + '" alt="Foto do nascimento">' : ic("i-camera")) + '</div>' +
+      '<dl><dt>Nome</dt><dd>' + esc(perfil.nome || b.nome || "—") + '</dd><dt>Nasceu em</dt><dd>' + (perfil.nasc ? dataBR(perfil.nasc) : "—") + (b.hora ? ' às ' + esc(b.hora) : '') + '</dd><dt>Onde</dt><dd>' + esc(b.local || "—") + '</dd><dt>Peso</dt><dd>' + (b.peso ? esc(b.peso) + ' kg' : '—') + '</dd><dt>Altura</dt><dd>' + (b.altura ? esc(b.altura) + ' cm' : '—') + '</dd></dl>' +
+      (b.nota ? '<p style="margin:0;white-space:pre-wrap">' + esc(b.nota) + '</p>' : '') + '<button class="btn" type="button" data-editnasc>' + (b.foto || b.local ? 'Editar' : 'Preencher o nascimento') + '</button></section>';
+  } else {
+    h += '<section class="block"><h2>Cópia de segurança</h2><p class="muted" style="margin:0">As fotos e anotações ficam só neste celular. Faça uma cópia de vez em quando e guarde no Google Drive, no iCloud ou no computador. Se trocar de celular, é só restaurar.</p>' +
+      '<button class="btn" type="button" data-backup>Baixar cópia de segurança</button><label class="btn ghost" for="restaurar" style="text-align:center">Restaurar uma cópia</label><input type="file" id="restaurar" accept="application/json,.json" hidden><p class="muted" id="bkMsg" style="margin:0" aria-live="polite">' + (ui.bkMsg || '') + '</p>' +
+      '<p class="fonte">A cópia funciona no app instalado ou no site do BabyLi. Na prévia do Claude o download fica bloqueado.</p></section>';
+    ui.bkMsg = "";
+  }
+  return h;
+}
+
+/* ---------- editores do álbum ---------- */
+function editorFoto(foto) { ui.edFoto = foto || null; return '<div class="editph" id="edPh">' + (foto ? '<img src="' + foto + '" alt="Foto atual">' : ic("i-camera")) + '</div><div class="row2"><label class="btn ghost" for="edFoto" style="text-align:center">' + (foto ? 'Trocar foto' : 'Escolher foto') + '</label><button class="btn ghost" type="button" id="edSemFoto"' + (foto ? '' : ' hidden') + '>Tirar foto</button></div><input type="file" id="edFoto" accept="image/*" hidden><p class="err" id="edErr" hidden></p>'; }
+function ligarEditor(salvar) {
+  modal.hidden = false;
+  var sf = document.getElementById("edSemFoto");
+  if (sf) sf.addEventListener("click", function () { ui.edFoto = null; document.getElementById("edPh").innerHTML = ic("i-camera"); sf.hidden = true; });
+  document.getElementById("edForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    salvar().then(function () { modal.hidden = true; keepRender(); }).catch(function () { var er = document.getElementById("edErr"); er.hidden = false; er.textContent = "Não consegui guardar. O celular pode estar sem espaço."; });
+  });
+}
+function editarMes(i) {
+  var a = ALB["mes-" + i] || {}, n = nascDate();
+  modal.innerHTML = '<form class="card" id="edForm"><h2>' + mesTitulo(i) + (n ? ' <small class="muted" style="font-family:var(--body);font-size:.9rem">· ' + fmtData(addMeses(n, i)) + '</small>' : '') + '</h2>' + editorFoto(a.foto) +
+    '<div class="field"><label for="edNota">O que ela fez neste mês</label><textarea id="edNota" rows="3" maxlength="600" placeholder="Ex.: aprendeu a dar tchau, ama banana amassada.">' + esc(a.nota || "") + '</textarea></div>' +
+    '<div class="row2"><div class="field"><label for="edPeso">Peso (kg)</label><input id="edPeso" type="number" inputmode="decimal" step="0.01" value="' + esc(a.peso || "") + '"></div><div class="field"><label for="edAlt">Altura (cm)</label><input id="edAlt" type="number" inputmode="decimal" step="0.1" value="' + esc(a.altura || "") + '"></div></div>' +
+    '<div class="row2"><button class="btn ghost" type="button" data-cancel>Cancelar</button><button class="btn" type="submit">Salvar</button></div></form>';
+  ligarEditor(function () {
+    var obj = { k: "mes-" + i, foto: ui.edFoto, nota: document.getElementById("edNota").value.trim(), peso: document.getElementById("edPeso").value, altura: document.getElementById("edAlt").value };
+    if (obj.peso || obj.altura) {
+      var med = load("medidas", []).filter(function (x) { return x.id !== "mes-" + i; });
+      med.push({ id: "mes-" + i, data: n ? isoDe(addMeses(n, i)) : hojeISO(), peso: obj.peso ? +obj.peso : null, altura: obj.altura ? +obj.altura : null });
+      save("medidas", med);
+    }
+    if (!obj.foto && !obj.nota && !obj.peso && !obj.altura) return albApagar(obj.k);
+    return albSalvar(obj);
+  });
+}
+function isoDe(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function editarPrimeira(k) {
+  if (k === "novo") k = "pvc-" + Date.now();
+  var a = ALB[k] || {}, custom = k.indexOf("pvc-") === 0, titulo = custom ? (a.titulo || "") : PRIMEIRAS[+k.split("-")[1]];
+  modal.innerHTML = '<form class="card" id="edForm"><h2>' + (custom ? 'Momento especial' : esc(titulo)) + '</h2>' +
+    (custom ? '<div class="field"><label for="edTit">Nome do momento</label><input id="edTit" type="text" maxlength="60" required placeholder="Ex.: primeira vez na praia" value="' + esc(titulo) + '"></div>' : '') + editorFoto(a.foto) +
+    '<div class="field"><label for="edData">Quando foi</label><input id="edData" type="date" value="' + esc(a.data || "") + '"></div>' +
+    '<div class="field"><label for="edNota">Como foi</label><textarea id="edNota" rows="3" maxlength="600">' + esc(a.nota || "") + '</textarea></div>' +
+    '<div class="row2"><button class="btn ghost" type="button" data-cancel>Cancelar</button><button class="btn" type="submit">Salvar</button></div></form>';
+  ligarEditor(function () {
+    var obj = { k: k, foto: ui.edFoto, data: document.getElementById("edData").value, nota: document.getElementById("edNota").value.trim() };
+    if (custom) obj.titulo = document.getElementById("edTit").value.trim() || "Momento especial";
+    if (!obj.foto && !obj.data && !obj.nota) return albApagar(k);
+    return albSalvar(obj);
+  });
+}
+function editarNasc() {
+  var a = ALB.nasc || {};
+  modal.innerHTML = '<form class="card" id="edForm"><h2>Nascimento</h2>' + editorFoto(a.foto) +
+    '<div class="row2"><div class="field"><label for="edHora">Hora</label><input id="edHora" type="time" value="' + esc(a.hora || "") + '"></div><div class="field"><label for="edLocal">Onde</label><input id="edLocal" type="text" maxlength="60" placeholder="Hospital, cidade" value="' + esc(a.local || "") + '"></div></div>' +
+    '<div class="row2"><div class="field"><label for="edPeso">Peso (kg)</label><input id="edPeso" type="number" inputmode="decimal" step="0.001" value="' + esc(a.peso || "") + '"></div><div class="field"><label for="edAlt">Altura (cm)</label><input id="edAlt" type="number" inputmode="decimal" step="0.1" value="' + esc(a.altura || "") + '"></div></div>' +
+    '<div class="field"><label for="edNota">A história do dia</label><textarea id="edNota" rows="4" maxlength="1000">' + esc(a.nota || "") + '</textarea></div>' +
+    '<p class="muted" style="margin:0">O nome e a data de nascimento ficam no perfil, no topo do app.</p>' +
+    '<div class="row2"><button class="btn ghost" type="button" data-cancel>Cancelar</button><button class="btn" type="submit">Salvar</button></div></form>';
+  ligarEditor(function () {
+    var obj = { k: "nasc", foto: ui.edFoto, hora: document.getElementById("edHora").value, local: document.getElementById("edLocal").value.trim(), peso: document.getElementById("edPeso").value, altura: document.getElementById("edAlt").value, nota: document.getElementById("edNota").value.trim() };
+    if (obj.peso || obj.altura) {
+      var med = load("medidas", []).filter(function (x) { return x.id !== "nasc"; });
+      med.push({ id: "nasc", data: perfil.nasc || hojeISO(), peso: obj.peso ? +obj.peso : null, altura: obj.altura ? +obj.altura : null });
+      save("medidas", med);
+    }
+    return albSalvar(obj);
+  });
+}
+
+/* ---------- medidas ---------- */
+document.addEventListener("submit", function (e) {
+  if (e.target.id !== "medForm") return;
+  e.preventDefault();
+  var peso = document.getElementById("mPeso").value, alt = document.getElementById("mAlt").value;
+  if (!peso && !alt) { document.getElementById("mErr").hidden = false; return; }
+  var med = load("medidas", []);
+  med.push({ id: String(Date.now()), data: document.getElementById("mData").value || hojeISO(), peso: peso ? +peso : null, altura: alt ? +alt : null });
+  save("medidas", med); keepRender();
+});
+
+/* ---------- cópia de segurança ---------- */
+function fazerBackup() {
+  var ls = {};
+  try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf("babyli:") === 0) ls[k] = localStorage.getItem(k); } } catch (e) {}
+  var dados = { app: "BabyLi", versao: 1, criado: new Date().toISOString(), localStorage: ls, album: Object.keys(ALB).map(function (k) { return ALB[k]; }) };
+  try {
+    var blob = new Blob([JSON.stringify(dados)], { type: "application/json" }), a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = "babyli-copia-" + hojeISO() + ".json";
+    document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 2000);
+    ui.bkMsg = "Cópia criada. Procure o arquivo babyli-copia na pasta de downloads e guarde num lugar seguro.";
+  } catch (e) { ui.bkMsg = "Não consegui baixar aqui. Abra o app instalado e tente de novo."; }
+  render();
+}
+function restaurarBackup(file) {
+  var rd = new FileReader();
+  rd.onload = function () {
+    try {
+      var d = JSON.parse(rd.result);
+      if (d.app !== "BabyLi") throw new Error("arquivo");
+      Object.keys(d.localStorage || {}).forEach(function (k) { try { localStorage.setItem(k, d.localStorage[k]); } catch (e) {} });
+      Promise.all((d.album || []).map(albSalvar)).then(function () { ui.bkMsg = "Cópia restaurada. Recarregando…"; render(); setTimeout(function () { location.reload(); }, 800); });
+    } catch (e) { ui.bkMsg = "Esse arquivo não é uma cópia do BabyLi."; render(); }
+  };
+  rd.readAsText(file);
+}
+
 /* =================== RENDER E EVENTOS =================== */
 var tab = "inicio";
 function render() {
   var m = idadeMeses();
   var a = Math.floor(m / 12), r = m % 12;
   document.getElementById("ageLabel").textContent = (perfil.nome ? perfil.nome + " · " : "") + (m < 12 ? idadeTxt(m) : a + (a === 1 ? " ano" : " anos") + (r ? " " + r + "m" : ""));
-  var html = tab === "semana" ? viewSemana() : tab === "receitas" ? viewReceitas() : tab === "pode" ? viewPode() : tab === "fases" ? viewFases() : tab === "notas" ? viewNotas() : viewInicio();
+  var html = tab === "saude" ? viewSaude() : tab === "cuidados" ? viewCuidados() : tab === "album" ? viewAlbum() : tab === "semana" ? viewSemana() : tab === "receitas" ? viewReceitas() : tab === "pode" ? viewPode() : tab === "fases" ? viewFases() : tab === "notas" ? viewNotas() : viewInicio();
+  if (GRUPO[tab]) html = subnav(SUB_COMER, tab, "data-tab") + html;
   app.innerHTML = '<section class="view">' + html + '</section>';
-  document.querySelectorAll(".nav button").forEach(function (b) { b.setAttribute("aria-current", b.dataset.tab === tab ? "page" : "false"); });
+  document.querySelectorAll(".nav button").forEach(function (b) { b.setAttribute("aria-current", b.dataset.tab === (GRUPO[tab] || tab) ? "page" : "false"); });
   bindInputs(); renderInstall();
   var ac = app.querySelector('.chip.phase[aria-pressed="true"]');
   if (ac && ac.parentNode) ac.parentNode.scrollLeft = Math.max(0, ac.offsetLeft - ac.parentNode.offsetLeft - 60);
 }
 function go(t, keepScroll) {
   if (t === "salvas") t = "notas";
+  if (t === "comer") t = ui.ultimoComer || "semana";
+  if (GRUPO[t]) ui.ultimoComer = t;
   tab = TABS.indexOf(t) >= 0 ? t : "inicio";
   if (location.hash !== "#" + tab) { try { history.replaceState(null, "", "#" + tab); } catch (e) { location.hash = tab; } }
   render(); if (!keepScroll) window.scrollTo(0, 0);
@@ -1780,6 +2194,15 @@ document.addEventListener("click", function (e) {
     return;
   }
   if (d.semfoto) { try { localStorage.removeItem("babyli:foto:" + d.semfoto); } catch (e) {} var y0 = sheet.scrollTop; openRec(d.semfoto); sheet.scrollTop = y0; render(); return; }
+  if (d.saba) { ui.saudeAba = d.saba; if (tab !== "saude") return go("saude"); return render(); }
+  if (d.aaba) { ui.albumAba = d.aaba; return render(); }
+  if (d.guia) { var gp = d.guia.split(":"); return openGuia(gp[0], gp[1]); }
+  if (d.mes !== undefined) return editarMes(parseInt(d.mes, 10));
+  if (d.pv !== undefined) return editarPrimeira(d.pv);
+  if (d.novapv !== undefined) return editarPrimeira("novo");
+  if (d.editnasc !== undefined) return editarNasc();
+  if (d.delmedida) { var mm = load("medidas", []).filter(function (x) { return String(x.id) !== d.delmedida; }); save("medidas", mm); return keepRender(); }
+  if (d.backup !== undefined) return fazerBackup();
   if (d.festa) return festa(parseInt(d.festa, 10));
   if (d.como) { ui.comoMes = parseInt(d.como, 10); return render(); }
   if (d.modo) { ui.modoSemana = d.modo; return render(); }
@@ -1804,6 +2227,18 @@ document.addEventListener("click", function (e) {
   if (t.id === "installBtn") return doInstall();
 });
 document.addEventListener("change", function (e) {
+  var dt = e.target.dataset || {};
+  if (dt.vac) { var vac = load("vacinas", {}); if (e.target.checked) vac[dt.vac] = hojeISO(); else delete vac[dt.vac]; save("vacinas", vac); return keepRender(); }
+  if (dt.vacdata) { var vac2 = load("vacinas", {}); vac2[dt.vacdata] = e.target.value || hojeISO(); save("vacinas", vac2); return; }
+  if (dt.cons) { var cs = load("consultas", {}); if (e.target.checked) cs[dt.cons] = hojeISO(); else delete cs[dt.cons]; save("consultas", cs); return keepRender(); }
+  if (dt.consdata) { var cs2 = load("consultas", {}); cs2[dt.consdata] = e.target.value || hojeISO(); save("consultas", cs2); return; }
+  if (dt.marco) { var mk = load("marcosDev", {}); if (e.target.checked) mk[dt.marco] = hojeISO(); else delete mk[dt.marco]; save("marcosDev", mk); return keepRender(); }
+  if (e.target.id === "restaurar" && e.target.files && e.target.files[0]) return restaurarBackup(e.target.files[0]);
+  if (e.target.id === "edFoto" && e.target.files && e.target.files[0]) {
+    redimensionar(e.target.files[0], 1280, 0.82).then(function (url) { ui.edFoto = url; var ph = document.getElementById("edPh"); if (ph) ph.innerHTML = '<img src="' + url + '" alt="Foto escolhida">'; })
+      .catch(function () { var er = document.getElementById("edErr"); if (er) { er.hidden = false; er.textContent = "Não consegui abrir essa imagem. Tente uma foto JPG ou PNG."; } });
+    return;
+  }
   if (e.target.id === "fotoIn" && e.target.files && e.target.files[0]) {
     var id = e.target.dataset.fotoid, rd = new FileReader();
     rd.onload = function () {
@@ -1828,7 +2263,7 @@ document.addEventListener("change", function (e) {
 document.addEventListener("keydown", function (e) {
   if (e.key === "Escape") { if (!modal.hidden) modal.hidden = true; else if (!sheet.hidden) closeRec(); }
 });
-window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (h === "salvas") h = "notas"; if (h && h !== tab && TABS.indexOf(h) >= 0) go(h); });
+window.addEventListener("hashchange", function () { var h = location.hash.slice(1); if (h === "salvas") h = "notas"; if (h && h !== tab && (TABS.indexOf(h) >= 0 || h === "comer")) go(h); });
 
 /* instalar (só no site; dentro do Claude não aparece) */
 var deferredPrompt = null;
@@ -1843,6 +2278,8 @@ function doInstall() { if (!deferredPrompt) return; deferredPrompt.prompt(); def
 window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredPrompt = e; if (tab === "inicio") renderInstall(); });
 
 go((location.hash || "").slice(1) || "inicio", true);
+albCarregar().then(function () { if (sheet.hidden && modal.hidden) keepRender(); });
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
 checarFesta();
 document.addEventListener("visibilitychange", function () { if (!document.hidden) { if (tab === "inicio" && sheet.hidden) render(); checarFesta(); } });
 </script>

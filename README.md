@@ -51,9 +51,14 @@ Fora do Claude, a Nutri e o Pode ou Não Pode podem usar o Claude direto pela AP
 
 ## BabyLi Papinha (`babyli/`)
 
-App separado de receitas para bebês e crianças, de 6 meses a 6 anos. Abra `babyli/index.html` (no GitHub Pages: `https://paullynhamm74-sys.github.io/App-meu/babyli/`) e instale na tela inicial como o Meu Prato.
+App do bebê, do nascimento aos 5 anos: alimentação, saúde, cuidados e álbum. Abra `babyli/index.html` (no GitHub Pages: `https://paullynhamm74-sys.github.io/App-meu/babyli/`) e instale na tela inicial como o Meu Prato.
 
 - **Imagens**: cada receita tem uma ilustração desenhada pelo app (`babyli/ilustra.js`), mostrando o prato na textura da idade (amassado, palitos, cubinhos, pedaços). Dá para trocar pela sua própria foto, que fica salva só no celular. Em cada receita, **Criar a imagem no ChatGPT** gera um pedido pronto (com nome, ingredientes e textura da idade) para copiar e colar no ChatGPT; depois é só salvar a imagem e usar em **Usar minha foto**. Para bebês (6 a 12 meses) há o guia ilustrado **Como cortar** com 16 alimentos e o tamanho certo em cada fase, na aba Fases, na tela de parabéns e dentro de cada receita de bebê.
+- **Navegação**: Início, Alimentação (Cardápio, Receitas, Pode ou não?, Como servir, Notas), Saúde, Cuidados e Álbum.
+- **Saúde** (`babyli/saude.js`): sinais de alerta, febre, engasgo, dentes, testes do recém-nascido, diarreia, resfriado, alergia alimentar e saúde da mãe; vacinas do calendário nacional para marcar com data; consultas de rotina; crescimento (peso e altura com gráfico); marcos do desenvolvimento.
+- **Cuidados**: sono seguro, amamentação, banho, coto umbilical, fraldas, cólicas, segurança em casa e no carro, sol, telas, brincar, desfralde e higiene.
+- **Álbum**: foto e anotação de cada mês do nascimento aos 4 anos (49 meses), primeiras vezes (e momentos próprios), página do nascimento e cópia de segurança. As fotos ficam no próprio celular (IndexedDB).
+- **Fotos por IA**: `babyli/tools/gerar_imagens.py` gera com a API de imagens da OpenAI as fotos dos guias de saúde e cuidados e das receitas de papinha (6 a 11 meses), salva em `babyli/img/` e atualiza `babyli/imagens.js`. Sem foto, o app mostra os desenhos.
 - **Contador e parabéns**: com a data de nascimento, conta cada dia da introdução alimentar desde os 6 meses (ou os dias que faltam), mostra quanto falta para o próximo mês e uma trilha de conquistas (6 a 11 meses, 1 ano, 1 ano e meio, 2 a 6 anos). A cada conquista abre uma tela de parabéns com confete, como ela come agora, alimentos e receitas novas liberadas.
 - **Amassado, picado ou inteiro?** (aba Fases): escolha o mês e veja como servir 16 alimentos (banana, frutas, maçã, uva, legumes, folhas, batata, arroz, feijão, carne, frango, peixe, ovo, macarrão, pão, pipoca e castanhas), com o que mudou marcado como novo.
 - **Início**: fase atual da bebê (textura, refeições, quantidade, leite, água), o que muda agora, rotina de exemplo e regras de ouro (sal, açúcar, mel, leite de vaca, suco, ultraprocessados).
