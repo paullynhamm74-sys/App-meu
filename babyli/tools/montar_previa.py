@@ -18,7 +18,7 @@ for nome in re.findall(r'<script src="([a-z]+\.js)"></script>', s[:s.index("<!--
     scripts += "<script>\n" + corpo + "\n</script>\n"
 corte = app.index("</style>") + len("</style>")
 cabeca, corpo = app[:corte], app[corte:]
-busca = ('<meta name="claude:search" content="App do bebê do nascimento aos 5 anos: receitas de papinha por fase, cardápio da semana, '
+busca = ('<meta name="claude:search" content="App do bebê da gravidez aos 8 anos: receitas de papinha por fase, cardápio da semana, '
          'o que pode ou não comer, guia de saúde e cuidados, vacinas, crescimento e álbum de fotos mês a mês. Telas de celular em tons de lilás e branco.">')
 cabeca = cabeca.replace("</title>", "</title>\n" + busca, 1)
 doc = ('<!DOCTYPE html>\n<html lang="pt-BR">\n<head>\n<meta charset="utf-8">\n'

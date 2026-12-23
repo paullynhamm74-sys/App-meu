@@ -16,6 +16,10 @@
 <script src="ilustra.js"></script>
 <script src="saude.js"></script>
 <script src="imagens.js"></script>
+<script src="desenhos.js"></script>
+<script src="sono.js"></script>
+<script src="gravidez.js"></script>
+<script src="familia.js"></script>
 <!--APP-START-->
 <title>BabyLi Papinha</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -781,6 +785,46 @@ a.sos { text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } .rcard:active, .btn:active, .gcard:active, .mtile:active, .ptile:active { transform: none; } }
 @media (max-width: 370px) { .days { gap: 3px; } }
 @media (max-width: 360px) { .rules { grid-template-columns: 1fr; } }
+
+/* desenhos dos cuidados */
+.gimg.cena, .ghero.cena { background: var(--il-bg); }
+.gimg.cena { aspect-ratio: 5 / 4; }
+.gimg.cena::before, .gimg.cena::after, .ghero.cena::before, .ghero.cena::after { display: none; }
+.gimg.cena > svg, .ghero.cena > svg { width: 100%; height: 100%; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+/* família */
+.fam { display: flex; gap: 8px; overflow-x: auto; margin-inline: -16px; padding: 2px 16px; scrollbar-width: none; }
+.famb { flex: 1 0 auto; display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 6px 14px 6px 8px; border: 1.5px solid var(--line-strong); border-radius: 18px; background: var(--surface); text-align: left; }
+.famb b, .famb small, .fitem b, .fitem small { display: block; line-height: 1.25; } .famb small, .fitem small { color: var(--muted); font-size: .84rem; font-weight: 600; }
+.famb[aria-pressed="true"] { background: var(--beet-soft); border-color: var(--beet); box-shadow: inset 0 0 0 1px var(--beet); }
+.rosto { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--beet-soft); color: var(--beet-ink); font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
+.famb[aria-pressed="true"] .rosto { background: var(--surface); } .rosto svg { width: 28px; height: 28px; }
+.flista { display: grid; gap: 8px; } .fitem { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; border: 1.5px solid var(--line-strong); border-radius: 18px; padding: 6px 8px; background: var(--surface); }
+.fitem.atual { border-color: var(--beet); background: var(--beet-soft); } .fitem.atual .rosto { background: var(--surface); }
+.fitem > button:first-child { border: 0; background: none; display: flex; align-items: center; gap: 12px; text-align: left; min-height: 48px; min-width: 0; }
+.btn svg { width: 19px; height: 19px; vertical-align: -4px; margin-right: 7px; }
+.boas { position: fixed; inset: 0; z-index: 25; background: var(--bg); overflow-y: auto; } .boas .wrap { display: grid; gap: 16px; align-content: center; min-height: 100%; padding-block: 28px; } .boas h1 { font-size: 1.9rem; } .boas p { margin: 0; }
+.escolha { display: grid; grid-template-columns: 124px 1fr; grid-template-rows: 1fr auto auto 1fr; column-gap: 16px; text-align: left; border: 1.5px solid var(--line-strong); border-radius: var(--r-xl); background: var(--surface); padding: 10px; box-shadow: var(--shadow-md); }
+.escolha svg { grid-row: 1 / -1; width: 124px; height: 112px; border-radius: 16px; } .escolha b { grid-area: 2 / 2; font-size: 1.2rem; } .escolha small { grid-area: 3 / 2; color: var(--muted); font-size: .92rem; line-height: 1.35; }
+/* sonecas */
+.sonocard { display: grid; gap: 12px; background: var(--surface); border: 1.5px solid color-mix(in srgb, var(--beet) 35%, var(--line)); border-radius: var(--r-xl); padding: 16px; box-shadow: var(--shadow-sm); }
+.sonocard > header { display: flex; justify-content: space-between; align-items: center; } .sonocard > header b { display: flex; align-items: center; gap: 8px; } .sonocard > header svg { width: 20px; height: 20px; color: var(--beet); }
+.sonocard h2 { font-size: 1.28rem; } .sonocard p { margin: 0; } .sonocard.soneca, .sonocard.noite { background: var(--beet-soft); }
+.sonobig { font-family: var(--display); font-weight: 700; font-size: 2.3rem; line-height: 1.1; color: var(--beet-ink); font-variant-numeric: tabular-nums; } .sonobig small { font-size: 1.1rem; }
+.sonohora { display: flex; align-items: center; justify-content: space-between; gap: 12px; } .sonohora label { font-weight: 800; }
+.sonohora input { min-height: 50px; min-width: 132px; border: 1.5px solid var(--line-strong); border-radius: var(--r-sm); background: var(--surface-2); padding: 8px 12px; font-size: 1.2rem; font-weight: 700; }
+.sonobts { display: flex; gap: 10px; flex-wrap: wrap; } .sonobts .btn { flex: 1 1 130px; } .sonocard > .pill { justify-self: start; min-height: 44px; }
+.linhasono { list-style: none; margin: 0; padding: 4px 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); } .linhasono li { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 13px 0; border-top: 1px solid var(--line); } .linhasono li:first-child { border-top: 0; } .linhasono .noite { color: var(--beet-ink); }
+.sonoreg { display: grid; grid-template-columns: 38px 1fr auto auto; gap: 10px; align-items: center; padding: 10px 12px; border-top: 1px solid var(--line); } .sonoreg:first-child, .sonodia:first-child { border-top: 0; } .sonoreg .li { width: 38px; height: 38px; border-radius: 12px; background: var(--beet-soft); color: var(--beet-ink); display: grid; place-items: center; } .sonoreg .li svg { width: 20px; height: 20px; } .sonoreg time { font-weight: 800; font-variant-numeric: tabular-nums; } .sonoreg .pill { min-height: 44px; }
+.sonodia { display: grid; grid-template-columns: 56px 1fr; gap: 10px; padding: 12px 14px; border-top: 1px solid var(--line); }
+/* gravidez */
+.gest .big { display: flex; align-items: center; gap: 14px; } .gest .big b { font-family: var(--display); font-size: 4rem; line-height: 1; color: var(--beet-ink); } .gest .big span { font-weight: 800; font-size: 1.15rem; } .gest .big small { display: block; color: var(--muted); font-size: .95rem; } .gest p { margin: 0; }
+.gest .bar { height: 12px; background: var(--surface); border-radius: 999px; overflow: hidden; } .gest .bar i { display: block; height: 100%; background: var(--beet); border-radius: 999px; }
+.fruta { display: grid; grid-template-columns: 132px 1fr; gap: 14px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xl); padding: 12px; box-shadow: var(--shadow-sm); } .fruta h2 { font-size: 1.28rem; line-height: 1.2; } .frimg { background: var(--il-bg); border-radius: 18px; padding: 8px; } .frimg svg { display: block; width: 100%; }
+.medg { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; } .medg b { background: var(--beet-soft); color: var(--beet-ink); border-radius: 999px; padding: 4px 11px; font-size: .92rem; }
+.facts.cx { background: var(--beet-soft); border-radius: var(--r-lg); padding: 14px; } #gsemTopo { display: grid; gap: 12px; }
+.semanas { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; } .semb { position: relative; border: 1.5px solid var(--line); background: var(--surface); border-radius: 14px; padding: 6px 4px; display: grid; justify-items: center; min-height: 68px; } .semb svg { width: 38px; height: 38px; display: block; } .semb[aria-pressed="true"] { background: var(--beet-soft); border-color: var(--beet); } .semb.atual::after { content: ""; position: absolute; top: -4px; right: -3px; width: 13px; height: 13px; border-radius: 50%; background: var(--beet); border: 2.5px solid var(--bg); }
+.linha.solta { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .linha.solta.alerta { background: var(--no-soft); border-color: transparent; }
+.alg { margin: 0; padding: 4px 16px 4px 34px; background: var(--surface); border-radius: var(--r-lg); } .alg li { padding: 8px 0; } .alg li::marker { color: var(--no); }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1567,8 +1611,8 @@ function hojeISO() { var d = new Date(); return d.getFullYear() + "-" + String(d
 
 /* =================== ESTADO =================== */
 function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""); }
-function load(k, d) { try { var v = localStorage.getItem("babyli:" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
-function save(k, v) { try { localStorage.setItem("babyli:" + k, JSON.stringify(v)); } catch (e) {} }
+function load(k, d) { try { var v = localStorage.getItem("babyli:" + (GLOBAIS[k] ? "" : prefixo()) + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+function save(k, v) { try { localStorage.setItem("babyli:" + (GLOBAIS[k] ? "" : prefixo()) + k, JSON.stringify(v)); } catch (e) {} }
 var perfil = load("perfil", { nome: "", meses: 10, nasc: "" });
 var favs = load("favs", []);
 var provou = load("provou", []);
@@ -1595,7 +1639,7 @@ function idadeTxt(m) {
   return a + (a === 1 ? " ano" : " anos") + (r ? " e " + r + (r === 1 ? " mês" : " meses") : "");
 }
 function aPartir(m) { return m < 12 ? m + " meses" : (m % 12 ? idadeTxt(m) : (m / 12) + (m === 12 ? " ano" : " anos")); }
-function nomeBebe() { return perfil.nome ? esc(perfil.nome) : "sua bebê"; }
+function nomeBebe() { return perfil.nome ? esc(perfil.nome) : perfil.gravida ? "o bebê" : "sua bebê"; }
 function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 RECEITAS.forEach(function (r, i) { r.id = "r" + i; });
 if (typeof LIVRO !== "undefined") { LIVRO.forEach(function (r) { r.id = "L-" + norm(r.n).replace(/[^a-z0-9]+/g, "-"); }); RECEITAS = RECEITAS.concat(LIVRO); }
@@ -1643,6 +1687,7 @@ var MAPA = [
     ["saude:crescimento", "Crescimento", "Peso, altura e a curva", "i-chart", "medidas gráfico balança"],
     ["saude:desenvolvimento", "Desenvolvimento", "O que já faz em cada idade", "i-steps", "marcos sentar andar falar engatinhar"]] },
   { tab: "cuidados", nome: "Cuidados", ic: "i-hands", itens: [
+    ["cuidados:sonecas", "Sonecas", "A próxima soneca e a hora de dormir", "i-clock", "sono acordou dormiu horário cochilo janela noite"],
     ["cuidados:sono", "Dormir e mamar", "Sono, amamentação e cólica", "i-moon", "berço peito leite choro"],
     ["cuidados:higiene", "Higiene", "Banho, fralda, umbigo e unhas", "i-bath", "limpeza desfralde nariz orelha assadura"],
     ["cuidados:seguranca", "Segurança", "Em casa, no carro e no sol", "i-shield", "queda cadeirinha tomada piscina"],
@@ -1664,7 +1709,7 @@ var ATALHOS = [
   ["pode:regras", "Regras de ouro", "Alimentação, Pode ou não?", "i-shield", "sal açúcar mel suco leite de vaca ultraprocessados"],
   ["notas:salvas", "Receitas favoritas", "Alimentação, Notas e salvas", "i-heart", "salvas coração"],
   ["notas:provou", "Alimentos que já provou", "Alimentação, Notas e salvas", "i-check", "provados"],
-  ["perfil", "Perfil da bebê", "Nome, data de nascimento e cores do app", "i-edit", "idade nome tema escuro claro configurações"]
+  ["perfil", "Família e perfil", "Seus filhos, gravidez, datas e cores do app", "i-edit", "idade nome tema escuro claro configurações filhos irmão gêmeos grávida gestação adicionar menino menina"]
 ];
 function parteDe(t) { return MAPA.filter(function (x) { return x.tab === t; })[0]; }
 var SUB_COMER = parteDe("comer").itens;
@@ -1729,21 +1774,19 @@ function idb() {
   });
 }
 function albCarregar() {
+  var quem = ativo;
   return idb().then(function (db) {
     return new Promise(function (ok) {
       var req = db.transaction("album").objectStore("album").getAll();
-      req.onsuccess = function () { (req.result || []).forEach(function (x) { ALB[x.k] = x; }); ok(); };
+      req.onsuccess = function () { if (quem !== ativo) return ok(); ALB = {}; (req.result || []).forEach(function (x) { if (donoAlb(x.k) === quem) { var k = x.k.slice(prefAlb(quem).length); ALB[k] = Object.assign({}, x, { k: k }); } }); ok(); };
       req.onerror = function () { ok(); };
     });
   }).catch(function () { albErro = "Este navegador não deixou guardar fotos. Abra o app instalado ou o site no Chrome ou Safari."; })
     .then(function () { albPronto = true; });
 }
-function albSalvar(obj) {
-  ALB[obj.k] = obj;
-  return idb().then(function (db) { return new Promise(function (ok, erro) { var tx = db.transaction("album", "readwrite"); tx.objectStore("album").put(obj); tx.oncomplete = ok; tx.onerror = function () { erro(tx.error); }; }); });
-}
+function albSalvar(obj) { ALB[obj.k] = obj; return albPor(Object.assign({}, obj, { k: prefAlb() + obj.k })); }
 function albApagar(k) {
-  delete ALB[k];
+  delete ALB[k]; k = prefAlb() + k;
   return idb().then(function (db) { return new Promise(function (ok) { var tx = db.transaction("album", "readwrite"); tx.objectStore("album").delete(k); tx.oncomplete = ok; tx.onerror = ok; }); });
 }
 var ALB_MAX = 96; // o álbum vai até os 8 anos
@@ -1783,7 +1826,9 @@ function viewInicio() {
   var m = idadeMeses(), c = contador(), d = new Date();
   var idade = idadeTxt(m) + (c && c.diasNoMes ? ' e ' + c.diasNoMes + (c.diasNoMes === 1 ? ' dia' : ' dias') : '');
   var h = cabeca("i-home", "Hoje com " + nomeBebe(), DIAS[hojeIdx()] + ', ' + fmtData(d).slice(0, 5) + ' · ' + idade);
-  h += buscaBtn("tudo", "Buscar: febre, banana, vacina…");
+  h = faixaFilhos() + h + buscaBtn("tudo", "Buscar: febre, banana, vacina…");
+  if (m < 60) h += cardSono(true);
+  if (perfil.semNasc && perfil.semNasc < 37 && m < 24) h += '<p class="note"><b>Nasceu com ' + perfil.semNasc + ' semanas.</b> Para prematuros, comida, sono e desenvolvimento costumam seguir a idade corrigida. Combine com o pediatra; as vacinas seguem a idade do nascimento.</p>';
   h += cardMesversario();
   if (m < 6) {
     h += '<section class="hero"><h2>Só leite para <em>' + nomeBebe() + '</em></h2>' +
@@ -2076,7 +2121,7 @@ function viewNotas() {
     .sort(function (a, b) { return (b.data || "").localeCompare(a.data || "") || b.id - a.id; });
   h += '<div class="notas">' + (lista.length ? lista.map(function (n) {
     var t = NOTA_TIPOS[n.tipo] || NOTA_TIPOS.obs;
-    return '<article class="nota ' + n.tipo + '"><header><span class="tag ' + t[1] + '">' + t[0] + '</span><time>' + dataBR(n.data) + '</time></header>' +
+    return '<article data-eu class="nota ' + n.tipo + '"><header><span class="tag ' + t[1] + '">' + t[0] + '</span><time>' + dataBR(n.data) + '</time></header>' +
       (n.sobre ? '<b>' + esc(n.sobre) + '</b>' : '') + (n.texto ? '<p>' + esc(n.texto) + '</p>' : '') +
       '<div class="acts"><button class="pill" type="button" data-editnota="' + n.id + '">' + ic("i-edit") + 'Editar</button>' +
       (ui.apagar === n.id ? '<button class="pill danger" type="button" data-delnota="' + n.id + '">Apagar mesmo</button><button class="pill" type="button" data-naoapagar>Cancelar</button>'
@@ -2240,7 +2285,7 @@ function openBusca(escopo, manter) {
 function irPara(d) {
   var p = d.split(":"), sel = null;
   fecharCamada();
-  if (p[0] === "perfil") { render(); return openPerfil(); }
+  if (p[0] === "perfil") { render(); return openFamilia(); }
   if (p[0] === "saude") ui.saudeAba = p[1] || "guia";
   if (p[0] === "cuidados") ui.cuidAba = p[1] || "tudo";
   if (p[0] === "album") ui.albumAba = p[1] || "meses";
@@ -2269,29 +2314,6 @@ function fixar(t, attr) {
 
 /* =================== PERFIL =================== */
 var modal = document.getElementById("modal");
-function openPerfil() {
-  var opts = "";
-  for (var i = 0; i <= 108; i++) opts += '<option value="' + i + '"' + (i === perfil.meses ? " selected" : "") + '>' + idadeTxt(i) + '</option>';
-  modal.innerHTML = '<form class="card" id="perfilForm"><h2>Sobre a bebê</h2>' +
-    '<div class="field"><label for="pNome">Nome</label><input id="pNome" type="text" maxlength="30" placeholder="Ex.: Liz" value="' + esc(perfil.nome) + '"></div>' +
-    '<div class="field"><label for="pNasc">Data de nascimento</label><input id="pNasc" type="date" value="' + esc(perfil.nasc) + '"><small>Com a data, a idade e a fase mudam sozinhas a cada mês.</small></div>' +
-    '<div class="field"><label for="pMeses">Ou escolha a idade</label><select id="pMeses">' + opts + '</select></div>' +
-    '<div class="field"><span style="font-weight:700">Cores do app</span><div class="radios">' + [["claro", "Claro"], ["escuro", "Escuro"], ["auto", "Igual ao celular"]].map(function (x) { return '<label class="chip"><input type="radio" name="ptema" value="' + x[0] + '"' + (load("tema", "claro") === x[0] ? ' checked' : '') + '>' + x[1] + '</label>'; }).join("") + '</div></div>' +
-    '<div class="row2"><button class="btn ghost" type="button" data-cancel>Cancelar</button><button class="btn" type="submit">Salvar</button></div></form>';
-  modal.hidden = false;
-  document.getElementById("pMeses").addEventListener("change", function () { document.getElementById("pNasc").value = ""; });
-  document.getElementById("perfilForm").addEventListener("submit", function (e) {
-    e.preventDefault();
-    perfil.nome = document.getElementById("pNome").value.trim();
-    perfil.nasc = document.getElementById("pNasc").value;
-    perfil.meses = parseInt(document.getElementById("pMeses").value, 10);
-    save("tema", (document.querySelector('input[name="ptema"]:checked') || {}).value || "claro"); aplicarTema();
-    save("perfil", perfil); ui.fase = null; ui.verMeses = null; ui.abertaF = null; ui.comoMes = null;
-    if (perfil.nasc) { var mc0 = marcoAtual(idadeMeses()); var idx0 = MARCOS.indexOf(mc0); save("celebrado", idx0 > 0 ? MARCOS[idx0 - 1] : 0); }
-    modal.hidden = true; render(); checarFesta();
-  });
-}
-
 function openNota(id, sobre) {
   var n = id ? notas.filter(function (x) { return x.id === id; })[0] : null;
   var tipo = n ? n.tipo : "nao";
@@ -2381,7 +2403,8 @@ var GUIA_GRUPOS = {
 var IR_AGORA = '<button class="btn ghost" type="button" data-agora>Ir para a idade de agora</button>';
 var SOS = '<a class="sos" href="tel:192"><span>Emergência? Ligue para o SAMU</span><b>192</b></a>';
 function guiaImg(g, cls) {
-  var f = fotoIA("guia-" + g.id);
+  var f = fotoIA("guia-" + g.id), des = !f && DES.cena(g.id);
+  if (des) return '<' + (cls === "ghero" ? 'figure' : 'span') + ' class="' + cls + ' cena">' + des + '</' + (cls === "ghero" ? 'figure' : 'span') + '>';
   return '<' + (cls === "ghero" ? 'figure' : 'span') + ' class="' + cls + ' ' + (f ? '' : g.tom) + '">' + (f ? '<img src="' + f + '" alt="" loading="lazy">' : ic(GUIA_IC[g.id] || g.ic)) + '</' + (cls === "ghero" ? 'figure' : 'span') + '>';
 }
 function gcards(grupo, ids) {
@@ -2398,12 +2421,14 @@ function gruposGuia(grupo, so) {
 var URGENTES = ["alerta", "engasgo"];
 function openGuia(grupo, id) {
   var g = GUIAS[grupo].filter(function (x) { return x.id === id; })[0]; if (!g) return;
-  var h = '<div class="wrap top"><button class="iconbtn" type="button" data-close aria-label="Voltar">' + ic("i-back") + '</button>' + BUSCA_TOPO + '</div><div class="wrap" style="display:grid;gap:18px">';
-  h += guiaImg(g, "ghero") + '<div class="rhead"><span class="tag ' + (g.tom === "no" ? "no" : "age") + '" style="justify-self:start">' + (grupo === "saude" ? "Saúde" : "Cuidados") + '</span><h1>' + g.t + '</h1><p class="lead">' + g.sub + '</p></div>';
+  var h = '<div class="wrap top"><button class="iconbtn" type="button" data-close aria-label="Voltar">' + ic("i-back") + '</button>' + (perfil.gravida ? "" : BUSCA_TOPO) + '</div><div class="wrap" style="display:grid;gap:18px">';
+  h += guiaImg(g, "ghero") + '<div class="rhead"><span class="tag ' + (g.tom === "no" ? "no" : "age") + '" style="justify-self:start">' + (grupo === "saude" ? "Saúde" : grupo === "gravidez" ? "Gravidez" : "Cuidados") + '</span><h1>' + g.t + '</h1><p class="lead">' + g.sub + '</p></div>';
   h += '<ul class="gsteps">' + g.p.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>';
   if (g.alerta) h += '<p class="warnbox" style="margin:0">' + g.alerta + '</p>';
+  if (g.mala) h += malaHTML();
+  if (g.id === "sono") h += '<button class="btn" type="button" data-ir="cuidados:sonecas">Ver a próxima soneca</button>';
   h += SOS;
-  h += '<p class="fonte">Informação geral, baseada na Caderneta da Criança (Ministério da Saúde) e na Sociedade Brasileira de Pediatria. Não substitui a consulta com o pediatra.</p></div>';
+  h += '<p class="fonte">' + (grupo === "gravidez" ? 'Informação geral, baseada na Caderneta Brasileira da Gestante (Ministério da Saúde). Não substitui o pré-natal.' : 'Informação geral, baseada na Caderneta da Criança (Ministério da Saúde) e na Sociedade Brasileira de Pediatria. Não substitui a consulta com o pediatra.') + '</p></div>';
   sheet.innerHTML = h; sheet.hidden = false; sheet.scrollTop = 0; document.body.style.overflow = "hidden"; sheet.dataset.tela = "guia";
 }
 
@@ -2508,7 +2533,7 @@ function viewPediatra() {
   var venc = ev.filter(function (e) { return e.data < hj && !e.ret; }), prox = ev.filter(function (e) { return e.data >= hj || e.ret; });
   var cartao = function (e) {
     if (!e.ret) return cartaoConsulta(e.c);
-    return '<article class="cons ret"><header><b>' + quandoTxt(e.data) + '</b><span class="tag warn">Retorno</span></header><ul><li>' + ic("i-steth") + '<span>' + (e.c.medico ? esc(e.c.medico) : "Pediatra") + ', retorno da consulta de ' + dataBR(e.c.data) + '</span></li></ul><div class="mact"><button class="pill" type="button" data-agret="' + e.c.id + '">' + ic("i-clock") + 'Colocar a hora</button></div></article>';
+    return '<article class="cons ret"><header><b>' + quandoTxt(e.data) + '</b><span class="tag warn">Retorno</span></header><ul><li>' + ic("i-steth") + '<span>' + (e.c.medico ? esc(e.c.medico) : perfil.gravida ? "Pré-natal" : "Pediatra") + ', retorno da consulta de ' + dataBR(e.c.data) + '</span></li></ul><div class="mact"><button class="pill" type="button" data-agret="' + e.c.id + '">' + ic("i-clock") + 'Colocar a hora</button></div></article>';
   };
   if (venc.length) h += '<section class="block"><h2>Já passou o dia</h2><p class="muted" style="margin:0">Toque em "Já fomos" ou em "Editar" para mudar a data.</p>' + venc.map(cartao).join("") + '</section>';
   h += '<section class="block"><h2>Próximas</h2>' + (prox.length ? prox.map(cartao).join("") : '<p class="empty">Nenhuma consulta marcada. Anote aqui o dia, a hora, o nome do médico e o retorno.</p>') + '</section>';
@@ -2527,7 +2552,7 @@ function editarConsulta(id, base) {
     '<div class="field"><label for="agRet">Data do retorno</label><input id="agRet" type="date" value="' + esc(c.retorno || "") + '"><small>Se o médico pediu para voltar. Pode deixar em branco e colocar depois.</small></div>' +
     '<div class="field"><label for="agLocal">Onde</label><input id="agLocal" type="text" maxlength="80" placeholder="Clínica, posto ou endereço" value="' + esc(c.local) + '"></div>' +
     '<div class="field"><label for="agTel">Telefone</label><input id="agTel" type="tel" maxlength="24" value="' + esc(c.tel) + '"></div>' +
-    '<div class="field"><label for="agMot">Motivo</label><input id="agMot" type="text" maxlength="80" placeholder="Ex.: consulta de 1 ano" value="' + esc(c.motivo) + '"></div>' +
+    '<div class="field"><label for="agMot">Motivo</label><input id="agMot" type="text" maxlength="80" placeholder="' + (perfil.gravida ? "Ex.: pré-natal, ultrassom" : "Ex.: consulta de 1 ano") + '" value="' + esc(c.motivo) + '"></div>' +
     '<div class="field"><label for="agObs">Perguntas e o que o médico disse</label><textarea id="agObs" rows="3" maxlength="1000">' + esc(c.obs) + '</textarea></div>' +
     '<p class="err" id="agErr" hidden></p>' + (novo ? '' : '<button class="btn ghost" type="button" data-agdel="' + c.id + '">' + (ui.agApagar === c.id ? 'Apagar mesmo? Toque de novo' : 'Apagar consulta') + '</button>') +
     '<div class="row2"><button class="btn ghost" type="button" data-cancel>Cancelar</button><button class="btn" type="submit">Salvar</button></div></form>';
@@ -2547,15 +2572,16 @@ function calendarioConsulta(id) {
   var c = lerAgenda().filter(function (x) { return x.id === id; })[0]; if (!c) return;
   var t = function (x) { return String(x || "").replace(/\\/g, "\\\\").replace(/([,;])/g, "\\$1").replace(/\r?\n/g, "\\n"); }, dia = c.data.replace(/-/g, ""), l = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BabyLi//PT-BR", "BEGIN:VEVENT", "UID:" + c.id + "@babyli", "DTSTAMP:" + new Date().toISOString().replace(/[-:]|\.\d+/g, "")];
   if (c.hora) l.push("DTSTART:" + dia + "T" + c.hora.replace(":", "") + "00", "DURATION:PT1H"); else l.push("DTSTART;VALUE=DATE:" + dia);
-  l.push("SUMMARY:" + t("Pediatra" + (perfil.nome ? " de " + perfil.nome : "") + (c.medico ? ": " + c.medico : ""))); if (c.local) l.push("LOCATION:" + t(c.local)); if (c.motivo) l.push("DESCRIPTION:" + t(c.motivo));
-  ["-P1D", "-PT2H"].forEach(function (a) { l.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Pediatra", "TRIGGER:" + a, "END:VALARM"); }); l.push("END:VEVENT", "END:VCALENDAR");
-  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([l.join("\r\n")], { type: "text/calendar" })); a.download = "pediatra-" + c.data + ".ics"; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
+  l.push("SUMMARY:" + t((perfil.gravida ? "Pré-natal" : "Pediatra") + (perfil.nome ? " de " + perfil.nome : "") + (c.medico ? ": " + c.medico : ""))); if (c.local) l.push("LOCATION:" + t(c.local)); if (c.motivo) l.push("DESCRIPTION:" + t(c.motivo));
+  ["-P1D", "-PT2H"].forEach(function (a) { l.push("BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Consulta", "TRIGGER:" + a, "END:VALARM"); }); l.push("END:VEVENT", "END:VCALENDAR");
+  var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([l.join("\r\n")], { type: "text/calendar" })); a.download = "consulta-" + c.data + ".ics"; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 4000);
 }
 
 function viewCuidados() {
   var aba = ui.cuidAba || "tudo";
-  var h = cabeca("i-hands", "Cuidados", "O dia a dia, do nascimento aos 4 anos.", subnav([["tudo", "Tudo"]].concat(subsDe("cuidados")), aba, "data-caba"));
-  return h + gruposGuia("cuidados", aba === "tudo" ? null : aba) + note();
+  var h = cabeca("i-hands", "Cuidados", aba === "sonecas" ? "Anote a hora e veja o próximo sono." : "O dia a dia, do nascimento aos 4 anos.", subnav([["tudo", "Tudo"]].concat(subsDe("cuidados")), aba, "data-caba"));
+  if (aba === "sonecas") return h + viewSonecas();
+  return h + (aba === "sono" || aba === "tudo" ? cardSono(true) : "") + gruposGuia("cuidados", aba === "tudo" ? null : aba) + note();
 }
 
 function pesoTxt(p) { return String(p).replace(".", ",") + " kg"; }
@@ -2578,9 +2604,15 @@ function viewEvolucao() {
   return h + '<p class="fonte">Cada criança cresce no seu ritmo. Mostre a evolução ao pediatra, que compara com as curvas da Caderneta.</p>';
 }
 
+function copiaHTML() {
+  var h = '<section class="block"><h2>Cópia de segurança</h2><p class="muted" style="margin:0">As fotos e anotações de toda a família ficam só neste celular. Faça uma cópia de vez em quando e guarde no Google Drive, no iCloud ou no computador. Se trocar de celular, é só restaurar.</p>' +
+      '<button class="btn" type="button" data-backup>Baixar cópia de segurança</button><label class="btn ghost" for="restaurar" style="text-align:center">Restaurar uma cópia</label><input type="file" id="restaurar" accept="application/json,.json" hidden><p class="muted" id="bkMsg" style="margin:0" aria-live="polite">' + (ui.bkMsg || '') + '</p>' +
+      '<p class="fonte">A cópia funciona no app instalado ou no site do BabyLi. Na prévia do Claude o download fica bloqueado.</p></section>';
+  ui.bkMsg = ""; return h;
+}
 function viewAlbum() {
   var aba = ui.albumAba || "meses", m = idadeMeses(), n = nascDate();
-  var h = cabeca("i-camera", "Álbum" + (perfil.nome ? " de " + esc(perfil.nome) : ""), "Fica guardado só neste celular.", subnav(subsDe("album"), aba, "data-aaba"));
+  var h = cabeca("i-camera", "Álbum" + (perfil.nome ? " de " + esc(perfil.nome) : ""), "Fica guardado só neste celular.", subnav(subsDe("album").concat(barrigas().length ? [["barriga", "Gravidez"]] : []), aba, "data-aaba"));
   if (albErro) h += '<p class="warnbox" style="margin:0">' + albErro + '</p>';
   if (!albPronto) return h + '<p class="empty">Abrindo o álbum…</p>';
   if (aba === "meses") {
@@ -2593,6 +2625,8 @@ function viewAlbum() {
       h += '<button class="mtile' + (i === m ? ' now' : '') + (fut && !(a && a.foto) ? ' futuro' : '') + '" type="button" data-mes="' + i + '"><span class="ph">' + (a && a.foto ? '<img src="' + a.foto + '" alt="Foto de ' + mesTitulo(i) + '">' : ic("i-camera")) + '</span><span class="lb"><b>' + mesTitulo(i) + '</b><small>' + (n ? fmtData(addMeses(n, i)) : (a && a.foto ? 'com foto' : 'sem foto')) + '</small>' + (a && a.peso ? '<small class="kg">' + pesoTxt(a.peso) + '</small>' : a && a.foto && i >= 12 ? '<small class="kg falta">pôr o peso</small>' : '') + '</span></button>';
     }
     h += '</div>';
+  } else if (aba === "barriga") {
+    h += gradeBarriga(barrigas(), -1);
   } else if (aba === "evolucao") {
     h += viewEvolucao();
   } else if (aba === "primeiras") {
@@ -2611,10 +2645,7 @@ function viewAlbum() {
       '<dl><dt>Nome</dt><dd>' + esc(perfil.nome || b.nome || "—") + '</dd><dt>Nasceu em</dt><dd>' + (perfil.nasc ? dataBR(perfil.nasc) : "—") + (b.hora ? ' às ' + esc(b.hora) : '') + '</dd><dt>Onde</dt><dd>' + esc(b.local || "—") + '</dd><dt>Peso</dt><dd>' + (b.peso ? esc(b.peso) + ' kg' : '—') + '</dd><dt>Altura</dt><dd>' + (b.altura ? esc(b.altura) + ' cm' : '—') + '</dd></dl>' +
       (b.nota ? '<p style="margin:0;white-space:pre-wrap">' + esc(b.nota) + '</p>' : '') + '<button class="btn" type="button" data-editnasc>' + (b.foto || b.local ? 'Editar' : 'Preencher o nascimento') + '</button></section>';
   } else {
-    h += '<section class="block"><h2>Cópia de segurança</h2><p class="muted" style="margin:0">As fotos e anotações ficam só neste celular. Faça uma cópia de vez em quando e guarde no Google Drive, no iCloud ou no computador. Se trocar de celular, é só restaurar.</p>' +
-      '<button class="btn" type="button" data-backup>Baixar cópia de segurança</button><label class="btn ghost" for="restaurar" style="text-align:center">Restaurar uma cópia</label><input type="file" id="restaurar" accept="application/json,.json" hidden><p class="muted" id="bkMsg" style="margin:0" aria-live="polite">' + (ui.bkMsg || '') + '</p>' +
-      '<p class="fonte">A cópia funciona no app instalado ou no site do BabyLi. Na prévia do Claude o download fica bloqueado.</p></section>';
-    ui.bkMsg = "";
+    h += copiaHTML();
   }
   return h;
 }
@@ -2692,10 +2723,11 @@ document.addEventListener("submit", function (e) {
 });
 
 /* ---------- cópia de segurança ---------- */
-function fazerBackup() {
+function fazerBackup() { albTudo().catch(function () { return []; }).then(baixarCopia); }
+function baixarCopia(fotos) {
   var ls = {};
   try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf("babyli:") === 0) ls[k] = localStorage.getItem(k); } } catch (e) {}
-  var dados = { app: "BabyLi", versao: 1, criado: new Date().toISOString(), localStorage: ls, album: Object.keys(ALB).map(function (k) { return ALB[k]; }) };
+  var dados = { app: "BabyLi", versao: 2, criado: new Date().toISOString(), localStorage: ls, album: fotos };
   try {
     var blob = new Blob([JSON.stringify(dados)], { type: "application/json" }), a = document.createElement("a");
     a.href = URL.createObjectURL(blob); a.download = "babyli-copia-" + hojeISO() + ".json";
@@ -2704,6 +2736,7 @@ function fazerBackup() {
   } catch (e) { ui.bkMsg = "Não consegui baixar aqui. Abra o app instalado e tente de novo."; }
   render();
 }
+function avisoBoas() { var x = document.querySelector("#boas #bkMsg"); if (x) x.textContent = ui.bkMsg; }
 function restaurarBackup(file) {
   var rd = new FileReader();
   rd.onload = function () {
@@ -2711,8 +2744,9 @@ function restaurarBackup(file) {
       var d = JSON.parse(rd.result);
       if (d.app !== "BabyLi") throw new Error("arquivo");
       Object.keys(d.localStorage || {}).forEach(function (k) { try { localStorage.setItem(k, d.localStorage[k]); } catch (e) {} });
-      Promise.all((d.album || []).map(albSalvar)).then(function () { ui.bkMsg = "Cópia restaurada. Recarregando…"; render(); setTimeout(function () { location.reload(); }, 800); });
-    } catch (e) { ui.bkMsg = "Esse arquivo não é uma cópia do BabyLi."; render(); }
+      if (!(d.localStorage || {})["babyli:filhos"]) { filhos = ["1"]; save("filhos", filhos); save("ativo", "1"); }
+      Promise.all((d.album || []).map(albPor)).then(function () { ui.bkMsg = "Cópia restaurada. Recarregando…"; render(); avisoBoas(); setTimeout(function () { location.reload(); }, 800); });
+    } catch (e) { ui.bkMsg = "Esse arquivo não é uma cópia do BabyLi."; render(); avisoBoas(); }
   };
   rd.readAsText(file);
 }
@@ -2722,10 +2756,12 @@ var tab = "inicio";
 function render() {
   var m = idadeMeses();
   var a = Math.floor(m / 12), r = m % 12;
-  var idd = m === 0 ? "recém-nascida" : m < 12 ? idadeTxt(m) : a + (a === 1 ? " ano" : " anos") + (r ? " e " + r + "m" : "");
-  document.getElementById("ageLabel").innerHTML = '<b>' + esc(perfil.nome || "Perfil") + '</b><small>' + idd + '</small>';
-  document.getElementById("ageBtn").setAttribute("aria-label", "Perfil: " + (perfil.nome ? perfil.nome + ", " : "") + idd + ". Mudar nome, idade e cores");
-  var html = tab === "saude" ? viewSaude() : tab === "cuidados" ? viewCuidados() : tab === "album" ? viewAlbum() : tab === "semana" ? viewSemana() : tab === "receitas" ? viewReceitas() : tab === "pode" ? viewPode() : tab === "fases" ? viewFases() : tab === "notas" ? viewNotas() : viewInicio();
+  var gv = perfil.gravida, idd = gv ? gest().s + (gest().s === 1 ? " semana" : " semanas") : m === 0 ? (perfil.sexo === "m" ? "recém-nascido" : "recém-nascida") : m < 12 ? idadeTxt(m) : a + (a === 1 ? " ano" : " anos") + (r ? " e " + r + "m" : "");
+  document.getElementById("ageLabel").innerHTML = '<b>' + esc(perfil.nome || (gv ? "Gravidez" : "Perfil")) + '</b><small>' + idd + '</small>';
+  document.getElementById("ageBtn").setAttribute("aria-label", "Perfil: " + (perfil.nome ? perfil.nome + ", " : "") + idd + ". Trocar de filho, adicionar ou editar");
+  document.querySelector(".topacts [data-busca]").hidden = !!gv;
+  document.querySelector('.nav [data-tab="comer"]').innerHTML = ic(gv ? "i-baby" : "i-bowl") + (gv ? "Semanas" : "Alimentação");
+  var html = gv ? (tab === "inicio" ? faixaFilhos() : "") + viewGravidez(tab) : tab === "saude" ? viewSaude() : tab === "cuidados" ? viewCuidados() : tab === "album" ? viewAlbum() : tab === "semana" ? viewSemana() : tab === "receitas" ? viewReceitas() : tab === "pode" ? viewPode() : tab === "fases" ? viewFases() : tab === "notas" ? viewNotas() : viewInicio();
   app.innerHTML = '<section class="view">' + html + '</section>';
   document.querySelectorAll(".nav button").forEach(function (b) { b.setAttribute("aria-current", b.dataset.tab === (GRUPO[tab] || tab) ? "page" : "false"); });
   bindInputs(); renderInstall();
@@ -2734,6 +2770,7 @@ function go(t, keepScroll) {
   if (t === "salvas") t = "notas";
   if (t === "comer") t = ui.ultimoComer || "semana";
   if (GRUPO[t]) ui.ultimoComer = t;
+  if (perfil.gravida && GRUPO[t]) { t = "semana"; ui.gSem = null; }
   tab = TABS.indexOf(t) >= 0 ? t : "inicio";
   if (location.hash !== "#" + tab) { try { history.replaceState(null, "", "#" + tab); } catch (e) { location.hash = tab; } }
   render(); if (!keepScroll) window.scrollTo(0, 0);
@@ -2826,7 +2863,7 @@ document.addEventListener("click", function (e) {
   if (d.novasemana !== undefined) {
     var ps2 = planoState(); ps2.st = { seed: ps2.st.seed + 1, trocas: {} }; ps2.all[ps2.id] = ps2.st; save("plano", ps2.all); return render();
   }
-  if (t.id === "ageBtn" || t.id === "ageBtn2") return openPerfil();
+  if (t.id === "ageBtn" || t.id === "ageBtn2") return openFamilia();
   if (t.id === "installBtn") return doInstall();
 });
 document.addEventListener("change", function (e) {
@@ -2907,6 +2944,8 @@ function renderInstall() {
 function doInstall() { if (!deferredPrompt) return; deferredPrompt.prompt(); deferredPrompt.userChoice.finally(function () { deferredPrompt = null; render(); }); }
 window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredPrompt = e; if (tab === "inicio") renderInstall(); });
 
+new MutationObserver(function (l) { l.forEach(function (x) { x.addedNodes.forEach(function (n) { if (n.nodeType === 1) ajustarGenero(n); }); }); }).observe(document.body, { childList: true, subtree: true });
+if (!filhos.length) boasVindas(false); else if (!lerBruto("filhos", null)) save("filhos", filhos);
 go((location.hash || "").slice(1) || "inicio", true);
 albCarregar().then(function () { if (sheet.hidden && modal.hidden) keepRender(); });
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
