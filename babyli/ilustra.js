@@ -148,14 +148,10 @@ var IL = (function () {
       '<ellipse cx="60" cy="38" rx="40" ry="8" fill="' + (fundo || "var(--il-plate-in)") + '" stroke="var(--il-rim)" stroke-width="1.4"/>',
       frente: '<path d="M20.5 38.6 Q60 52 99.5 38.6" stroke="var(--il-plate)" stroke-width="2.4" fill="none"/><path d="M20 39 Q60 53 100 39" stroke="var(--il-rim)" stroke-width="1" fill="none"/>' };
   }
-  function etiqueta(t) {
-    var w = n1(t.length * 3.55 + 10);
-    return '<rect x="7" y="4" width="' + w + '" height="11" rx="5.5" fill="var(--il-tag)"/><text x="12" y="11.9" font-size="6.6" font-family="Nunito, sans-serif" font-weight="800" fill="var(--il-tag-ink)">' + t + '</text>';
-  }
   function regua() {
-    var o = '<rect x="15" y="78" width="' + (8 * CM + 2) + '" height="8" rx="2" fill="var(--il-ruler)"/>';
-    for (var i = 0; i <= 8; i++) o += '<path d="M' + (16 + i * CM) + ' 78 v' + (i % 2 ? 2.6 : 4) + '" stroke="var(--il-ink)" stroke-width=".7"/>';
-    return o + '<text x="' + (17 + 8 * CM + 3) + '" y="85.2" font-size="5.6" font-family="Nunito, sans-serif" font-weight="800" fill="var(--il-ink)">cm</text>';
+    var o = '<rect x="5" y="77" width="' + (8 * CM + 2) + '" height="9" rx="2" fill="var(--il-ruler)"/>';
+    for (var i = 0; i <= 8; i++) o += '<path d="M' + (6 + i * CM) + ' 77 v' + (i % 2 ? 2.6 : 4) + '" stroke="var(--il-ink)" stroke-width=".7"/>';
+    return o + '<text x="' + (7 + 8 * CM + 3) + '" y="86" font-size="10" font-family="Figtree, system-ui, sans-serif" font-weight="700" fill="var(--il-ink)">cm</text>';
   }
 
   /* ---------- como cortar para bebês (6 a 12 meses) ---------- */
@@ -178,11 +174,11 @@ var IL = (function () {
     { k: "macarrao", nome: "Macarrão", cor: "#f2c75c", e: [[6, "macarrao_peq", "Pequeno, bem cozido e amassado"], [10, "parafuso", "Parafuso ou penne macio, cortado ao meio"]] }
   ];
   function etapa(c, m) { var e = c.e[0]; c.e.forEach(function (x) { if (m >= x[0]) e = x; }); return e; }
+  function medida(c, m) { return F[etapa(c, m)[1]].t || ""; }
   function corteSVG(c, m, cls) {
     var e = etapa(c, m), R = rnd(hash(c.k + e[1])), f = F[e[1]], o = '<rect width="120" height="90" fill="var(--il-bg)"/>';
     if (f.v === "t") o += tabua() + f.d(c.cor, R) + regua();
     else { var tg = tigelinha(); o += tg.atras + f.d(c.cor, R) + tg.frente; }
-    if (f.t) o += etiqueta(f.t);
     return '<svg viewBox="0 0 120 90" class="' + (cls || "") + '" role="img" aria-label="' + c.nome + ': ' + e[2] + '">' + o + '</svg>';
   }
 
@@ -232,11 +228,10 @@ var IL = (function () {
   }
 
   /* ---------- ilustração da receita ---------- */
-  var FUNDO = { almoco: "var(--pumpkin-soft)", cafe: "var(--warn-soft)", lanche: "var(--ok-soft)", fruta: "var(--beet-soft)", bebida: "var(--ok-soft)", sobremesa: "var(--beet-soft)" };
   function receita(r) {
     var R = rnd(hash(r.n)), itens = achar(r), m = r.f, nm = r.n.toLowerCase(), o = "";
     var cor1 = (itens[0] && itens[0].cor) || "#f2c94c", cor2 = (itens[1] && itens[1].cor) || sh(cor1, -.15);
-    o += '<rect width="120" height="90" fill="' + FUNDO[r.t] + '"/>' + toalha(R);
+    o += '<rect width="120" height="90" fill="var(--il-bg)"/>' + toalha(R);
     if (r.t === "bebida") {
       var liq = /vitamina|leite|shake|chocolate|smoothie|iogurte/.test(nm) ? sh(cor1, .55) : /agua|água/.test(nm) ? "#d9eef7" : cor1;
       if (/chocolate|cacau/.test(nm)) liq = "#8a5a3c";
@@ -340,5 +335,5 @@ var IL = (function () {
   }
   function wrap(o, r) { return '<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração: ' + r.n.replace(/"/g, "") + '">' + o + '</svg>'; }
 
-  return { receita: receita, CORTE: CORTE, corteSVG: corteSVG, etapa: etapa, achar: achar };
+  return { receita: receita, CORTE: CORTE, corteSVG: corteSVG, medida: medida, etapa: etapa, achar: achar };
 })();
