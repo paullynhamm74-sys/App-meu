@@ -11,8 +11,10 @@ for nome in re.findall(r'<script src="([a-z]+\.js)"></script>', s[:s.index("<!--
     if nome == "imagens.js" and '"' in corpo.split("=", 1)[1]:
         corpo = "var IMAGENS = {};\n"  # a prévia não carrega as fotos (ficam no site)
     if nome == "abertura.js":  # na prévia, as fotos da abertura vão dentro da página
-        fotos = ",".join('%s:"data:image/webp;base64,%s"' % (k, base64.b64encode(open(os.path.join(RAIZ, "img", "abertura-%s.webp" % k), "rb").read()).decode()) for k in ("sentada", "engatinha", "seria", "feliz"))
-        corpo = "window.ABERTURA_IMG={" + fotos + "};\n" + corpo
+        def dado(k, arq, tipo):
+            return '%s:"data:%s;base64,%s"' % (k, tipo, base64.b64encode(open(os.path.join(RAIZ, arq), "rb").read()).decode())
+        midia = [dado(k, "img/abertura-%s.webp" % k, "image/webp") for k in ("engatinha", "sentada", "riso")] + [dado(k, "som/%s.mp3" % k, "audio/mpeg") for k in ("risada", "nome")]
+        corpo = "window.ABERTURA_MIDIA={" + ",".join(midia) + "};\n" + corpo
     scripts += "<script>\n" + corpo + "\n</script>\n"
 corte = app.index("</style>") + len("</style>")
 cabeca, corpo = app[:corte], app[corte:]
