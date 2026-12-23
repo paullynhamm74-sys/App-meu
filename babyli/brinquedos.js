@@ -75,7 +75,7 @@ function faixaB(m) { var r = FAIXAS_B[0]; FAIXAS_B.forEach(function (f) { if (m 
 function brinqDa(f) { return BRINQ.filter(function (b) { return b[2] < f.ate && (b[3] >= 99 || b[3] > f.id); }).sort(function (a, b) { return b[2] - a[2]; }); }
 function brinqNao(f) { return BRINQ_NAO.filter(function (b) { return b[2] > f.id; }); }
 function fotoB(id) { var c = window.BRINQ_CREDITOS && BRINQ_CREDITOS[id]; if (!c) return ""; return (window.BRINQ_FOTOS && BRINQ_FOTOS[id]) || "img/brinq/" + id + ".webp"; }
-function imgB(id, cls) { var f = fotoB(id); return '<span class="' + cls + '">' + (f ? '<img src="' + f + '" alt="" loading="lazy">' : ic("i-blocks")) + '</span>'; }
+function imgB(id, cls) { var f = fotoB(id), d = !f && window.BRINQ_DESENHOS && BRINQ_DESENHOS[id]; if (d) return '<span class="' + cls + ' cena">' + d + '</span>'; return '<span class="' + cls + '">' + (f ? '<img src="' + f + '" alt="" loading="lazy">' : ic("i-blocks")) + '</span>'; }
 function evitarTxt(m) { return m >= 999 ? "Evitar" : "Só depois de " + (m / 12) + " anos"; }
 function cartaoB(b, nao) { return '<button class="gcard bcard" type="button" data-x="brinq:' + b[0] + '">' + imgB(b[0], "gimg") + '<span class="gt"><b>' + b[1] + '</b><small>' + (nao ? b[3] : b[4]) + '</small><span class="tag ' + (nao ? "no" : "ok") + '">' + (nao ? evitarTxt(b[2]) : "Pode") + '</span></span></button>'; }
 function viewBrinquedos() {
@@ -100,7 +100,7 @@ function openBrinq(id) {
 }
 function openCreditosB() {
   var c = window.BRINQ_CREDITOS || {}, t = {}; BRINQ.concat(BRINQ_NAO).forEach(function (b) { t[b[0]] = b[1]; });
-  folha('<div class="rhead"><h1>De quem são as fotos</h1><p class="lead">Fotos de uso livre do Wikimedia Commons, recortadas e reduzidas. Obrigada a quem fotografou.</p></div><div class="list">' + Object.keys(c).filter(function (k) { return t[k]; }).map(function (k) { return '<div class="cred"><b>' + t[k] + '</b>' + creditoB(k) + '</div>'; }).join("") + '</div>', "brinq");
+  folha('<div class="rhead"><h1>De quem são as fotos</h1><p class="lead">Fotos de uso livre do Wikimedia Commons, recortadas e reduzidas. Obrigada a quem fotografou. Os desenhos foram feitos para o app.</p></div><div class="list">' + Object.keys(c).filter(function (k) { return t[k]; }).map(function (k) { return '<div class="cred"><b>' + t[k] + '</b>' + creditoB(k) + '</div>'; }).join("") + '</div>', "brinq");
 }
 document.addEventListener("click", function (e) {
   var b = e.target.closest("[data-x]"); if (!b) return; var p = b.dataset.x.split(":");

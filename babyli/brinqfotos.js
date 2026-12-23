@@ -36,5 +36,12 @@ window.BRINQ_CREDITOS = {
   slime: ["Red and Blue slimes.jpg", "Alessandro e Damiano", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Red_and_Blue_slimes.jpg"],
   balao: ["Toy Balloons, Helium Balloons in the sky.jpg", "Conrad 7", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Toy_Balloons,_Helium_Balloons_in_the_sky.jpg"],
   trampolim: ["OutdoorTrampoline.png", "Hans", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:OutdoorTrampoline.png"],
-  boia: ["Inflatable armbands.jpg", "Donmul627 D.Mul", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Inflatable_armbands.jpg"]
+  boia: ["Inflatable armbands.jpg", "Donmul627 D.Mul", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:Inflatable_armbands.jpg"],
+  argolas: ["Child toy rings.jpg", "Magnolia677", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Child_toy_rings.jpg"],
+  copos: ["Kiddicraft plastic toys (12251396686).jpg", "Studio Alijn", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Kiddicraft_plastic_toys_(12251396686).jpg"],
+  imas: ["NeoCube.jpg", "XRDoDRX (talk)", "CC BY-SA 3.0", "https://creativecommons.org/licenses/by-sa/3.0", "https://commons.wikimedia.org/wiki/File:NeoCube.jpg"],
+  xilofone: ["Rainbow Xylophone Or Glockenspiel.jpg", "Manjeshwari poet mysore", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Rainbow_Xylophone_Or_Glockenspiel.jpg"],
+  lapis: ["Green crayon 03.jpg", "Oto Zapletal", "CC BY 4.0", "https://creativecommons.org/licenses/by/4.0", "https://commons.wikimedia.org/wiki/File:Green_crayon_03.jpg"],
+  tinta: ["Multicolored tempera paints.jpg", "Joyful spherical creature", "CC BY-SA 4.0", "https://creativecommons.org/licenses/by-sa/4.0", "https://commons.wikimedia.org/wiki/File:Multicolored_tempera_paints.jpg"],
+  labirinto: ["Bead roller coaster.jpg", "Mvolz", "CC0", "http://creativecommons.org/publicdomain/zero/1.0/deed.en", "https://commons.wikimedia.org/wiki/File:Bead_roller_coaster.jpg"]
 };
