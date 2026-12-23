@@ -1,10 +1,11 @@
 // BabyLi Papinha: funciona offline depois da primeira abertura
-var CACHE = "babyli-v22";
-var FILES = ["./", "./index.html", "./manifest.webmanifest", "./receitas.js", "./ilustra.js", "./saude.js", "./imagens.js", "./abertura.js", "./desenhos.js", "./sono.js", "./gravidez.js", "./familia.js",
+var CACHE = "babyli-v23";
+var FILES = ["./", "./index.html", "./manifest.webmanifest", "./receitas.js", "./ilustra.js", "./saude.js", "./imagens.js", "./abertura.js", "./desenhos.js", "./sono.js", "./gravidez.js", "./familia.js", "./brinqfotos.js", "./brinquedos.js", "./gravidapode.js",
   "./img/abertura-engatinha.webp", "./img/abertura-sentada.webp", "./img/abertura-riso.webp", "./som/risada.mp3", "./som/magia.mp3",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/icon-maskable-512.png", "./icons/apple-touch-icon.png"];
+var FOTOS = ["./img/brinq/bambole.webp", "./img/brinq/blocos.webp", "./img/brinq/bola.webp", "./img/brinq/boneca.webp", "./img/brinq/carrinho.webp", "./img/brinq/chocalho.webp", "./img/brinq/duplo.webp", "./img/brinq/encaixe.webp", "./img/brinq/equilibrio.webp", "./img/brinq/fantoche.webp", "./img/brinq/giz.webp", "./img/brinq/lego.webp", "./img/brinq/livrocartao.webp", "./img/brinq/massinha.webp", "./img/brinq/memoria.webp", "./img/brinq/panelinhas.webp", "./img/brinq/patinete.webp", "./img/brinq/pinos.webp", "./img/brinq/tabuleiro.webp"];
 self.addEventListener("install", function (e) {
-  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES.map(function (f) { return new Request(f, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); }));
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(FILES.concat(FOTOS).map(function (f) { return new Request(f, { cache: "reload" }); })); }).then(function () { return self.skipWaiting(); }));
 });
 self.addEventListener("activate", function (e) {
   e.waitUntil(caches.keys().then(function (keys) {

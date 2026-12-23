@@ -20,6 +20,9 @@
 <script src="sono.js"></script>
 <script src="gravidez.js"></script>
 <script src="familia.js"></script>
+<script src="brinqfotos.js"></script>
+<script src="brinquedos.js"></script>
+<script src="gravidapode.js"></script>
 <!--APP-START-->
 <title>BabyLi Papinha</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -825,6 +828,25 @@ a.sos { text-decoration: none; }
 .semanas { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 8px; } .semb { position: relative; border: 1.5px solid var(--line); background: var(--surface); border-radius: 14px; padding: 6px 4px; display: grid; justify-items: center; min-height: 68px; } .semb svg { width: 38px; height: 38px; display: block; } .semb[aria-pressed="true"] { background: var(--beet-soft); border-color: var(--beet); } .semb.atual::after { content: ""; position: absolute; top: -4px; right: -3px; width: 13px; height: 13px; border-radius: 50%; background: var(--beet); border: 2.5px solid var(--bg); }
 .linha.solta { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); } .linha.solta.alerta { background: var(--no-soft); border-color: transparent; }
 .alg { margin: 0; padding: 4px 16px 4px 34px; background: var(--surface); border-radius: var(--r-lg); } .alg li { padding: 8px 0; } .alg li::marker { color: var(--no); }
+/* brinquedos e pode ou não pode na gravidez */
+.bcard .gimg { aspect-ratio: 1; background: #fff; }
+.bcard small { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.bcard .tag { justify-self: start; margin-top: 4px; }
+.gcards .bcard:last-child:nth-child(odd) { grid-column: auto; grid-template-columns: none; grid-template-rows: auto 1fr; align-items: start; }
+.seg button small { margin-left: 6px; }
+span.ghero { display: grid; } span.ghero:has(img) { background: #fff; }
+span.ghero img { display: block; width: 100%; max-height: 340px; object-fit: cover; }
+.cred { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-md); padding: 12px 14px; } .cred .fonte { margin: 4px 0 0; }
+.pgbusca { position: relative; } .pgbusca svg { position: absolute; left: 14px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--muted); }
+.pgbusca input { width: 100%; min-height: 50px; padding: 10px 14px 10px 44px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: inherit; font: inherit; font-size: 1rem; }
+.pgf { display: flex; flex-wrap: wrap; gap: 8px; }
+.pgf button { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--line-strong); background: var(--surface); color: inherit; font-weight: 800; }
+.pgf .ok { color: var(--ok); } .pgf .warn { color: var(--warn); } .pgf .no { color: var(--no); }
+.pgf button[aria-pressed="true"] { border-color: currentColor; background: var(--beet-soft); } .pgf .ok[aria-pressed="true"] { background: var(--ok-soft); } .pgf .warn[aria-pressed="true"] { background: var(--warn-soft); } .pgf .no[aria-pressed="true"] { background: var(--no-soft); }
+#pgLista { display: grid; gap: 22px; } .pgl { display: grid; gap: 8px; }
+.pgi { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: start; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--ok); border-radius: var(--r-md); padding: 12px 12px 12px 14px; }
+.pgi.warn { border-left-color: var(--warn); } .pgi.no { border-left-color: var(--no); }
+.pgi > div { display: contents; } .pgi b { grid-column: 1; } .pgi .tag { grid-column: 2; grid-row: 1; } .pgi small { grid-column: 1 / -1; margin-top: -6px; color: var(--muted); font-size: .92rem; line-height: 1.45; }
 </style>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -1691,6 +1713,7 @@ var MAPA = [
     ["cuidados:sono", "Dormir e mamar", "Sono, amamentação e cólica", "i-moon", "berço peito leite choro"],
     ["cuidados:higiene", "Higiene", "Banho, fralda, umbigo e unhas", "i-bath", "limpeza desfralde nariz orelha assadura"],
     ["cuidados:seguranca", "Segurança", "Em casa, no carro e no sol", "i-shield", "queda cadeirinha tomada piscina"],
+    ["cuidados:brinquedos", "Brinquedos", "O que pode e o que não pode, por idade", "i-blocks", "brincar brinquedo chocalho mordedor andador boneca bola perigoso inmetro presente"],
     ["cuidados:brincar", "Brincar e telas", "Estímulos e tempo de tela", "i-blocks", "celular tv brinquedo"]] },
   { tab: "album", nome: "Álbum", ic: "i-camera", itens: [
     ["album:meses", "Mês a mês", "Foto e peso de cada mês, até 8 anos", "i-camera", "fotos mesversário peso"],
@@ -2223,6 +2246,8 @@ function indice() {
   ATALHOS.forEach(function (x) { add("tela", x[1], x[2], x[4], { a: 'data-ir="' + x[0] + '"', i: x[3] }); });
   ["saude", "cuidados"].forEach(function (g) { GUIAS[g].forEach(function (x) { add(g, x.t, x.sub, x.p.join(" ") + " " + (x.alerta || ""), { a: 'data-guia="' + g + ":" + x.id + '"', i: GUIA_IC[x.id] || x.ic, c: x.tom === "no" ? "no" : "" }); }); });
   [[VACINAS, "posto", "sus"], [VACINAS_PART, "particular", "part"]].forEach(function (l) { l[0].forEach(function (v) { v.doses.forEach(function (d) { if (l[1] === "particular" && d[3]) return; add("vacina", d[1], v.idade + ", " + d[2] + " · " + l[1], "vacina " + l[1], { a: 'data-ir="saude:vacinas:vac=' + idDose(d) + ':' + l[2] + '"', i: "i-syringe" }); }); }); });
+  BRINQ.forEach(function (b) { add("cuidados", b[1], "Brinquedo · pode", "brinquedo brincar " + b[4], { a: 'data-x="brinq:' + b[0] + '"', i: "i-blocks" }); });
+  BRINQ_NAO.forEach(function (b) { add("cuidados", b[1], "Brinquedo · " + evitarTxt(b[2]).toLowerCase(), "brinquedo perigo " + b[3], { a: 'data-x="brinq:' + b[0] + '"', i: "i-alert", c: "no" }); });
   CONSULTAS.forEach(function (c) { add("consulta", "Consulta: " + c.nome, c.txt, "pediatra", { a: 'data-ir="saude:consultas:cons=' + c.k + '"', i: "i-steth" }); });
   MARCOS_DEV.forEach(function (g) { g.itens.forEach(function (x, i) { add("marco", x, "Por volta de " + aPartir(g.m), "", { a: 'data-ir="saude:desenvolvimento:marco=' + g.m + "-" + i + '"', i: "i-steps" }); }); });
   PRIMEIRAS.forEach(function (x, i) { add("album", x, "Guardar foto e data", "", { a: 'data-ir="album:primeiras:pv=pv-' + i + '"', i: "i-star" }); });
@@ -2426,6 +2451,8 @@ function openGuia(grupo, id) {
   h += '<ul class="gsteps">' + g.p.map(function (x) { return '<li>' + x + '</li>'; }).join("") + '</ul>';
   if (g.alerta) h += '<p class="warnbox" style="margin:0">' + g.alerta + '</p>';
   if (g.mala) h += malaHTML();
+  if (g.id === "brincar") h += '<button class="btn" type="button" data-ir="cuidados:brinquedos">Ver brinquedos para cada idade</button>';
+  var pg = { gcomer: ["comer", "Ver o que pode comer e beber"], gmover: ["mexer", "Ver os exercícios que pode fazer"] }[g.id]; if (pg) h += '<button class="btn" type="button" data-x="pg:' + pg[0] + '">' + pg[1] + '</button>';
   if (g.id === "sono") h += '<button class="btn" type="button" data-ir="cuidados:sonecas">Ver a próxima soneca</button>';
   h += SOS;
   h += '<p class="fonte">' + (grupo === "gravidez" ? 'Informação geral, baseada na Caderneta Brasileira da Gestante (Ministério da Saúde). Não substitui o pré-natal.' : 'Informação geral, baseada na Caderneta da Criança (Ministério da Saúde) e na Sociedade Brasileira de Pediatria. Não substitui a consulta com o pediatra.') + '</p></div>';
@@ -2579,8 +2606,9 @@ function calendarioConsulta(id) {
 
 function viewCuidados() {
   var aba = ui.cuidAba || "tudo";
-  var h = cabeca("i-hands", "Cuidados", aba === "sonecas" ? "Anote a hora e veja o próximo sono." : "O dia a dia, do nascimento aos 4 anos.", subnav([["tudo", "Tudo"]].concat(subsDe("cuidados")), aba, "data-caba"));
+  var h = cabeca("i-hands", "Cuidados", aba === "sonecas" ? "Anote a hora e veja o próximo sono." : aba === "brinquedos" ? "O que pode e o que não pode, em cada idade." : "O dia a dia, do nascimento aos 4 anos.", subnav([["tudo", "Tudo"]].concat(subsDe("cuidados")), aba, "data-caba"));
   if (aba === "sonecas") return h + viewSonecas();
+  if (aba === "brinquedos") return h + viewBrinquedos();
   return h + (aba === "sono" || aba === "tudo" ? cardSono(true) : "") + gruposGuia("cuidados", aba === "tudo" ? null : aba) + note();
 }
 

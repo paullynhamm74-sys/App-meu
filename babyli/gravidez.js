@@ -82,7 +82,7 @@ function notaG() { return '<p class="note"><b>Importante:</b> informações gera
 function viewGravidez(t) {
   var g = gest(), s = Math.min(41, Math.max(4, g.s)), nome = perfil.nome ? esc(perfil.nome) : "o bebê", h;
   if (t === "saude") return saudeG(g);
-  if (t === "cuidados") return cabeca("i-hands", "Cuidados", "Para você viver bem a gravidez.") + '<section class="block">' + gcards("gravidez") + '</section>' + notaG();
+  if (t === "cuidados") return viewCuidadosG();
   if (t === "album") return albumG(g);
   if (t !== "inicio") {
     var v = ui.gSem || s, op = ""; for (var i = 4; i <= 41; i++) op += '<button class="semb' + (i === s ? ' atual' : '') + '" type="button" data-x="gsem:' + i + '" aria-pressed="' + (i === v) + '" aria-label="Semana ' + i + '"><span>' + DES.fruta(SEMANAS[i][0]) + '</span><b>' + i + '</b></button>';

@@ -15,6 +15,10 @@ for nome in re.findall(r'<script src="([a-z]+\.js)"></script>', s[:s.index("<!--
             return '%s:"data:%s;base64,%s"' % (k, tipo, base64.b64encode(open(os.path.join(RAIZ, arq), "rb").read()).decode())
         midia = [dado(k, "img/abertura-%s.webp" % k, "image/webp") for k in ("engatinha", "sentada", "riso")] + [dado(k, "som/%s.mp3" % k, "audio/mpeg") for k in ("risada", "magia") if os.path.exists(os.path.join(RAIZ, "som", k + ".mp3"))]
         corpo = "window.ABERTURA_MIDIA={" + ",".join(midia) + "};\n" + corpo
+    if nome == "brinqfotos.js":  # na prévia, as fotos dos brinquedos também vão dentro da página
+        pasta = os.path.join(RAIZ, "img", "brinq")
+        fotos = ['"%s":"data:image/webp;base64,%s"' % (f[:-5], base64.b64encode(open(os.path.join(pasta, f), "rb").read()).decode()) for f in sorted(os.listdir(pasta)) if f.endswith(".webp")]
+        corpo += "\nwindow.BRINQ_FOTOS={" + ",".join(fotos) + "};\n"
     scripts += "<script>\n" + corpo + "\n</script>\n"
 corte = app.index("</style>") + len("</style>")
 cabeca, corpo = app[:corte], app[corte:]
