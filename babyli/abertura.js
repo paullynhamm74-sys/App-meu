@@ -10,7 +10,7 @@
     '#abertura.sai{opacity:0;pointer-events:none}' +
     '#abertura .palco{position:relative;width:min(78vw,320px);height:min(62vh,440px)}' +
     '#abertura .palco>*{position:absolute}' +
-    '#abertura .engatinha{height:71%;aspect-ratio:346/407;left:50%;bottom:58px;margin-left:-44%;opacity:0;background:url("' + M.engatinha + '") 0 0/1200% 100% no-repeat}' +
+    '#abertura .engatinha{height:71%;aspect-ratio:368/407;left:50%;bottom:58px;margin-left:-44%;opacity:0;background:url("' + M.engatinha + '") 0 0/1200% 100% no-repeat}' +
     '#abertura .sentada{height:74%;left:50%;bottom:72px;margin-left:-33%;transform-origin:50% 100%;opacity:0}' +
     '#abertura .chao{left:6%;right:6%;bottom:60px;height:24px;border-radius:50%;background:#dccdf5}' +
     '#abertura .bola{left:88%;bottom:76px;width:44px;height:44px;border-radius:50%;background:#a57be0;box-shadow:inset 0 0 0 8px #a57be0,inset 0 0 0 14px #fff}' +
@@ -34,7 +34,7 @@
     '#abertura.toca .nome span{animation:abLetra .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(5.45s + var(--i)*130ms)}' +
     '#abertura.parada .rosto{transform:none}#abertura.parada .nome span{opacity:1}#abertura.parada .chao,#abertura.parada .bola{opacity:0}' +
     '@keyframes abQuadros{from{background-position:0 0}to{background-position:109.0909% 0}}' +
-    '@keyframes abAnda{0%{opacity:1;transform:translateX(-121.5%)}99%{opacity:1}100%{opacity:0;transform:none}}' +
+    '@keyframes abAnda{0%{opacity:1;transform:translateX(-114.3%)}99%{opacity:1}100%{opacity:0;transform:none}}' +
     '@keyframes abRespira{50%{transform:scale(1.015,1.03)}}' +
     '@keyframes abSenta{0%{opacity:0;transform:scale(1.06,.88)}6%{opacity:1}18%{transform:none}32%{transform:translateY(-16px) rotate(-3deg)}44%{transform:scale(1.03,.96)}58%{transform:translateY(-18px) rotate(3deg)}70%{transform:scale(1.03,.96)}82%{transform:translateY(-12px) rotate(-2deg)}94%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.1)}}' +
     '@keyframes abBola{0%{transform:none}22%{transform:translate(-2px,-78px) rotate(-120deg)}42%{transform:rotate(-220deg)}62%{transform:translate(2px,-60px) rotate(-320deg)}82%{opacity:1;transform:rotate(-400deg)}100%{opacity:0;transform:translateX(70px) rotate(-250deg)}}' +

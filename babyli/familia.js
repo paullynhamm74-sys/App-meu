@@ -14,7 +14,7 @@ function perfilDe(id) { return id === ativo ? perfil : lerBruto(prefixo(id) + "p
 function mesesDe(p) { var n = p.nasc ? new Date(p.nasc + "T12:00:00") : null; return n && !isNaN(n) ? Math.max(0, mesesEntre(n, hoje12())) : p.meses || 0; }
 function descFilho(p) { return p.gravida ? "Gravidez, " + semTxt(gest(p.dum)) : (p.sexo === "m" ? "Menino, " : p.sexo === "f" ? "Menina, " : "") + (mesesDe(p) ? idadeTxt(mesesDe(p)) : "menos de 1 mês"); }
 function nomeFilho(p) { return p.nome || (p.gravida ? "Bebê a caminho" : p.sexo === "m" ? "Meu bebê" : "Minha bebê"); }
-function rosto(p) { return '<span class="rosto">' + (p.gravida ? DES.fruta(SEMANAS[Math.min(41, Math.max(4, gest(p.dum).s))][0]) : p.nome ? esc(p.nome.charAt(0).toUpperCase()) : ic("i-baby")) + '</span>'; }
+function rosto(p) { return '<span class="fcara">' + (p.gravida ? DES.fruta(SEMANAS[Math.min(41, Math.max(4, gest(p.dum).s))][0]) : p.nome ? esc(p.nome.charAt(0).toUpperCase()) : ic("i-baby")) + '</span>'; }
 function abrirFilho(id, destino) {
   ativo = id; save("ativo", id);
   perfil = load("perfil", { nome: "", meses: 10, nasc: "" }); provou = load("provou", []); notas = load("notas", []); feito = load("feito", {});
