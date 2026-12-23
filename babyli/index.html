@@ -984,6 +984,24 @@ var FASES = [
     agua: "Cerca de 6 copos de líquidos por dia.",
     novidades: ["Receitas do mundo: tacos, yakisoba", "Lanches de lancheira", "Ela já ajuda a montar o prato"],
     dica: "Refrigerante, suco de caixinha, salgadinho e biscoito recheado continuam fora do dia a dia.",
+    rotina: [["07:00", "Café da manhã"], ["09:30", "Lanche da escola"], ["12:00", "Almoço + água"], ["15:30", "Lanche"], ["19:00", "Jantar + água"]] },
+  { id: "a6", de: 72, curto: "6 a 7 anos", nome: "6 a 7 anos", titulo: "Ajudante de cozinha",
+    textura: "Comida da família, inteira. Castanhas com ela sentada.",
+    refeicoes: "5 refeições por dia, com horário parecido todo dia.",
+    quantidade: "Prato colorido: metade legumes e verduras, um quarto arroz, massa ou batata, um quarto feijão e carne ou ovo. Ela decide quando está satisfeita.",
+    leite: "3 porções de leite, iogurte ou queijo por dia.",
+    agua: "Cerca de 6 copos de líquidos por dia, a maior parte água. Mais em dia quente ou de esporte.",
+    novidades: ["Lancheira que ela ajuda a montar", "Ela amassa, mistura e enrola as massas", "Marmitas e pratos para levar"],
+    dica: "Leve ela à feira e deixe escolher uma fruta e um legume da semana. Quem escolhe, prova.",
+    rotina: [["07:00", "Café da manhã"], ["09:30", "Lanche da escola"], ["12:00", "Almoço + água"], ["15:30", "Lanche"], ["19:00", "Jantar + água"]] },
+  { id: "a7", de: 84, curto: "7 a 8 anos", nome: "7 a 8 anos", titulo: "Minichef",
+    textura: "Comida da família, inteira. Castanhas com ela sentada.",
+    refeicoes: "5 refeições por dia, com horário parecido todo dia.",
+    quantidade: "Prato colorido: metade legumes e verduras, um quarto arroz, massa ou batata, um quarto feijão e carne ou ovo. Ela decide quando está satisfeita.",
+    leite: "3 porções de leite, iogurte ou queijo por dia.",
+    agua: "Cerca de 6 copos de líquidos por dia, a maior parte água. Mais em dia quente ou de esporte.",
+    novidades: ["Primeiras receitas no fogão, com um adulto ao lado", "Pratos com peixe, camarão e legumes diferentes", "Ela prepara o próprio café na noite anterior"],
+    dica: "Comam juntos, sem telas, sempre que der. É nessa mesa que ela aprende a comer bem.",
     rotina: [["07:00", "Café da manhã"], ["09:30", "Lanche da escola"], ["12:00", "Almoço + água"], ["15:30", "Lanche"], ["19:00", "Jantar + água"]] }
 ];
 
@@ -1387,7 +1405,7 @@ var ALIMENTOS = [
 ["Iogurte com sabor e petit suisse","Leite e derivados",24,999,"Têm açúcar e corantes. Prefira natural com fruta."],
 ["Bebidas vegetais (aveia, amêndoa, arroz)","Leite e derivados",24,999,"Não substituem o leite. Bebida de arroz não é indicada para crianças pequenas."],
 ["Água","Bebidas",6,0,"Filtrada ou fervida, várias vezes ao dia, no copo."],
-["Suco natural de fruta","Bebidas",12,999,"Sem açúcar, no copo. Até 120 ml por dia (1 a 3 anos) e 120 a 180 ml (4 a 6 anos). Fruta inteira é melhor."],
+["Suco natural de fruta","Bebidas",12,999,"Sem açúcar, no copo. Até 120 ml por dia (1 a 3 anos) e 120 a 180 ml (a partir de 4 anos). Fruta inteira é melhor."],
 ["Água de coco","Bebidas",12,999,"Até 1 copo pequeno por dia. Não substitui a água."],
 ["Chá de ervas (camomila, erva-doce)","Bebidas",12,999,"Fraco, sem açúcar e de vez em quando. Não substitui a água."],
 ["Suco de caixinha, néctar e refresco em pó","Bebidas",999,0,"Têm açúcar e corantes. Não contam como fruta."],
@@ -1426,7 +1444,9 @@ var FORMATO = {
   a2: ["Quase tudo inteiro", "Comida da família. Uva, tomate-cereja e salsicha ainda cortados no comprimento."],
   a3: ["Quase tudo inteiro", "Comida da família. Uva e tomate-cereja ainda cortados até os 4 anos."],
   a4: ["Inteiro", "Uva inteira e pipoca liberadas, sempre com ela sentada."],
-  a5: ["Inteiro", "Come como a família. Castanhas inteiras com supervisão."]
+  a5: ["Inteiro", "Come como a família. Castanhas inteiras com supervisão."],
+  a6: ["Inteiro", "Come como a família e já usa bem o garfo e a colher."],
+  a7: ["Inteiro", "Come como a família e treina a faca, com um adulto junto."]
 };
 var COMO_SERVIR = [
   ["Banana", [[6, "Amassada, ou metade com a casca embaixo para segurar"], [9, "Em rodelas grossas ou tiras"], [12, "Em pedaços ou inteira para morder"]]],
@@ -1447,9 +1467,9 @@ var COMO_SERVIR = [
   ["Pipoca e castanhas", [[6, "Ainda não. Castanha só triturada ou em pasta"], [48, "Pipoca pode, sentada; castanha ainda triturada"], [60, "Castanha inteira com supervisão"]]]
 ];
 function servirEm(row, m) { var t = row[1][0], prev = null; row[1].forEach(function (x) { if (m >= x[0]) { prev = t; t = x; } }); return { txt: t[1], novo: t[0] === m || (t[0] > 6 && faseDe(t[0]).id === faseDe(m).id && t[0] <= m && m < 12 && t[0] === m) }; }
-var MARCOS = [6, 7, 8, 9, 10, 11, 12, 18, 24, 36, 48, 60, 72];
+var MARCOS = [6, 7, 8, 9, 10, 11, 12, 18, 24, 36, 48, 60, 72, 84, 96];
 function marcoAtual(m) { var r = 0; MARCOS.forEach(function (x) { if (m >= x) r = x; }); return r; }
-function marcoNome(x) { return x === 72 ? "6 anos" : aPartir(x); }
+function marcoNome(x) { return aPartir(x); }
 function addMeses(d, n) { var r = new Date(d.getFullYear(), d.getMonth() + n, 1, 12); var last = new Date(r.getFullYear(), r.getMonth() + 1, 0).getDate(); r.setDate(Math.min(d.getDate(), last)); return r; }
 function diasEntre(a, b) { return Math.round((b - a) / 864e5); }
 function nascDate() { if (!perfil.nasc) return null; var d = new Date(perfil.nasc + "T12:00:00"); return isNaN(d) ? null : d; }
@@ -1586,7 +1606,10 @@ var LIVRO_FASES = [
   { id: "b1", de: 12, curto: "1 a 2 anos", nome: "1 a 2 anos", titulo: "Comida da família", fmt: ["Comida da família picada", "Comida da casa em pedaços pequenos, com pouco sal. Sem açúcar e sem mel até os 2 anos."] },
   { id: "b2", de: 24, curto: "2 a 3 anos", nome: "2 a 3 anos", titulo: "Pequena cozinheira", fmt: ["Quase tudo inteiro", "Comida da família. Uva, tomate-cereja e salsicha ainda cortados no comprimento."] },
   { id: "b3", de: 36, curto: "3 a 4 anos", nome: "3 a 4 anos", titulo: "Autonomia", fmt: ["Quase tudo inteiro", "Comida da família. Uva e tomate-cereja ainda cortados até os 4 anos."] },
-  { id: "b4", de: 48, curto: "4 a 5 anos", nome: "4 a 5 anos", titulo: "Escola e lancheira", fmt: ["Inteiro", "Uva inteira e pipoca liberadas, sempre sentada. Castanhas inteiras só a partir dos 5 anos."] }
+  { id: "b4", de: 48, curto: "4 a 5 anos", nome: "4 a 5 anos", titulo: "Escola e lancheira", fmt: ["Inteiro", "Uva inteira e pipoca liberadas, sempre sentada. Castanhas inteiras só a partir dos 5 anos."] },
+  { id: "b5", de: 60, curto: "5 a 6 anos", nome: "5 a 6 anos", titulo: "Come de tudo", fmt: ["Inteiro", "Come como a família. Castanhas inteiras com ela sentada e um adulto por perto."] },
+  { id: "b6", de: 72, curto: "6 a 7 anos", nome: "6 a 7 anos", titulo: "Ajudante de cozinha", fmt: ["Inteiro", "Comida da família e lancheira da escola. Ela ajuda a amassar, misturar e enrolar."] },
+  { id: "b7", de: 84, curto: "7 a 8 anos", nome: "7 a 8 anos", titulo: "Minichef", fmt: ["Inteiro", "Comida da família. Ela já faz receitas simples, sempre com um adulto ao lado no fogão e na faca."] }
 ];
 function faseLivro(m) { var f = LIVRO_FASES[0]; LIVRO_FASES.forEach(function (x) { if (m >= x.de) f = x; }); return f; }
 
@@ -1786,12 +1809,12 @@ function faixaContador(c) {
   if (!c) return cardContador();
   var seta = '<svg class="seta" aria-hidden="true"><use href="#i-chev"/></svg>', barra = c.prox && c.dias >= 1 ? '<span class="bar" aria-hidden="true"><i style="width:' + c.pct + '%"></i></span>' : '';
   if (c.dias < 1) { var f = -c.dias + 1; return '<button class="faixa" type="button" data-ir="fases:fase"><span><b>' + (f === 1 ? 'Falta 1 dia' : 'Faltam ' + f + ' dias') + '</b><small>para os 6 meses e as primeiras comidinhas</small></span>' + seta + '</button>'; }
-  return '<button class="faixa" type="button" data-ir="fases:fase"><span><b>Dia ' + c.dias + '</b>comendo comidinhas<small>' + (c.prox ? (c.faltam === 0 ? 'É hoje!' : (c.faltam === 1 ? 'Falta 1 dia' : 'Faltam ' + c.faltam + ' dias') + ' para ' + marcoNome(c.prox)) : 'Completou 6 anos! Jornada concluída.') + '</small></span>' + seta + barra + '</button>';
+  return '<button class="faixa" type="button" data-ir="fases:fase"><span><b>Dia ' + c.dias + '</b>comendo comidinhas<small>' + (c.prox ? (c.faltam === 0 ? 'É hoje!' : (c.faltam === 1 ? 'Falta 1 dia' : 'Faltam ' + c.faltam + ' dias') + ' para ' + marcoNome(c.prox)) : 'Completou 8 anos! Jornada concluída.') + '</small></span>' + seta + barra + '</button>';
 }
 function cardContador() {
   var c = contador();
   if (!c) return '<section class="counter"><span class="eyebrow">Contador da introdução alimentar</span><h2 style="font-size:1.3rem">Conte cada dia desde os 6 meses</h2><p class="muted">Coloque a data de nascimento de ' + nomeBebe() + ' e o app conta os dias, mostra quanto falta para o próximo mês e dá os parabéns a cada conquista.</p><button class="btn" type="button" id="ageBtn2">Colocar data de nascimento</button></section>';
-  var trilha = MARCOS.filter(function (x) { return x <= 12 || x <= (c.prox || 72); }).map(function (x) {
+  var trilha = MARCOS.filter(function (x) { return x <= 12 || x <= (c.prox || 96); }).map(function (x) {
     var k = x < c.m && x !== marcoAtual(c.m) ? "ok" : x === marcoAtual(c.m) ? "now" : "";
     return '<span class="' + k + '">' + (x < 12 ? x + "m" : x === 18 ? "1a½" : (x / 12) + "a") + '</span>';
   }).join("");
@@ -1803,7 +1826,7 @@ function cardContador() {
     h += '<span class="eyebrow">Introdução alimentar</span><div class="big"><b>Dia ' + c.dias + '</b><span>comendo comidinhas</span></div>' +
       '<p class="muted">' + nomeBebe().charAt(0).toUpperCase() + nomeBebe().slice(1) + ' tem ' + idadeTxt(c.m) + (c.diasNoMes ? ' e ' + c.diasNoMes + (c.diasNoMes === 1 ? ' dia' : ' dias') : '') + '. Começou a comer em ' + fmtData(c.inicio) + '.</p>';
     if (c.prox) h += '<div class="bar" aria-hidden="true"><i style="width:' + c.pct + '%"></i></div><div class="row"><span>' + marcoNome(marcoAtual(c.m)) + '</span><span>' + (c.faltam === 0 ? 'É hoje!' : 'Faltam ' + c.faltam + (c.faltam === 1 ? ' dia' : ' dias') + ' para ' + marcoNome(c.prox)) + '</span></div>';
-    else h += '<p><b>Completou 6 anos! Jornada concluída.</b></p>';
+    else h += '<p><b>Completou 8 anos! Jornada concluída.</b></p>';
   }
   h += '<div class="trail" aria-label="Conquistas">' + trilha + '</div>';
   if (c.dias >= 1) h += '<div class="mact"><button class="pill" type="button" data-festa="' + marcoAtual(c.m) + '">Rever os parabéns de ' + marcoNome(marcoAtual(c.m)) + '</button><button class="pill" type="button" data-ir="fases:cortes">Como ela come agora</button></div>';
@@ -1969,7 +1992,7 @@ function viewPode() {
   var cont = conta(ALIMENTOS);
   var opts = [];
   for (var i = 6; i <= 11; i++) opts.push([i, i + " meses"]);
-  [12, 18, 24, 36, 48, 60, 72].forEach(function (x) { opts.push([x, aPartir(x)]); });
+  [12, 18, 24, 36, 48, 60, 72, 84, 96].forEach(function (x) { opts.push([x, aPartir(x)]); });
   if (opts.every(function (o) { return o[0] !== m; })) opts.push([m, idadeTxt(m)]);
   opts.sort(function (a, b) { return a[0] - b[0]; });
   var h = cabComer("pode", "O que " + nomeBebe() + " já pode comer e beber.");
@@ -2005,7 +2028,7 @@ function viewFases() {
   if (ver !== "fase") {
     if (ui.comoMes == null) ui.comoMes = marcoAtual(Math.max(6, m)) || 6;
     var cm = ui.comoMes, fm = FORMATO[faseDe(cm).id], ci = MARCOS.indexOf(cm), ca = ci > 0 ? MARCOS[ci - 1] : 0;
-    h += '<section class="block"><h2>Escolha a idade</h2>' + idadesHTML(MARCOS.slice(0, 12).map(function (x) { return x < 12 ? [x, x, "meses"] : x === 18 ? [x, "1 e ½", "ano"] : [x, x / 12, x === 12 ? "ano" : "anos"]; }), cm, marcoAtual(m), "data-como", "Idade") + '</section>';
+    h += '<section class="block"><h2>Escolha a idade</h2>' + idadesHTML(MARCOS.slice(0, -1).map(function (x) { return x < 12 ? [x, x, "meses"] : x === 18 ? [x, "1 e ½", "ano"] : [x, x / 12, x === 12 ? "ano" : "anos"]; }), cm, marcoAtual(m), "data-como", "Idade") + '</section>';
     h += '<section class="bookcover"><h2>' + fm[0] + '</h2><p>' + fm[1] + '</p></section>';
     if (ver === "cortes" && cm <= 12 && typeof IL !== "undefined") h += '<section class="block"><h2>Como cortar para o bebê</h2>' + cortesHTML(IL.CORTE, cm, MARCOS[Math.max(0, ci - 1)]) + '</section>';
     else h += (ver === "cortes" ? '<p class="note" style="margin:0">Os desenhos de corte vão até 1 ano. Depois disso, veja como servir cada alimento:</p>' : '') +

@@ -1,5 +1,5 @@
 # Gera babyli/receitas.js: completa 50 receitas por fase (6 meses a 5 anos).
-# Rode: python3 babyli/tools/gerar_receitas.py
+# Rode: python3 babyli/tools/gerar_receitas.py e, em seguida, python3 babyli/tools/gerar_5a8.py (4 a 8 anos)
 # Regras seguidas: sem sal até 1 ano, sem açúcar e mel até 2 anos, sem leite de vaca
 # como bebida antes de 1 ano, sem suco antes de 1 ano, cortes seguros contra engasgo.
 import json, os, itertools, random, re

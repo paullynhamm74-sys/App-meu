@@ -249,9 +249,9 @@ var IL = (function () {
       o += '<ellipse cx="60" cy="82" rx="40" ry="4" fill="var(--il-shadow)"/>' + pic(34, cor1, -6) + pic(70, cor2, 6);
       return wrap(o, r);
     }
-    if (/bolo|muffin|bolinho de|cookie|biscoit|brigadeiro|pa[cç]oca|p[aã]o de queijo|barrinha|empad|coxinha|esfiha|pastel/.test(nm)) {
+    if ((!/bolo de carne|bolinho de (feij|arroz)/.test(nm) && /brownie|bolo|muffin|bolinho de|cookie|biscoit|brigadeiro|pa[cç]oca|p[aã]o de queijo|barrinha|empad|coxinha|esfiha|pastel/.test(nm))) {
       o += travessa();
-      var tipoMassa = /bolo|muffin|bolinho/.test(nm) ? (/chocolate|cacau|beterraba/.test(nm) ? "#7a4a2e" : "#e8b866") : /brigadeiro/.test(nm) ? "#6b4128" : "#e3b36c";
+      var tipoMassa = /brownie|bolo|muffin|bolinho/.test(nm) ? (/brownie|chocolate|cacau|beterraba/.test(nm) ? "#7a4a2e" : "#e8b866") : /brigadeiro/.test(nm) ? "#6b4128" : "#e3b36c";
       if (/bolo/.test(nm) && !/muffin|bolinho/.test(nm)) {
         // duas fatias de bolo
         [[34, 62], [62, 58]].forEach(function (p) { var x = p[0], y = p[1];
