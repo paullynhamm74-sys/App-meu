@@ -335,5 +335,5 @@ var IL = (function () {
   }
   function wrap(o, r) { return '<svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Ilustração: ' + r.n.replace(/"/g, "") + '">' + o + '</svg>'; }
 
-  return { receita: receita, CORTE: CORTE, corteSVG: corteSVG, medida: medida, etapa: etapa, achar: achar };
+  return { sh: sh, rnd: rnd, hash: hash, porcao: porcao, receita: receita, CORTE: CORTE, corteSVG: corteSVG, medida: medida, etapa: etapa, achar: achar };
 })();

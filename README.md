@@ -101,6 +101,7 @@ App do bebê, do nascimento aos 5 anos: alimentação, saúde, cuidados e álbum
 - **Ultrassom e fotos da gravidez** (`babyli/ultrassom.js`): quais ultrassons e quando, imagens guardadas com data, semanas, peso e o que o médico falou (Saúde, no perfil de grávida); no Álbum, a aba Gravidez guarda barriga, ultrassom, chá e ensaio, também para quem já teve o bebê. Fontes: Caderneta da Gestante, NHS e ACOG.
 - **Enxoval** (`babyli/enxoval.js`): lista para marcar, itens próprios, envio do que falta para a família e o que não precisa comprar. As quantidades são sugestão prática.
 - **Desenhos** (`babyli/desenhos.js`): cenas dos cuidados e frutas em SVG.
+- **Imagens das receitas** (`babyli/pratos.js`): o nome da receita escolhe o tipo de prato (sopa, lasanha, hambúrguer, picolé…) e os alimentos entram com a cor e o corte seguros para a idade. Se algo falhar, usa o desenho antigo de `ilustra.js`.
 - **Desenhos das pastas** (`babyli/pastas.js`): uma figura para cada parte do app e para cada guia de saúde, no mesmo traço.
 - **Vídeo de palitinho** (`babyli/video.js`): lê o modo de preparo de cada receita, transforma os verbos em cenas e desenha a animação na hora (canvas). Receita nova já ganha vídeo sozinha. Também aparece em cada passo do passo a passo. A música do vídeo é uma melodia própria tocada pelo Web Audio, com botão de ligar e desligar.
 - **Passo a passo**: dentro de cada receita, modo de cozinhar com um passo por tela, letra grande e a tela acesa.

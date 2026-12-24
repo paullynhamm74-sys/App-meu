@@ -19,6 +19,7 @@
 <script src="imagens.js"></script>
 <script src="desenhos.js"></script>
 <script src="pastas.js"></script>
+<script src="pratos.js"></script>
 <script src="sono.js"></script>
 <script src="gravidez.js"></script>
 <script src="familia.js"></script>
@@ -828,6 +829,15 @@ a.sos { text-decoration: none; }
 @media (max-width: 370px) { .days { gap: 3px; } }
 @media (max-width: 360px) { .rules { grid-template-columns: 1fr; } }
 
+/* desenho da receita: na tela da receita, a fumaça sobe e a carinha pisca */
+.recimg .ilfum { animation: ilfum 3s ease-in-out infinite; }
+.recimg .ilfum + .ilfum { animation-delay: -1s; } .recimg .ilfum + .ilfum + .ilfum { animation-delay: -2s; }
+.recimg .ilolho { transform-box: fill-box; transform-origin: center; animation: ilpisca 4s infinite; }
+.recimg .iling { transform-box: fill-box; transform-origin: 50% 90%; animation: ilbal 3.6s ease-in-out infinite; }
+.recimg .iling + .iling { animation-delay: -1.7s; }
+@keyframes ilfum { 0% { opacity: 0; transform: translateY(5px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translateY(-6px); } }
+@keyframes ilpisca { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+@keyframes ilbal { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(5deg); } }
 /* desenhos dos cuidados */
 .gimg.cena, .ghero.cena { background: var(--il-bg); }
 .gimg.cena { aspect-ratio: 5 / 4; }

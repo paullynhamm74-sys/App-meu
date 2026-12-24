@@ -198,7 +198,7 @@ var VID = (function () {
   function circ(x, y, r, f, s, w) { elip(x, y, r, r, f, s, w); }
   function ret(x, y, w, h, r, f, s, lw) { r = Math.min(r, w / 2, h / 2); c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r); c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath(); pinta(f, s, lw); }
   var P2 = {};
-  function des(d, f, s, w) { var p = P2[d] || (P2[d] = new Path2D(d)); if (f) { c.fillStyle = f; c.fill(p); } if (s) { c.strokeStyle = s; c.lineWidth = w || 2; c.stroke(p); } }
+  function des(d, f, s, w) { var p = c.svg ? d : P2[d] || (P2[d] = new Path2D(d)); if (f) { c.fillStyle = f; c.fill(p); } if (s) { c.strokeStyle = s; c.lineWidth = w || 2; c.stroke(p); } }
   function em(x, y, rot, s, fn) { c.save(); c.translate(x, y); c.rotate(rot || 0); c.scale(s, s); fn(); c.restore(); }
   function txt(s, x, y, t, cor, al) { c.font = "700 " + t + "px Figtree, system-ui, sans-serif"; c.textAlign = al || "center"; c.textBaseline = "middle"; c.fillStyle = cor || TINTA; c.fillText(s, x, y); }
   function lim(x) { return x < 0 ? 0 : x > 1 ? 1 : x; }
@@ -250,6 +250,26 @@ var VID = (function () {
   }
   function cubo(x, y, w, cor, rot) { em(x, y, rot || 0, 1, function () { ret(-w / 2, -w / 2 + 1.4, w, w, 2.4, esc2(cor, -.3)); ret(-w / 2, -w / 2, w, w, 2.4, cor); }); }
   function pedacos(b, x, y, larg, n, w) { for (var i = 0; i < n; i++) { var f = b.f[i % b.f.length]; cubo(x - larg / 2 + acaso(i) * larg, y - acaso(i + 40) * 7, w || 7, b.massa ? b.mist : f.den, acaso(i + 9) * 3); } }
+
+  /* o mesmo desenho do alimento, mas em SVG (usado nas imagens das receitas): finge ser um canvas e anota os traços */
+  function papel() {
+    var o = "", d = "", x = 0, y = 0, pil = [0], ult = "";
+    function n(v) { return Math.round(v * 100) / 100; }
+    function vai2(l, a, b) { d += l + n(a) + " " + n(b); x = a; y = b; }
+    var S = { svg: 1, beginPath: function () { d = ""; }, moveTo: function (a, b) { vai2("M", a, b); }, lineTo: function (a, b) { vai2("L", a, b); }, closePath: function () { d += "Z"; },
+      quadraticCurveTo: function (a, b, e, f) { d += "Q" + n(a) + " " + n(b) + " " + n(e) + " " + n(f); x = e; y = f; },
+      arcTo: function (a, b, e, f, r) { var i = Math.max(Math.abs(a - x), Math.abs(b - y)) || 1, j = Math.max(Math.abs(e - a), Math.abs(f - b)) || 1; S.lineTo(a - (a - x) / i * r, b - (b - y) / i * r); S.quadraticCurveTo(a, b, a + (e - a) / j * r, b + (f - b) / j * r); },
+      ellipse: function (a, b, rx, ry, _, i, f) { if (f - i > 6.28) d += "M" + n(a - rx) + " " + n(b) + "a" + n(rx) + " " + n(ry) + " 0 1 0 " + n(2 * rx) + " 0a" + n(rx) + " " + n(ry) + " 0 1 0 " + n(-2 * rx) + " 0Z"; else d += "M" + n(a + rx * Math.cos(i)) + " " + n(b + ry * Math.sin(i)) + "A" + n(rx) + " " + n(ry) + " 0 " + (f - i > PI ? 1 : 0) + " 1 " + n(a + rx * Math.cos(f)) + " " + n(b + ry * Math.sin(f)); },
+      arc: function (a, b, r, i, f) { S.ellipse(a, b, r, r, 0, i, f); },
+      fill: function (p) { ult = p || d; o += '<path d="' + ult + '" fill="' + S.fillStyle + '"/>'; },
+      stroke: function (p) { p = p || d; var s = ' stroke="' + S.strokeStyle + '" stroke-width="' + S.lineWidth + '"/>'; if (ult === p && o.slice(-2) === "/>") o = o.slice(0, -2) + s; else o += '<path d="' + p + '" fill="none"' + s; ult = ""; },
+      save: function () { pil.push(0); }, restore: function () { for (var k = pil.pop(); k > 0; k--) o += "</g>"; ult = ""; } };
+    function tr(t) { pil[pil.length - 1]++; o += '<g transform="' + t + '">'; ult = ""; }
+    S.translate = function (a, b) { tr("translate(" + n(a) + " " + n(b) + ")"); }; S.rotate = function (r) { if (r) tr("rotate(" + n(r * 180 / PI) + ")"); }; S.scale = function (a, b) { if (a !== 1 || b !== 1) tr("scale(" + n(a) + " " + n(b) + ")"); };
+    S.fim = function () { return o; }; return S;
+  }
+  var GUARD = {};
+  function comidaSVG(a) { var k = a.tipo + a.cor + a.den + (a.tipo === "milho" ? a.nome : ""), antes = c; if (GUARD[k]) return GUARD[k]; c = papel(); com(a, 0, 0, 1, 0); GUARD[k] = '<g stroke-linecap="round" stroke-linejoin="round">' + c.fim() + '</g>'; c = antes; return GUARD[k]; }
 
   /* ---------- palitinho ---------- */
   function boneco(x, t, o) {
@@ -633,5 +653,5 @@ var VID = (function () {
     });
     document.addEventListener("visibilitychange", function () { if (!atual || !atual.toca) return; if (!atual.um) { if (document.hidden) parar(atual); } else if (document.hidden) MUS.parar(); else if (atual.el.isConnected) MUS.tocar(); });
   }
-  return { alimentos: alimentos, roteiro: roteiro, quadro: quadro, caixa: caixa, montar: montar, CENAS: CENAS, MUS: MUS };
+  return { alimentos: alimentos, comidaSVG: comidaSVG, media: media, roteiro: roteiro, quadro: quadro, caixa: caixa, montar: montar, CENAS: CENAS, MUS: MUS };
 })();
