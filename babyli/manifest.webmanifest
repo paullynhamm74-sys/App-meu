@@ -10,13 +10,13 @@
   "background_color": "#f2eafc",
   "theme_color": "#f2eafc",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "icons/babyli-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/babyli-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/babyli-mascara-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Cardápio da semana", "url": "./index.html#semana", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Receitas", "url": "./index.html#receitas", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] },
-    { "name": "Pode ou não pode", "url": "./index.html#pode", "icons": [{ "src": "icons/icon-192.png", "sizes": "192x192" }] }
+    { "name": "Cardápio da semana", "url": "./index.html#semana", "icons": [{ "src": "icons/babyli-192.png", "sizes": "192x192" }] },
+    { "name": "Receitas", "url": "./index.html#receitas", "icons": [{ "src": "icons/babyli-192.png", "sizes": "192x192" }] },
+    { "name": "Pode ou não pode", "url": "./index.html#pode", "icons": [{ "src": "icons/babyli-192.png", "sizes": "192x192" }] }
   ]
 }
