@@ -305,7 +305,7 @@ var VID = (function () {
   function selo(b, t) { // tempo e temperatura, exatamente como está na receita
     var y = 34, s = [b.grau && ["g", b.grau], b.tempo && ["t", b.tempo]].filter(Boolean);
     s.forEach(function (z) {
-      c.font = "700 15px Figtree, system-ui, sans-serif"; var w = c.measureText(z[1]).width + 44, x = W - 12 - w;
+      c.font = "700 15px Figtree, system-ui, sans-serif"; var w = c.measureText(z[1]).width + 44, x = W - (b.som ? 66 : 12) - w;
       ret(x, y - 15, w, 30, 15, "#ffffff", "#c9adf2", 2);
       if (z[0] === "t") { circ(x + 17, y, 8.5, "#f6effe", TINTA, 2); lin(x + 17, y, x + 17 + Math.sin(t * 4) * 6, y - Math.cos(t * 4) * 6, TINTA, 1.8); lin(x + 17, y, x + 17 + Math.sin(t / 3) * 4, y - Math.cos(t / 3) * 4, TINTA, 1.8); }
       else { ret(x + 14.5, y - 9, 5, 13, 2.5, "#ffffff", "#d9536f", 1.6); circ(x + 17, y + 6, 4.5, "#d9536f"); lin(x + 17, y + 4, x + 17, y - 4, "#d9536f", 2); }
@@ -531,6 +531,43 @@ var VID = (function () {
     (CENAS[b.cena] || CENAS.dica)(t, lim(t / b.dur), b); selo(b, t);
   }
 
+  /* ---------- musiquinha ----------
+     melodia própria, tocada nota por nota pelo celular (sem arquivo de som). 8 compassos de 8 tempos, em repetição */
+  var MUS = (function () {
+    var TEMPO = .27, ac = null, geral = null, rel = 0, passo = 0, prox = 0;
+    var MEL = [76,0,79,0,84,0,79,76, 72,0,76,0,81,0,79,0, 77,0,81,0,84,81,77,0, 79,0,74,0,79,0,0,0, 76,0,79,0,84,0,86,84, 81,0,79,0,76,0,72,0, 77,0,76,0,74,0,79,0, 72,0,76,0,72,0,0,0];
+    var ACO = [[48, 64, 67], [45, 60, 64], [41, 60, 65], [43, 59, 62], [48, 64, 67], [45, 60, 64], [43, 59, 65], [48, 60, 64]];
+    function hz(n) { return 440 * Math.pow(2, (n - 69) / 12); }
+    function nota(a, saida, n, t, vol, dura, tipo) {
+      var g = a.createGain(), o = a.createOscillator(); o.type = tipo || "sine"; o.frequency.value = hz(n); o.connect(g); g.connect(saida);
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + .008); g.gain.exponentialRampToValueAtTime(.0008, t + dura); o.start(t); o.stop(t + dura + .02);
+    }
+    function tempo(a, saida, k, t) { // tudo o que soa num tempo
+      k = k % MEL.length; var m = MEL[k], c = ACO[k >> 3], b = k % 8;
+      if (m) { nota(a, saida, m, t, .2, 1); nota(a, saida, m + 12, t, .055, .45); nota(a, saida, m + 24, t, .018, .18); }
+      if (b === 0 || b === 4) nota(a, saida, c[0], t, .16, .7, "triangle");
+      if (b === 2 || b === 6) { nota(a, saida, c[1], t, .06, .35, "triangle"); nota(a, saida, c[2], t, .06, .35, "triangle"); }
+    }
+    function ligada() { try { return localStorage.getItem("babyli:musica") !== "0"; } catch (e) { return true; } }
+    function agenda() { if (prox < ac.currentTime) prox = ac.currentTime + .05; while (prox < ac.currentTime + .45) { tempo(ac, geral, passo++, prox); prox += TEMPO; } }
+    function tocar() {
+      if (rel || !ligada()) return;
+      try {
+        if (!ac) ac = new (window.AudioContext || window.webkitAudioContext)();
+        if (ac.state !== "running") ac.resume();
+        geral = ac.createGain(); geral.gain.setValueAtTime(.0001, ac.currentTime); geral.gain.linearRampToValueAtTime(1.3, ac.currentTime + .25); geral.connect(ac.destination);
+        prox = ac.currentTime + .08; agenda(); rel = setInterval(agenda, 150);
+      } catch (e) { rel = 0; }
+    }
+    function parar(doInicio) {
+      if (doInicio) passo = 0; if (!rel) return; clearInterval(rel); rel = 0; var g = geral, t = ac.currentTime;
+      g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(g.gain.value, t); g.gain.linearRampToValueAtTime(0, t + .3); setTimeout(function () { g.disconnect(); if (!rel && ac.state === "running") ac.suspend(); }, 400);
+    }
+    function mudar(sim) { try { localStorage.setItem("babyli:musica", sim ? "1" : "0"); } catch (e) {} }
+    return { tocar: tocar, parar: parar, ligada: ligada, mudar: mudar, tocando: function () { return !!rel; }, tempo: tempo, TEMPO: TEMPO, TOTAL: MEL.length };
+  })();
+  function botaoSom(b) { var s = MUS.ligada(); b.innerHTML = s ? ICO.som : ICO.mudo; b.setAttribute("aria-label", s ? "Desligar a música" : "Ligar a música"); b.classList.toggle("mudo", !s); }
+
   /* ---------- player ---------- */
   var atual = null;
   function legenda(r, b) {
@@ -541,16 +578,18 @@ var VID = (function () {
   function caixa(r, passo) { // passo = número: só aquele passo, repetindo
     var um = passo != null;
     return '<div class="video' + (um ? ' vum' : '') + '" data-video="' + r.id + '"' + (um ? ' data-vpasso="' + passo + '"' : '') + '><div class="vtela"><canvas width="720" height="540" role="img" aria-label="Animação: ' + (um ? 'palitinho fazendo o passo ' + passo : 'palitinho preparando ' + String(r.n).replace(/"/g, "")) + '"></canvas>' +
-      '<button type="button" class="vplay" data-vplay aria-label="' + (um ? 'Continuar a animação' : 'Ver o vídeo da receita') + '"><span>' + ICO.play + '</span>' + (um ? '' : '<b>Ver como faz</b>') + '</button></div>' +
+      '<button type="button" class="vplay" data-vplay aria-label="' + (um ? 'Continuar a animação' : 'Ver o vídeo da receita') + '"><span>' + ICO.play + '</span>' + (um ? '' : '<b>Ver como faz</b>') + '</button>' + (um ? '' : '<button type="button" class="vsom" data-vsom></button>') + '</div>' +
       (um ? '' : '<div class="vbarra" role="group" aria-label="Ir para um passo">' + r.p.concat("").map(function (x, i) { var n = i + 1; return '<button type="button" data-vir="' + n + '" aria-label="' + (n > r.p.length ? 'Final' : 'Passo ' + n) + '"><i></i></button>'; }).join("") + '</div>' +
         '<div class="vleg"></div><div class="vctl"><button type="button" class="iconbtn" data-vant aria-label="Passo anterior">' + ICO.ant + '</button><button type="button" class="btn" data-vtoca>' + ICO.play + '<span>Assistir</span></button><button type="button" class="iconbtn" data-vprox aria-label="Próximo passo">' + ICO.prox + '</button></div>') + '</div>';
   }
-  var ICO = { play: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" fill="currentColor"/></svg>', pausa: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" fill="currentColor"/></svg>',
+  var ICO = { som: '<svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>', mudo: '<svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z" fill="currentColor"/><path d="M16 9.500l5 5M21 9.500l-5 5" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>',
+    play: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" fill="currentColor"/></svg>', pausa: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" fill="currentColor"/></svg>',
     ant: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>', prox: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' };
   function ligar(el, r) {
-    if (atual) atual.toca = false;
+    if (atual) { atual.toca = false; MUS.parar(1); }
     var passo = el.dataset.vpasso ? +el.dataset.vpasso : null, cs = roteiro(r); if (passo != null) cs = cs.filter(function (b) { return b.passo === passo; });
     var v = { el: el, r: r, cs: cs, i: 0, t: 0, toca: false, um: passo != null, ctx: el.querySelector("canvas").getContext("2d"), ult: 0, leg: -1 }; el.__v = v; atual = v;
+    if (!v.um) { cs.forEach(function (b) { b.som = 1; }); botaoSom(el.querySelector("[data-vsom]")); }
     prato(r).onload = function () { if (!v.toca && el.isConnected) pinta1(v); };
     if (v.um) { pinta1(v, 1.2); if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) tocar(v); }
     else { v.i = cs.length - 1; quadro(v.ctx, cs[v.i], 2); v.capa = 1; mostra(v); }
@@ -571,20 +610,21 @@ var VID = (function () {
   function acorda(v) { if (v.um || v.wl || !navigator.wakeLock) return; navigator.wakeLock.request("screen").then(function (w) { if (!v.toca) return w.release(); v.wl = w; }).catch(function () {}); }
   function dorme(v) { if (v.wl) { try { v.wl.release(); } catch (e) {} v.wl = null; } }
   function tocar(v) {
-    if (v.toca) return; if (v.capa || v.fim) { v.i = 0; v.t = 0; } v.capa = 0; v.fim = 0; v.toca = true; v.ult = 0; v.vez = (v.vez || 0) + 1; var vez = v.vez; acorda(v); mostra(v);
+    if (v.toca) return; if (v.capa || v.fim) { v.i = 0; v.t = 0; } if (!v.um) MUS.tocar(); v.capa = 0; v.fim = 0; v.toca = true; v.ult = 0; v.vez = (v.vez || 0) + 1; var vez = v.vez; acorda(v); mostra(v);
     requestAnimationFrame(function passo(agora) {
-      if (!v.el.isConnected) { v.toca = false; dorme(v); return; } if (!v.toca || v.vez !== vez) return;
+      if (!v.el.isConnected) { v.toca = false; dorme(v); if (atual === v) MUS.parar(1); return; } if (!v.toca || v.vez !== vez) return;
       var dt = v.ult ? Math.min(.1, (agora - v.ult) / 1000) : 0; v.ult = agora; v.t += dt;
       if (v.t >= v.cs[v.i].dur) { if (v.i < v.cs.length - 1) { v.i++; v.t = 0; mostra(v); } else if (v.um) { v.i = 0; v.t = 0; } else { v.t = v.cs[v.i].dur; v.fim = 1; pinta1(v); barra(v); parar(v); return; } }
       pinta1(v); barra(v); requestAnimationFrame(passo);
     });
   }
-  function parar(v) { v.toca = false; dorme(v); mostra(v); }
+  function parar(v) { v.toca = false; dorme(v); if (!v.um) MUS.parar(v.fim); mostra(v); }
   function irPara(v, n) { n = Math.max(0, Math.min(v.r.p.length + 1, n)); for (var i = 0; i < v.cs.length; i++) if (v.cs[i].passo === n) break; v.capa = 0; v.fim = 0; v.i = i; v.t = 0; mostra(v); pinta1(v, v.toca ? 0 : 1.2); barra(v); if (!v.toca) tocar(v); }
   function montar(raiz, r) { var el = raiz.querySelector(".video"); if (el) ligar(el, r); }
   if (typeof document !== "undefined" && document.addEventListener) {
     document.addEventListener("click", function (ev) {
       var el = ev.target.closest && ev.target.closest(".video"); if (!el || !el.__v) return; var v = el.__v, b = ev.target.closest("button"), d = b ? b.dataset : {};
+      if ("vsom" in d) { MUS.mudar(!MUS.ligada()); botaoSom(b); if (MUS.ligada()) { if (v.toca) MUS.tocar(); } else MUS.parar(); return; }
       if (d.vir) return irPara(v, +d.vir);
       if ("vant" in d) return irPara(v, v.capa ? 0 : v.cs[v.i].passo - 1);
       if ("vprox" in d) return irPara(v, v.capa ? 1 : v.cs[v.i].passo + 1);
@@ -592,5 +632,5 @@ var VID = (function () {
     });
     document.addEventListener("visibilitychange", function () { if (document.hidden && atual && atual.toca && !atual.um) parar(atual); });
   }
-  return { alimentos: alimentos, roteiro: roteiro, quadro: quadro, caixa: caixa, montar: montar, CENAS: CENAS };
+  return { alimentos: alimentos, roteiro: roteiro, quadro: quadro, caixa: caixa, montar: montar, CENAS: CENAS, MUS: MUS };
 })();
