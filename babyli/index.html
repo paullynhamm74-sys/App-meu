@@ -14,9 +14,11 @@
 <script src="abertura.js"></script>
 <script src="receitas.js"></script>
 <script src="ilustra.js"></script>
+<script src="video.js"></script>
 <script src="saude.js"></script>
 <script src="imagens.js"></script>
 <script src="desenhos.js"></script>
+<script src="pastas.js"></script>
 <script src="sono.js"></script>
 <script src="gravidez.js"></script>
 <script src="familia.js"></script>
@@ -520,6 +522,28 @@ details.shop .ings { border-radius: var(--r-sm); }
 .cook .nav2 { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
 .cook .nav2 .btn { min-height: 56px; font-size: 1.05rem; }
 .cook .done { font-family: var(--display); font-weight: 700; font-size: 2.3rem; color: var(--beet); line-height: 1; }
+.video { display: grid; gap: 12px; }
+.vtela { position: relative; border-radius: var(--r-xl); overflow: hidden; aspect-ratio: 4 / 3; background: #f6effe; box-shadow: var(--shadow-md); cursor: pointer; }
+.vum .vtela { width: min(100%, calc(36vh * 4 / 3)); justify-self: center; }
+.vtela canvas { display: block; width: 100%; height: 100%; }
+.vplay { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; border: 0; background: rgba(39, 22, 63, .14); color: #fff; }
+.vplay span { width: 72px; height: 72px; border-radius: 50%; background: #fff; color: #6d3fc0; display: grid; place-items: center; box-shadow: 0 8px 24px -8px rgba(39, 22, 63, .6); }
+.vplay span svg { width: 34px; height: 34px; }
+.vplay b { background: #fff; color: #4b2b7f; border-radius: 999px; padding: 5px 16px; font-weight: 700; }
+.tocando .vplay { opacity: 0; }
+.tocando .vplay:focus-visible { opacity: 1; background: none; }
+.tocando .vplay:focus-visible > * { visibility: hidden; }
+.vbarra { display: flex; gap: 4px; }
+.vbarra button { flex: 1; min-width: 0; border: 0; background: none; padding: 12px 0; }
+.vbarra button::before { content: none; }
+.vbarra i { display: block; height: 7px; border-radius: 999px; background: var(--beet); transform: scaleX(0); transform-origin: left; }
+.vbarra button { background: linear-gradient(var(--tray), var(--tray)) center / 100% 7px no-repeat; }
+.vleg { min-height: 7.4em; display: grid; gap: 6px; align-content: start; }
+.vleg p { margin: 0; font-size: 1.08rem; line-height: 1.45; }
+.vleg mark { background: var(--beet-soft); color: var(--beet-ink); border-radius: 6px; padding: 1px 3px; font-weight: 700; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.vnum { justify-self: start; font-weight: 700; color: var(--beet-ink); background: var(--beet-soft); border-radius: 999px; padding: 3px 13px; font-size: .92rem; }
+.vctl { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
+.vctl .btn { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 50px; }
 .startcook { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 54px; font-size: 1.02rem; }
 .startcook svg { width: 18px; height: 18px; }
 @media (hover: none) { .rcard:hover, .iconbtn:hover, .agebtn:hover, button.chip:hover, button.pill:hover { border-color: var(--line-strong); } }
@@ -543,6 +567,11 @@ details.shop .ings { border-radius: var(--r-sm); }
 .cab { display: grid; grid-template-columns: 46px 1fr; gap: 12px; align-items: center; }
 .cab .pi { width: 46px; height: 46px; border-radius: 15px; background: var(--beet-soft); color: var(--beet-ink); display: grid; place-items: center; }
 .cab .pi svg { width: 25px; height: 25px; }
+.cab.cfig { grid-template-columns: 92px 1fr; }
+.cab.cfig .pi { width: 92px; height: 74px; border-radius: 18px; overflow: hidden; background: var(--il-bg); box-shadow: var(--shadow-sm); }
+.cab.cfig .pi svg { width: 100%; height: 100%; display: block; }
+.linha .li.lfig { overflow: hidden; padding: 0; background: var(--il-bg); }
+.linha .li.lfig svg { width: 100%; height: 100%; display: block; }
 .cab h1 { font-size: 1.62rem; }
 .cab .lead { font-size: .96rem; line-height: 1.35; margin-top: 2px; }
 
@@ -573,8 +602,13 @@ details.shop .ings { border-radius: var(--r-sm); }
 .mgrupo h3 { display: flex; align-items: center; gap: 9px; font-size: 1.1rem; color: var(--beet-ink); padding-inline: 2px; }
 .mgrupo h3 svg { width: 23px; height: 23px; }
 .mitens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.mitem { border: 0; background: var(--surface-2); border-radius: 14px; padding: 11px 12px; min-height: 72px; text-align: left; display: grid; gap: 2px; align-content: start; transition: background-color .15s; }
-.mitem:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 0; }
+.mitem { border: 0; background: var(--surface-2); border-radius: 16px; padding: 0 0 12px; overflow: hidden; min-height: 72px; text-align: left; display: grid; gap: 2px; align-content: start; transition: background-color .15s; }
+.mitem > b, .mitem > small { padding-inline: 12px; }
+.mfig { display: block; aspect-ratio: 5 / 3; overflow: hidden; margin-bottom: 7px; background: var(--il-bg); }
+.mfig svg { display: block; width: 100%; height: 100%; }
+.mitem:last-child:nth-child(odd) { grid-column: 1 / -1; min-height: 0; grid-template-columns: calc(50% - 4px) 1fr; padding: 0; }
+.mitem:last-child:nth-child(odd) .mfig { grid-row: 1 / 3; margin: 0; }
+.mitem:last-child:nth-child(odd) b { align-self: end; }
 .mitem:hover { background: var(--beet-soft); }
 .mitem b { font-size: 1rem; line-height: 1.25; }
 .mitem small { color: var(--muted); font-size: .88rem; line-height: 1.35; }
@@ -1757,9 +1791,10 @@ function subnav(lista, atual, attr) {
 }
 /* cabeçalho igual em todas as telas: ícone da parte, título, uma frase e as sub-abas */
 function cabeca(icone, titulo, frase, subs) {
-  return '<header class="cab"><span class="pi">' + ic(icone) + '</span><div><h1>' + titulo + '</h1><p class="lead">' + frase + '</p></div></header>' + (subs || "");
+  var fig = icone.indexOf("i-") !== 0 && figura(icone);
+  return '<header class="cab' + (fig ? ' cfig' : '') + '"><span class="pi">' + (fig || ic(icone.indexOf("i-") ? "i-home" : icone)) + '</span><div><h1>' + titulo + '</h1><p class="lead">' + frase + '</p></div></header>' + (subs || "");
 }
-function cabComer(t, frase) { return cabeca("i-bowl", "Alimentação", frase, subnav(SUB_COMER, t, "data-tab")); }
+function cabComer(t, frase) { return cabeca(t, "Alimentação", frase, subnav(SUB_COMER, t, "data-tab")); }
 /* seletor dentro da tela */
 function seg(rotulo, lista, atual, attr) {
   return '<div class="seg" role="group" aria-label="' + rotulo + '">' + lista.map(function (x) { return '<button type="button" ' + attr + '="' + x[0] + '" aria-pressed="' + (x[0] === atual) + '">' + x[1] + (x[2] != null ? '<small>' + x[2] + '</small>' : '') + '</button>'; }).join("") + '</div>';
@@ -1771,7 +1806,7 @@ function linha(attr, icone, titulo, sub, cls) {
 function mapaHTML() {
   return '<div class="mapa">' + MAPA.map(function (p) {
     return '<section class="mgrupo"><h3>' + ic(p.ic) + p.nome + '</h3><div class="mitens">' + p.itens.map(function (x) {
-      return '<button class="mitem" type="button" data-ir="' + x[0] + '"><b>' + x[1] + '</b><small>' + x[2] + '</small></button>';
+      return '<button class="mitem" type="button" data-ir="' + x[0] + '"><span class="mfig">' + figura(x[0]) + '</span><b>' + x[1] + '</b><small>' + x[2] + '</small></button>';
     }).join("") + '</div></section>';
   }).join("") + '</div>';
 }
@@ -2196,7 +2231,8 @@ function openRec(id) {
   if (r.f > m) h += '<p class="warnbox" style="margin:0">Esta receita é para a partir de ' + aPartir(r.f) + '. ' + nomeBebe().charAt(0).toUpperCase() + nomeBebe().slice(1) + ' está com ' + idadeTxt(m) + '.</p>';
   var alr = alertaNotas(r.n);
   if (alr) h += '<p class="warnbox" style="margin:0">Sua anotação: ' + alr + '. Tente oferecer de outro jeito, sem forçar.</p>';
-  h += '<button class="btn startcook" type="button" data-cook="' + r.id + '">' + ic("i-play") + 'Começar passo a passo (' + r.p.length + ' passos)</button>';
+  if (typeof VID !== "undefined") h += '<section class="block"><h2>Vídeo: como fazer</h2>' + VID.caixa(r) + '</section>';
+  h += '<button class="btn ghost startcook" type="button" data-cook="' + r.id + '">' + ic("i-play") + 'Começar passo a passo (' + r.p.length + ' passos)</button>';
   h += '<button class="btn ghost addbtn" type="button" data-anotar="' + esc(r.n) + '">' + ic("i-note") + 'Anotar sobre esta receita</button>';
   if (r.f < 12) h += '<p class="note" style="margin:0"><b>Sem sal e sem açúcar.</b> Até 1 ano, tempere só com cebola, alho, ervas e azeite.</p>';
   else if (r.f < 24) h += '<p class="note" style="margin:0"><b>Sem açúcar e com pouco sal.</b> Açúcar e mel só depois dos 2 anos.</p>';
@@ -2211,6 +2247,7 @@ function openRec(id) {
   sheet.innerHTML = h; sheet.hidden = false; sheet.scrollTop = 0;
   document.body.style.overflow = "hidden";
   sheet.dataset.rec = r.id; sheet.dataset.tela = "rec";
+  if (typeof VID !== "undefined") VID.montar(sheet, r);
 }
 var wake = null;
 function cook(id, k) {
@@ -2223,7 +2260,7 @@ function cook(id, k) {
     h += '<span class="num">Antes de começar</span><p class="big">Separe os ingredientes</p><ul class="ings">' +
       r.i.map(function (x, j) { return '<li><label><input type="checkbox" id="ck-' + r.id + '-' + j + '"><span>' + x + '</span></label></li>'; }).join("") + '</ul>';
   } else if (k <= r.p.length) {
-    h += '<span class="num">Passo ' + k + ' de ' + r.p.length + '</span><p class="big">' + r.p[k - 1] + '</p>';
+    h += '<span class="num">Passo ' + k + ' de ' + r.p.length + '</span>' + (typeof VID !== "undefined" ? VID.caixa(r, k) : '') + '<p class="big">' + r.p[k - 1] + '</p>';
     if (k === r.p.length && r.d) h += '<div class="tip"><b>Dica:</b> ' + r.d + '</div>';
   } else {
     h += '<span class="done">Pronto!</span><p class="big">Espere amornar, confira a temperatura e bom apetite para ' + nomeBebe() + '.</p>' +
@@ -2234,6 +2271,7 @@ function cook(id, k) {
     (k <= r.p.length ? '<button class="btn" type="button" data-step="' + (k + 1) + '" data-cookid="' + r.id + '">' + (k === 0 ? 'Começar' : k === r.p.length ? 'Terminei' : 'Próximo passo') + '</button>'
       : '<button class="btn" type="button" data-rec="' + r.id + '">Voltar para a receita</button>') + '</div></div>';
   sheet.innerHTML = h; sheet.hidden = false; sheet.scrollTop = 0; document.body.style.overflow = "hidden"; sheet.dataset.rec = r.id; sheet.dataset.tela = "cook";
+  if (typeof VID !== "undefined") VID.montar(sheet, r);
   if (!wake && navigator.wakeLock) navigator.wakeLock.request("screen").then(function (w) { wake = w; w.addEventListener("release", function () { wake = null; }); }).catch(function () {});
 }
 function closeRec() {
@@ -2477,7 +2515,7 @@ function openGuia(grupo, id) {
 function viewSaude() {
   var m = idadeMeses(), aba = ui.saudeAba || "guia", n = nascDate();
   var frases = { guia: "O que fazer e quando procurar ajuda.", vacinas: "Marque as que ela já tomou.", pediatra: "As consultas marcadas e os retornos.", consultas: "Em que idade levar ao médico.", crescimento: "Anote o peso e a altura dela.", desenvolvimento: "O que ela já faz em cada idade." };
-  var h = cabeca("i-cross", "Saúde", frases[aba], subnav(subsDe("saude"), aba, "data-saba"));
+  var h = cabeca("saude:" + aba, "Saúde", frases[aba], subnav(subsDe("saude"), aba, "data-saba"));
   if (aba === "guia") {
     h += '<section class="urg"><h2>É urgente?</h2>' + SOS + '<div class="linhas">' + GUIAS.saude.filter(function (g) { return URGENTES.indexOf(g.id) >= 0; }).map(function (g) { return linha('data-guia="saude:' + g.id + '"', GUIA_IC[g.id] || g.ic, g.t, g.sub, "no"); }).join("") + '</div></section>';
     h += gruposGuia("saude");
@@ -2621,7 +2659,7 @@ function calendarioConsulta(id) {
 
 function viewCuidados() {
   var aba = ui.cuidAba || "tudo";
-  var h = cabeca("i-hands", "Cuidados", aba === "sonecas" ? "Anote a hora e veja o próximo sono." : aba === "brinquedos" ? "O que pode e o que não pode, em cada idade." : "O dia a dia, do nascimento aos 4 anos.", subnav([["tudo", "Tudo"]].concat(subsDe("cuidados")), aba, "data-caba"));
+  var h = cabeca("cuidados:" + aba, "Cuidados", aba === "sonecas" ? "Anote a hora e veja o próximo sono." : aba === "brinquedos" ? "O que pode e o que não pode, em cada idade." : "O dia a dia, do nascimento aos 4 anos.", subnav([["tudo", "Tudo"]].concat(subsDe("cuidados")), aba, "data-caba"));
   if (aba === "sonecas") return h + viewSonecas();
   if (aba === "brinquedos") return h + viewBrinquedos();
   return h + (aba === "sono" || aba === "tudo" ? cardSono(true) : "") + gruposGuia("cuidados", aba === "tudo" ? null : aba) + note();
@@ -2655,7 +2693,7 @@ function copiaHTML() {
 }
 function viewAlbum() {
   var aba = ui.albumAba || "meses", m = idadeMeses(), n = nascDate();
-  var h = cabeca("i-camera", "Álbum" + (perfil.nome ? " de " + esc(perfil.nome) : ""), "Fica guardado só neste celular.", subnav(subsDe("album"), aba, "data-aaba"));
+  var h = cabeca("album:" + aba, "Álbum" + (perfil.nome ? " de " + esc(perfil.nome) : ""), "Fica guardado só neste celular.", subnav(subsDe("album"), aba, "data-aaba"));
   if (albErro) h += '<p class="warnbox" style="margin:0">' + albErro + '</p>';
   if (!albPronto) return h + '<p class="empty">Abrindo o álbum…</p>';
   if (aba === "meses") {

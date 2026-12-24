@@ -141,5 +141,6 @@ var DES = (function () {
     talhada: function () { return e(50, 40, 44, 12, "#4f9a4a") + p("M6 40q4 46 44 46t44-46z", "#4f9a4a") + p("M11 40q4 40 39 40t39-40z", "#eaf3cf") + p("M15 40q4 35 35 35t35-35z", "#ee5058") + e(50, 40, 35, 7, "#f26a70") + pontos([[34, 52], [50, 56], [66, 52], [42, 66], [58, 66]], 2.200, K); }
   };
   function fruta(id) { return '<svg viewBox="0 0 100 100" aria-hidden="true">' + (F[id] || F.maca)() + '</svg>'; }
-  return { cena: cena, fruta: fruta, cenas: Object.keys(C), frutas: Object.keys(F) };
+  return { cena: cena, fruta: fruta, cenas: Object.keys(C), frutas: Object.keys(F), juntar: function (m) { for (var k in m) C[k] = m[k]; DES.cenas = Object.keys(C); },
+    pecas: { g: g, p: p, t: t, c: c, e: e, q: q, cab: cab, sentado: sentado, mae: mae, chao: chao, estr: estr, cor: cor } };
 })();
