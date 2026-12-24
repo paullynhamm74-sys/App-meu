@@ -305,7 +305,7 @@ var VID = (function () {
   function selo(b, t) { // tempo e temperatura, exatamente como está na receita
     var y = 34, s = [b.grau && ["g", b.grau], b.tempo && ["t", b.tempo]].filter(Boolean);
     s.forEach(function (z) {
-      c.font = "700 15px Figtree, system-ui, sans-serif"; var w = c.measureText(z[1]).width + 44, x = W - (b.som ? 66 : 12) - w;
+      c.font = "700 15px Figtree, system-ui, sans-serif"; var w = c.measureText(z[1]).width + 44, x = W - 66 - w;
       ret(x, y - 15, w, 30, 15, "#ffffff", "#c9adf2", 2);
       if (z[0] === "t") { circ(x + 17, y, 8.5, "#f6effe", TINTA, 2); lin(x + 17, y, x + 17 + Math.sin(t * 4) * 6, y - Math.cos(t * 4) * 6, TINTA, 1.8); lin(x + 17, y, x + 17 + Math.sin(t / 3) * 4, y - Math.cos(t / 3) * 4, TINTA, 1.8); }
       else { ret(x + 14.5, y - 9, 5, 13, 2.5, "#ffffff", "#d9536f", 1.6); circ(x + 17, y + 6, 4.5, "#d9536f"); lin(x + 17, y + 4, x + 17, y - 4, "#d9536f", 2); }
@@ -578,7 +578,7 @@ var VID = (function () {
   function caixa(r, passo) { // passo = número: só aquele passo, repetindo
     var um = passo != null;
     return '<div class="video' + (um ? ' vum' : '') + '" data-video="' + r.id + '"' + (um ? ' data-vpasso="' + passo + '"' : '') + '><div class="vtela"><canvas width="720" height="540" role="img" aria-label="Animação: ' + (um ? 'palitinho fazendo o passo ' + passo : 'palitinho preparando ' + String(r.n).replace(/"/g, "")) + '"></canvas>' +
-      '<button type="button" class="vplay" data-vplay aria-label="' + (um ? 'Continuar a animação' : 'Ver o vídeo da receita') + '"><span>' + ICO.play + '</span>' + (um ? '' : '<b>Ver como faz</b>') + '</button>' + (um ? '' : '<button type="button" class="vsom" data-vsom></button>') + '</div>' +
+      '<button type="button" class="vplay" data-vplay aria-label="' + (um ? 'Continuar a animação' : 'Ver o vídeo da receita') + '"><span>' + ICO.play + '</span>' + (um ? '' : '<b>Ver como faz</b>') + '</button>' + '<button type="button" class="vsom" data-vsom></button>' + '</div>' +
       (um ? '' : '<div class="vbarra" role="group" aria-label="Ir para um passo">' + r.p.concat("").map(function (x, i) { var n = i + 1; return '<button type="button" data-vir="' + n + '" aria-label="' + (n > r.p.length ? 'Final' : 'Passo ' + n) + '"><i></i></button>'; }).join("") + '</div>' +
         '<div class="vleg"></div><div class="vctl"><button type="button" class="iconbtn" data-vant aria-label="Passo anterior">' + ICO.ant + '</button><button type="button" class="btn" data-vtoca>' + ICO.play + '<span>Assistir</span></button><button type="button" class="iconbtn" data-vprox aria-label="Próximo passo">' + ICO.prox + '</button></div>') + '</div>';
   }
@@ -586,10 +586,11 @@ var VID = (function () {
     play: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z" fill="currentColor"/></svg>', pausa: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M7 4h3.5v16H7zM13.5 4H17v16h-3.5z" fill="currentColor"/></svg>',
     ant: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>', prox: '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' };
   function ligar(el, r) {
-    if (atual) { atual.toca = false; MUS.parar(1); }
+    var seguia = atual && atual.um && atual.toca; if (atual) atual.toca = false;
     var passo = el.dataset.vpasso ? +el.dataset.vpasso : null, cs = roteiro(r); if (passo != null) cs = cs.filter(function (b) { return b.passo === passo; });
     var v = { el: el, r: r, cs: cs, i: 0, t: 0, toca: false, um: passo != null, ctx: el.querySelector("canvas").getContext("2d"), ult: 0, leg: -1 }; el.__v = v; atual = v;
-    if (!v.um) { cs.forEach(function (b) { b.som = 1; }); botaoSom(el.querySelector("[data-vsom]")); }
+    if (!(v.um && seguia)) MUS.parar(1); // entre um passo e outro a música segue sem cortar
+    botaoSom(el.querySelector("[data-vsom]"));
     prato(r).onload = function () { if (!v.toca && el.isConnected) pinta1(v); };
     if (v.um) { pinta1(v, 1.2); if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) tocar(v); }
     else { v.i = cs.length - 1; quadro(v.ctx, cs[v.i], 2); v.capa = 1; mostra(v); }
@@ -610,7 +611,7 @@ var VID = (function () {
   function acorda(v) { if (v.um || v.wl || !navigator.wakeLock) return; navigator.wakeLock.request("screen").then(function (w) { if (!v.toca) return w.release(); v.wl = w; }).catch(function () {}); }
   function dorme(v) { if (v.wl) { try { v.wl.release(); } catch (e) {} v.wl = null; } }
   function tocar(v) {
-    if (v.toca) return; if (v.capa || v.fim) { v.i = 0; v.t = 0; } if (!v.um) MUS.tocar(); v.capa = 0; v.fim = 0; v.toca = true; v.ult = 0; v.vez = (v.vez || 0) + 1; var vez = v.vez; acorda(v); mostra(v);
+    if (v.toca) return; if (v.capa || v.fim) { v.i = 0; v.t = 0; } MUS.tocar(); v.capa = 0; v.fim = 0; v.toca = true; v.ult = 0; v.vez = (v.vez || 0) + 1; var vez = v.vez; acorda(v); mostra(v);
     requestAnimationFrame(function passo(agora) {
       if (!v.el.isConnected) { v.toca = false; dorme(v); if (atual === v) MUS.parar(1); return; } if (!v.toca || v.vez !== vez) return;
       var dt = v.ult ? Math.min(.1, (agora - v.ult) / 1000) : 0; v.ult = agora; v.t += dt;
@@ -618,7 +619,7 @@ var VID = (function () {
       pinta1(v); barra(v); requestAnimationFrame(passo);
     });
   }
-  function parar(v) { v.toca = false; dorme(v); if (!v.um) MUS.parar(v.fim); mostra(v); }
+  function parar(v) { v.toca = false; dorme(v); MUS.parar(v.fim); mostra(v); }
   function irPara(v, n) { n = Math.max(0, Math.min(v.r.p.length + 1, n)); for (var i = 0; i < v.cs.length; i++) if (v.cs[i].passo === n) break; v.capa = 0; v.fim = 0; v.i = i; v.t = 0; mostra(v); pinta1(v, v.toca ? 0 : 1.2); barra(v); if (!v.toca) tocar(v); }
   function montar(raiz, r) { var el = raiz.querySelector(".video"); if (el) ligar(el, r); }
   if (typeof document !== "undefined" && document.addEventListener) {
@@ -630,7 +631,7 @@ var VID = (function () {
       if ("vprox" in d) return irPara(v, v.capa ? 1 : v.cs[v.i].passo + 1);
       if ("vplay" in d || "vtoca" in d || ev.target.closest(".vtela")) v.toca ? parar(v) : tocar(v);
     });
-    document.addEventListener("visibilitychange", function () { if (document.hidden && atual && atual.toca && !atual.um) parar(atual); });
+    document.addEventListener("visibilitychange", function () { if (!atual || !atual.toca) return; if (!atual.um) { if (document.hidden) parar(atual); } else if (document.hidden) MUS.parar(); else if (atual.el.isConnected) MUS.tocar(); });
   }
   return { alimentos: alimentos, roteiro: roteiro, quadro: quadro, caixa: caixa, montar: montar, CENAS: CENAS, MUS: MUS };
 })();
