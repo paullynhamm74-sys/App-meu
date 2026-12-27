@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#2f6b4f">
+<meta name="theme-color" content="#6a3fc8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -18,27 +18,27 @@
 <style>
 /* Treinos em casa: uma coluna, navegação embaixo, bonequinho animado mostrando cada exercício */
 :root {
-  --bg: #f4f7f2; --surface: #ffffff; --ink: #1d2a22; --muted: #5d6e63; --line: #dde6dc;
-  --leaf: #2f6b4f; --leaf-soft: #e1eee5; --apricot: #e9894a; --apricot-soft: #fbe9dc;
-  --water: #2f7fc1; --water-soft: #e2eff9; --done: #8aa596; --high: #c2452f; --high-soft: #f8e1dc;
-  --fig: #2f6b4f; --fig-back: #9dbcaa; --floor: #cfdccf; --mat: #e9efe6;
+  --bg: #faf8ff; --surface: #ffffff; --ink: #241a38; --muted: #6b6180; --line: #e8e1f5;
+  --leaf: #6a3fc8; --leaf-soft: #efe8fd; --apricot: #d9468f; --apricot-soft: #fde7f2;
+  --water: #2f7fc1; --water-soft: #e2eff9; --done: #a99cc4; --high: #c2452f; --high-soft: #f8e1dc;
+  --fig: #6a3fc8; --fig-back: #b8a6dc; --floor: #ddd2f2; --mat: #f1ecfb;
   --display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
   --body: "Nunito", "Segoe UI", system-ui, sans-serif;
-  --r: 18px; --shadow: 0 6px 20px -14px rgba(30, 60, 40, .35);
+  --r: 18px; --shadow: 0 6px 20px -14px rgba(70, 40, 130, .35);
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #121a15; --surface: #1a251e; --ink: #e8efe9; --muted: #9fb3a6; --line: #2b3a31;
-    --leaf: #7cc49c; --leaf-soft: #20352a; --apricot: #f0a36f; --apricot-soft: #3a2a1f;
-    --water: #72b4ea; --water-soft: #1b2e3d; --done: #5f7a6b; --high: #f08a76; --high-soft: #3d221d;
-    --fig: #8fd3ad; --fig-back: #3f6250; --floor: #2f4036; --mat: #1f2c24; color-scheme: dark;
+    --bg: #140f1f; --surface: #1e1730; --ink: #f1ecfb; --muted: #b3a8c9; --line: #33284a;
+    --leaf: #b896ff; --leaf-soft: #2c2147; --apricot: #f58cbf; --apricot-soft: #3f1f33;
+    --water: #72b4ea; --water-soft: #1b2e3d; --done: #75688f; --high: #f08a76; --high-soft: #3d221d;
+    --fig: #c9b2ff; --fig-back: #5a3f8f; --floor: #3a2c57; --mat: #231a36; color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #121a15; --surface: #1a251e; --ink: #e8efe9; --muted: #9fb3a6; --line: #2b3a31;
-  --leaf: #7cc49c; --leaf-soft: #20352a; --apricot: #f0a36f; --apricot-soft: #3a2a1f;
-  --water: #72b4ea; --water-soft: #1b2e3d; --done: #5f7a6b; --high: #f08a76; --high-soft: #3d221d;
-  --fig: #8fd3ad; --fig-back: #3f6250; --floor: #2f4036; --mat: #1f2c24; color-scheme: dark;
+  --bg: #140f1f; --surface: #1e1730; --ink: #f1ecfb; --muted: #b3a8c9; --line: #33284a;
+  --leaf: #b896ff; --leaf-soft: #2c2147; --apricot: #f58cbf; --apricot-soft: #3f1f33;
+  --water: #72b4ea; --water-soft: #1b2e3d; --done: #75688f; --high: #f08a76; --high-soft: #3d221d;
+  --fig: #c9b2ff; --fig-back: #5a3f8f; --floor: #3a2c57; --mat: #231a36; color-scheme: dark;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -91,7 +91,7 @@ button:focus-visible, input:focus-visible, a:focus-visible, select:focus-visible
 .figbox { background: var(--bg); border-radius: 14px; overflow: hidden; }
 
 /* hoje */
-.hero { background: var(--leaf); color: var(--bg); border-radius: var(--r); padding: 18px; display: grid; gap: 14px; box-shadow: var(--shadow); }
+.hero { background: radial-gradient(120% 90% at 100% 0%, #b06cf0 0%, transparent 55%), linear-gradient(135deg, #4a22a6 0%, #6a3fc8 55%, #8f4fd8 100%); color: #fff; border-radius: var(--r); padding: 18px; display: grid; gap: 14px; box-shadow: var(--shadow); }
 .hero .eyebrow { color: inherit; opacity: .8; }
 .hero h2 { font-size: 1.55rem; }
 .hero .figrow { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
