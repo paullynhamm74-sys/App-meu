@@ -29,6 +29,7 @@
 <script src="gravidapode.js"></script>
 <script src="enxoval.js"></script>
 <script src="ultrassom.js"></script>
+<script src="albumfamilia.js"></script>
 <!--APP-START-->
 <title>BabyLi Papinha</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -898,6 +899,13 @@ span.ghero img { display: block; width: 100%; max-height: 340px; object-fit: cov
 .uscard .ut { display: grid; gap: 2px; align-content: center; min-width: 0; } .uscard small { color: var(--muted); font-size: .88rem; } .uscard .un { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .usinfo { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 14px; display: grid; gap: 6px; box-shadow: var(--shadow-sm); } .usinfo.now { border: 2px solid var(--beet); } .usinfo p { margin: 0; } .usinfo header { display: flex; justify-content: space-between; align-items: start; gap: 10px; } .usinfo header b { font-size: 1.08rem; } .usinfo .tag { flex: none; } .usinfo .uq { color: var(--beet-ink); font-weight: 700; font-size: .92rem; }
 .fgprev { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; min-height: 84px; background: var(--surface-2); border-radius: var(--r-md); padding: 8px; place-items: center; } .fgprev > svg { grid-column: 1 / -1; width: 34px; height: 34px; color: var(--beet); } .fgprev img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 9px; }
+/* álbum da família */
+.famg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.famp { display: grid; grid-template-rows: auto 1fr; padding: 7px 7px 0; text-align: left; border: 1px solid var(--line); background: var(--surface); color: inherit; border-radius: var(--r-md); box-shadow: var(--shadow-md); min-width: 0; } .famp:active { transform: scale(.98); }
+.famp img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 11px; display: block; } .famp span { display: grid; gap: 1px; align-content: start; padding: 8px 5px 11px; min-width: 0; } .famp b { line-height: 1.2; overflow-wrap: anywhere; } .famp small { color: var(--muted); font-size: .86rem; overflow-wrap: anywhere; }
+.famver { margin: 0; display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 10px 10px 16px; box-shadow: var(--shadow-md); } .famver img { width: 100%; max-height: 66vh; object-fit: contain; border-radius: 14px; display: block; background: var(--surface-2); }
+.famver figcaption { display: grid; gap: 5px; padding: 0 6px; } .famver h1 { font-size: 1.5rem; margin: 0; overflow-wrap: anywhere; } .famver p { margin: 0; } .famnota { white-space: pre-wrap; overflow-wrap: anywhere; }
+.famnav { display: flex; align-items: center; justify-content: center; gap: 20px; font-weight: 700; } .famnav .prox svg { transform: scaleX(-1); }
 .pgbusca { position: relative; } .pgbusca svg { position: absolute; left: 14px; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--muted); }
 .pgbusca input { width: 100%; min-height: 50px; padding: 10px 14px 10px 44px; border: 1.5px solid var(--line-strong); border-radius: 999px; background: var(--surface); color: inherit; font: inherit; font-size: 1rem; }
 .pgf { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1778,6 +1786,7 @@ var MAPA = [
     ["cuidados:brincar", "Brincar e telas", "Estímulos e tempo de tela", "i-blocks", "celular tv brinquedo"]] },
   { tab: "album", nome: "Álbum", ic: "i-camera", itens: [
     ["album:meses", "Mês a mês", "Foto e peso de cada mês, até 8 anos", "i-camera", "fotos mesversário peso"],
+    ["album:familia", "Família", "Com a mamãe, o papai, os avós…", "i-heart", "fotos família mamãe papai mãe pai vovó vovô avó avô irmão irmã tio tia primo madrinha padrinho cachorro gato"],
     ["album:barriga", "Gravidez", "Barriga, ultrassom, chá e ensaio", "i-heart", "grávida gestação ultrassom chá de bebê revelação ensaio fotos barriga"],
     ["album:evolucao", "Evolução", "Antes e depois, com o peso", "i-chart", "peso altura comparar crescimento fotos"],
     ["album:primeiras", "Primeiras vezes", "Dente, passo, palavra e outras", "i-star", "momentos fotos"],
@@ -2719,6 +2728,8 @@ function viewAlbum() {
       h += '<button class="mtile' + (i === m ? ' now' : '') + (fut && !(a && a.foto) ? ' futuro' : '') + '" type="button" data-mes="' + i + '"><span class="ph">' + (a && a.foto ? '<img src="' + a.foto + '" alt="Foto de ' + mesTitulo(i) + '">' : ic("i-camera")) + '</span><span class="lb"><b>' + mesTitulo(i) + '</b><small>' + (n ? fmtData(addMeses(n, i)) : (a && a.foto ? 'com foto' : 'sem foto')) + '</small>' + (a && a.peso ? '<small class="kg">' + pesoTxt(a.peso) + '</small>' : a && a.foto && i >= 12 ? '<small class="kg falta">pôr o peso</small>' : '') + '</span></button>';
     }
     h += '</div>';
+  } else if (aba === "familia") {
+    h += viewFamiliaAlb();
   } else if (aba === "barriga") {
     h += '<p class="muted" style="margin:0">As fotos de quando você estava grávida' + (perfil.nome ? " de " + esc(perfil.nome) : "") + '.</p>' + galeriaG();
   } else if (aba === "evolucao") {
