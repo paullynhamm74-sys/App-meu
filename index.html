@@ -331,6 +331,7 @@ ul.items { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--
 .wrow #wake-now { grid-column: 1 / -1; padding: 14px; font-size: 1.02rem; }
 .wrow input { min-width: 0; min-height: 44px; }
 .wrow input, .sono input { font: inherit; padding: 9px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.wbtns { display: flex; flex-direction: column; align-items: flex-end; flex: none; }
 .linkbtn { border: 0; background: none; color: var(--leaf); font-weight: 800; text-decoration: underline; padding: 4px; flex: none; }
 .sono { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .sono label { display: grid; gap: 4px; font-weight: 700; font-size: .88rem; }
@@ -712,7 +713,7 @@ nav.tabs button.foto[aria-current="page"] .fab { background: var(--apricot); }
       <h3>2. Avisos do app</h3>
       <p class="muted">O app avisa na hora certa <b>enquanto estiver aberto ou minimizado</b>. Se você fechar o app, use o calendário acima.</p>
       <label class="tog"><input type="checkbox" id="n-meals" checked> <span>Avisar as refeições</span></label>
-      <label class="tog"><input type="checkbox" id="n-water" checked> <span>Avisar para beber água</span></label>
+      <label class="tog"><input type="checkbox" id="n-water" checked> <span>Avisar para beber água <small class="muted" style="display:block;font-size:.8rem">Só depois que você marcar a hora que acordou, e para quando for dormir.</small></span></label>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
         <button class="btn" id="n-on" type="button">Ativar avisos</button>
         <button class="btn ghost" id="n-test" type="button">Testar aviso</button>
@@ -1470,13 +1471,21 @@ nav.tabs button.foto[aria-current="page"] .fab { background: var(--apricot); }
   function shortMeal(items) {
     return items.slice(0, 3).map(function (x) { return x.replace(/\s*\(.*?\)/g, ""); }).join(" + ");
   }
+  // Água: só avisa depois que ela disser a hora que acordou hoje, e para quando ela vai dormir.
+  function slept() { return !!load("mp:dormi:" + key(new Date()), null); }
+  function awakeNow() { return !!wakeToday && !slept(); }
+  function beforeBed(t) {
+    var wm = minutes(wakeToday || BASE_WAKE), bed = minutes(sono().bed || "22:30"), m = minutes(t);
+    if (bed <= wm) bed += 1440; if (m < wm) m += 1440;
+    return m <= bed;
+  }
   function reminderList() {
     var list = [], cfg = load("mp:notif", { meals: true, water: true });
     if (cfg.meals) SLOTS.forEach(function (s) {
       list.push({ id: "m-" + s.id, t: s.time, kind: "meal", title: s.name + " (" + s.time + ")", body: function () { return shortMeal(WEEK[todayIdx].meals[s.id].items); } });
     });
-    if (cfg.water) WATER.forEach(function (w, i) {
-      if (!/^\d\d:\d\d$/.test(w.t)) return;
+    if (cfg.water && awakeNow()) WATER.forEach(function (w, i) {
+      if (!/^\d\d:\d\d$/.test(w.t) || !beforeBed(w.t)) return;
       list.push({ id: "w" + i, t: w.t, kind: "water", title: "Hora da água 💧", body: function () { return "Beba 1 copo (250 ml) · " + w.w; } });
     });
     return list.sort(function (a, b) { return a.t < b.t ? -1 : 1; });
@@ -1651,20 +1660,25 @@ nav.tabs button.foto[aria-current="page"] .fab { background: var(--apricot); }
     if (!wakeToday) {
       box.className = "wake ask";
       box.innerHTML = '<div><p class="eyebrow">' + (new Date().getHours() < 12 ? "Bom dia!" : "Olá!") + '</p><h3>Que horas você acordou hoje?</h3>' +
-        '<p class="muted" style="font-size:.88rem">Assim a água e as refeições ficam no seu ritmo. Agora estão no horário de costume (' + (cfg.wake || BASE_WAKE) + ').</p></div>' +
+        '<p class="muted" style="font-size:.88rem">Os avisos de água só começam quando você marcar a hora que acordou. Assim a água e as refeições ficam no seu ritmo.</p></div>' +
         '<div class="wrow"><button type="button" class="btn" id="wake-now">Acordei agora</button>' +
         '<label for="wake-at" class="sr">Hora que acordou</label><input type="time" id="wake-at" value="' + m2hm(Math.floor((new Date().getHours() * 60 + new Date().getMinutes()) / 5) * 5) + '">' +
         '<button type="button" class="btn ghost" id="wake-set">Salvar</button></div>';
+    } else if (slept()) {
+      box.className = "wake done";
+      box.innerHTML = '<p>Boa noite! 🌙 Os avisos de água estão pausados até você acordar amanhã.</p>' +
+        '<button type="button" class="linkbtn" id="wake-back">Ainda estou acordada</button>';
     } else {
       box.className = "wake done";
       box.innerHTML = '<p>Você acordou às <b class="num">' + wakeToday + '</b>. Horários de hoje ajustados: café ' + SLOTS[0].time + ', almoço ' + SLOTS[2].time + ', ceia ' + SLOTS[5].time + '.</p>' +
-        '<button type="button" class="linkbtn" id="wake-edit">Mudar</button>';
+        '<span class="wbtns"><button type="button" class="linkbtn" id="wake-edit">Mudar</button><button type="button" class="linkbtn" id="wake-sleep">Fui dormir 🌙</button></span>';
     }
   }
   function setWake(hm) {
     if (!/^\d\d:\d\d$/.test(hm || "")) return;
     var d = new Date(), sentKey = "mp:sent:" + key(d), sent = load(sentKey, {}), nowM = d.getHours() * 60 + d.getMinutes();
     save("mp:wake:" + key(d), hm);
+    try { localStorage.removeItem("mp:dormi:" + key(d)); } catch (x) {}
     applyWake();
     // não avisar de uma vez tudo o que já passou: marca como avisado o que ficou para trás
     reminderList().forEach(function (r) { if (nowM - minutes(r.t) > 2) sent[r.id] = true; else delete sent[r.id]; });
@@ -1675,6 +1689,8 @@ nav.tabs button.foto[aria-current="page"] .fab { background: var(--apricot); }
   document.addEventListener("click", function (e) {
     if (e.target.id === "wake-now") { var d = new Date(); setWake(pad(d.getHours()) + ":" + pad(d.getMinutes())); }
     if (e.target.id === "wake-set") setWake($("wake-at").value);
+    if (e.target.id === "wake-sleep") { save("mp:dormi:" + key(new Date()), true); refreshSchedule(); toast("Boa noite! 🌙", "Avisos de água pausados até amanhã."); }
+    if (e.target.id === "wake-back") { try { localStorage.removeItem("mp:dormi:" + key(new Date())); } catch (x) {} refreshSchedule(); }
     if (e.target.id === "wake-edit") { save("mp:wake:" + key(new Date()), null); try { localStorage.removeItem("mp:wake:" + key(new Date())); } catch (x) {} refreshSchedule(); }
   });
   var sc = sono();
